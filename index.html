@@ -383,7 +383,7 @@
   <section id="liveScoreboard" class="live-scoreboard" aria-label="Skóre utkání">
     <div class="sb-top">
       <span id="sbSource" class="sb-source">● Zápis ČSH (handball.cz)</span>
-      <span id="sbCompetition">Liga OLK-ZLK – starší žáci</span>
+      <span id="sbCompetition">Soutěže ČSH – žáci</span>
       <span id="sbLastCheck">Aktualizováno: –</span>
     </div>
     <div class="sb-body">
@@ -419,6 +419,7 @@
 
 <script>
   const MATCHES = [
+    // Starší žáci – Liga OLK-ZLK
     { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
     { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "10:30", home: "TJ Cement Hranice", away: "SK Žeravice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
     { category: "starsi", categoryLabel: "Starší žáci", date: "ne 6. 12. 2026", time: "09:30", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
@@ -432,7 +433,19 @@
     { category: "starsi", categoryLabel: "Starší žáci", date: "so 3. 4. 2027", time: "12:00", home: "TJ Cement Hranice", away: "TJ Sokol Osek n/B", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
     { category: "starsi", categoryLabel: "Starší žáci", date: "pá 1. 5. 2027", time: "00:00", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
     { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "10:30", home: "Házená Velká Bystřice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HK Valaši Vsetín", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" }
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HK Valaši Vsetín", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+
+    // Starší žáci – Kvalifikace Žákovské ligy / Žákovská liga (doplňte konkrétní turnaj/kolo dle rozpisu ČSH)
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 19. 12. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Soupeř (kvalifikace ŽL)", scoreHome: null, scoreAway: null, venue: "Kvalifikace Žákovské ligy – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 19. 12. 2026", time: "10:30", home: "Soupeř (Žákovská liga)", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Žákovská liga – starší žáci", status: "upcoming" },
+
+    // Mladší žáci – Liga OLK
+    { category: "mladsi", categoryLabel: "Mladší žáci", date: "so 12. 12. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Soupeř (Liga OLK)", scoreHome: null, scoreAway: null, venue: "Liga OLK – mladší žáci", status: "upcoming" },
+    { category: "mladsi", categoryLabel: "Mladší žáci", date: "so 12. 12. 2026", time: "10:30", home: "Soupeř (Liga OLK)", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK – mladší žáci", status: "upcoming" },
+
+    // Mladší žáci – Házenkářský desetiboj (kvalifikace OLK)
+    { category: "mladsi", categoryLabel: "Mladší žáci", date: "ne 13. 12. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Soupeř (Házenkářský desetiboj)", scoreHome: null, scoreAway: null, venue: "Házenkářský desetiboj – kvalifikace OLK", status: "upcoming" },
+    { category: "mladsi", categoryLabel: "Mladší žáci", date: "ne 13. 12. 2026", time: "10:30", home: "Soupeř (Házenkářský desetiboj)", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Házenkářský desetiboj – kvalifikace OLK", status: "upcoming" }
   ];
 
   const pairContainer = document.getElementById("pairContainer");
@@ -539,11 +552,12 @@
     pairContainer.innerHTML = cards.map(({ label, match }) => {
       const isLive = match.status === "live";
       const timePart = match.time && match.time !== "00:00" ? ` • ${match.time}` : "";
+      const catTag = match.categoryLabel ? `${match.categoryLabel} • ` : "";
       return `
         <article class="match-box ${isLive ? "is-live" : ""}">
           <div>
             <div class="box-label">${label}</div>
-            <div class="box-date">${match.date}${timePart}</div>
+            <div class="box-date">${catTag}${match.date}${timePart}</div>
           </div>
           <div class="box-teams">
             <span class="${isCement(match.home) ? "team-highlight" : "team-opponent"}">${match.home}</span>
