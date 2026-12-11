@@ -255,7 +255,6 @@
     letter-spacing: 0.08em;
   }
 
-  /* INDIKÁTORY: VYLOUČENÍ, TRESTY, TIMEOUT */
   .indicators-bar {
     margin-top: 14px;
     padding-top: 12px;
@@ -330,6 +329,21 @@
     margin-bottom: 10px;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  .video-fallback-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cement-sky);
+    text-decoration: none;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+
+  .video-fallback-link:hover {
+    background: rgba(56, 189, 248, 0.22);
   }
 
   .video-frame {
@@ -467,16 +481,3 @@
 
   .cat-pill {
     font-size: 11px;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 999px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: var(--starsi-bg);
-    color: var(--starsi-accent);
-    border: 1px solid var(--starsi-border);
-  }
-
-  .cat-pill.mladsi {
-    background: var(--mladsi-bg);
-    color: var(--mladsi-accent);
