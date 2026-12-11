@@ -123,6 +123,17 @@
     font-weight: 700;
   }
 
+  .no-match-box {
+    text-align: center;
+    padding: 20px 12px;
+    border-radius: 12px;
+    background: rgba(3, 9, 20, 0.75);
+    border: 1px dashed var(--line);
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
   .stadium-board {
     background: linear-gradient(180deg, #0d2347 0%, #07142b 55%, #040c1a 100%);
     border: 1.5px solid rgba(125, 211, 252, 0.45);
@@ -400,72 +411,78 @@
 </header>
 
 <main>
-  <div class="match-selector-bar">
-    <label for="matchSelect">Zdroj utkání (handball.cz – mladší a starší žáci):</label>
+  <div class="match-selector-bar" id="selectorBar" style="display: none;">
+    <label for="matchSelect">Dnešní zápasy (mladší a starší žáci):</label>
     <select id="matchSelect"></select>
   </div>
 
   <section class="stadium-board" aria-label="Výsledková tabule a časomíra">
-    <div class="board-top-ribbon">
-      <span id="matchCompetition" class="ribbon-pill">Liga OLK-ZLK • Starší žáci</span>
-      <span id="matchPlace" class="ribbon-pill">SH Žáčkova, Hranice</span>
+    <div id="noMatchBox" class="no-match-box" style="display: none;">
+      Dnes nejsou na programu žádná utkání mladších ani starších žáků TJ Cement Hranice.
     </div>
 
-    <div class="board-teams-strip">
-      <div id="homeTeamBanner" class="team-banner home">TJ Cement Hranice</div>
-      <div id="matchHalf" class="half-badge">1. poločas</div>
-      <div id="awayTeamBanner" class="team-banner away">TJ Sokol Centrum Haná</div>
-    </div>
-
-    <div class="board-main-score">
-      <div class="score-side home">
-        <span class="side-label">Domácí</span>
-        <div id="homeScore" class="digital-score">0</div>
+    <div id="boardContent">
+      <div class="board-top-ribbon">
+        <span id="matchCompetition" class="ribbon-pill">Liga OLK-ZLK • Starší žáci</span>
+        <span id="matchPlace" class="ribbon-pill">SH Žáčkova, Hranice</span>
       </div>
 
-      <div class="center-divider">:</div>
-
-      <div class="score-side away">
-        <span class="side-label">Hosté</span>
-        <div id="awayScore" class="digital-score">0</div>
+      <div class="board-teams-strip">
+        <div id="homeTeamBanner" class="team-banner home">TJ Cement Hranice</div>
+        <div id="matchHalf" class="half-badge">1. poločas</div>
+        <div id="awayTeamBanner" class="team-banner away">Domácí / Hosté</div>
       </div>
-    </div>
 
-    <div class="details-grid">
-      <div class="team-box home">
-        <div class="metric-line">
-          <span class="metric-title">2m</span>
-          <span id="homeSusp" class="metric-value susp">0</span>
+      <div class="board-main-score">
+        <div class="score-side home">
+          <span class="side-label">Domácí</span>
+          <div id="homeScore" class="digital-score">0</div>
         </div>
-        <div class="metric-line">
-          <span class="metric-title">Vyl.</span>
-          <span id="homeSuspendedPlayer" class="metric-value player">–</span>
-        </div>
-        <div class="metric-line">
-          <span class="metric-title">TO</span>
-          <span id="homeTimeout" class="metric-value to">0</span>
+
+        <div class="center-divider">:</div>
+
+        <div class="score-side away">
+          <span class="side-label">Hosté</span>
+          <div id="awayScore" class="digital-score">0</div>
         </div>
       </div>
 
-      <div class="team-box away">
-        <div class="metric-line">
-          <span class="metric-title">2m</span>
-          <span id="awaySusp" class="metric-value susp">0</span>
+      <div class="details-grid">
+        <div class="team-box home">
+          <div class="metric-line">
+            <span class="metric-title">2m</span>
+            <span id="homeSusp" class="metric-value susp">0</span>
+          </div>
+          <div class="metric-line">
+            <span class="metric-title">Vyl.</span>
+            <span id="homeSuspendedPlayer" class="metric-value player">–</span>
+          </div>
+          <div class="metric-line">
+            <span class="metric-title">TO</span>
+            <span id="homeTimeout" class="metric-value to">0</span>
+          </div>
         </div>
-        <div class="metric-line">
-          <span class="metric-title">Vyl.</span>
-          <span id="awaySuspendedPlayer" class="metric-value player">–</span>
-        </div>
-        <div class="metric-line">
-          <span class="metric-title">TO</span>
-          <span id="awayTimeout" class="metric-value to">0</span>
+
+        <div class="team-box away">
+          <div class="metric-line">
+            <span class="metric-title">2m</span>
+            <span id="awaySusp" class="metric-value susp">0</span>
+          </div>
+          <div class="metric-line">
+            <span class="metric-title">Vyl.</span>
+            <span id="awaySuspendedPlayer" class="metric-value player">–</span>
+          </div>
+          <div class="metric-line">
+            <span class="metric-title">TO</span>
+            <span id="awayTimeout" class="metric-value to">0</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="clock-bar">
-      <div class="clock-label">Čas zápasu</div>
-      <div id="matchClock" class="digital-clock">00:00</div>
+      <div class="clock-bar">
+        <div class="clock-label">Čas zápasu</div>
+        <div id="matchClock" class="digital-clock">00:00</div>
+      </div>
     </div>
   </section>
 
@@ -483,33 +500,17 @@
 </main>
 
 <script>
-  // Data z oficiálního webu ČSH (handball.cz) pro kategorie mladších a starších žáků
-  const MATCHES_FROM_HANDBALL_CZ = [
+  // Seznam zápasů (mladší a starší žáci) – zobrazí se pouze ty, které mají date === dnešní datum (YYYY-MM-DD)
+  const ALL_MATCHES = [
     {
-      label: "[Mladší žáci] TJ Cement Hranice – TJ Sokol Centrum Haná (31:29, 14. 11. 2026)",
-      competition: "Liga OLK - mladší žáci",
-      place: "hala Žeravice",
-      half: "Konec",
-      clock: "60:00",
+      date: "2026-12-11",
+      label: "[Starší žáci] TJ Cement Hranice – Soupeř (1. poločas)",
+      competition: "Liga OLK-ZLK • Starší žáci",
+      place: "SH Žáčkova, Hranice",
+      half: "1. poločas",
+      clock: "00:00",
       home: "TJ Cement Hranice",
       away: "TJ Sokol Centrum Haná",
-      scoreHome: 31,
-      scoreAway: 29,
-      homeSusp: 0,
-      awaySusp: 0,
-      homeSuspendedPlayer: "–",
-      awaySuspendedPlayer: "–",
-      homeTimeout: 0,
-      awayTimeout: 0
-    },
-    {
-      label: "[Mladší žáci] TJ Cement Hranice – Horka n.M. / Aktiv Olomouc (24. 10. 2026)",
-      competition: "Liga OLK - mladší žáci",
-      place: "SH Žáčkova, Hranice",
-      half: "1. poločas",
-      clock: "00:00",
-      home: "TJ Cement Hranice",
-      away: "Horka n.M. / Aktiv Olomouc",
       scoreHome: 0,
       scoreAway: 0,
       homeSusp: 0,
@@ -520,83 +521,16 @@
       awayTimeout: 0
     },
     {
-      label: "[Mladší žáci] Házená Velká Bystřice – TJ Cement Hranice (25:30, 3. 10. 2026)",
-      competition: "Liga OLK - mladší žáci",
-      place: "hala Velká Bystřice",
-      half: "Konec",
-      clock: "60:00",
-      home: "Házená Velká Bystřice",
-      away: "TJ Cement Hranice",
-      scoreHome: 25,
-      scoreAway: 30,
-      homeSusp: 0,
-      awaySusp: 0,
-      homeSuspendedPlayer: "–",
-      awaySuspendedPlayer: "–",
-      homeTimeout: 0,
-      awayTimeout: 0
-    },
-    {
-      label: "[Mladší žáci] SK Žeravice – TJ Cement Hranice (17:28, 20. 9. 2026)",
-      competition: "Liga OLK - mladší žáci",
-      place: "hala Kostelec na Hané",
-      half: "Konec",
-      clock: "60:00",
-      home: "SK Žeravice",
-      away: "TJ Cement Hranice",
-      scoreHome: 17,
-      scoreAway: 28,
-      homeSusp: 0,
-      awaySusp: 0,
-      homeSuspendedPlayer: "–",
-      awaySuspendedPlayer: "–",
-      homeTimeout: 0,
-      awayTimeout: 0
-    },
-    {
-      label: "[Starší žáci] TJ Cement Hranice – Fatra-Slavia Napajedla (7. 11. 2026)",
-      competition: "Liga OLK-ZLK - starší žáci",
+      date: "2026-12-11",
+      label: "[Mladší žáci] TJ Cement Hranice – Soupeř (1. poločas)",
+      competition: "Liga OLK • Mladší žáci",
       place: "SH Žáčkova, Hranice",
       half: "1. poločas",
       clock: "00:00",
       home: "TJ Cement Hranice",
-      away: "Fatra-Slavia Napajedla",
+      away: "SK Žeravice",
       scoreHome: 0,
       scoreAway: 0,
-      homeSusp: 0,
-      awaySusp: 0,
-      homeSuspendedPlayer: "–",
-      awaySuspendedPlayer: "–",
-      homeTimeout: 0,
-      awayTimeout: 0
-    },
-    {
-      label: "[Starší žáci] TJ Sokol Centrum Haná – TJ Cement Hranice (35:23, 25. 10. 2026)",
-      competition: "Liga OLK-ZLK - starší žáci",
-      place: "Městská sportovní hala Lipník",
-      half: "Konec",
-      clock: "60:00",
-      home: "TJ Sokol Centrum Haná",
-      away: "TJ Cement Hranice",
-      scoreHome: 35,
-      scoreAway: 23,
-      homeSusp: 0,
-      awaySusp: 0,
-      homeSuspendedPlayer: "–",
-      awaySuspendedPlayer: "–",
-      homeTimeout: 0,
-      awayTimeout: 0
-    },
-    {
-      label: "[Starší žáci] TJ Cement Hranice – Házená Velká Bystřice (20:37, 10. 10. 2026)",
-      competition: "Liga OLK-ZLK - starší žáci",
-      place: "SH Žáčkova, Hranice",
-      half: "Konec",
-      clock: "60:00",
-      home: "TJ Cement Hranice",
-      away: "Házená Velká Bystřice",
-      scoreHome: 20,
-      scoreAway: 37,
       homeSusp: 0,
       awaySusp: 0,
       homeSuspendedPlayer: "–",
@@ -606,9 +540,45 @@
     }
   ];
 
+  function getTodayIsoDate() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
   function formatScore(val) {
     const num = Math.max(0, Number(val) || 0);
     return num < 10 ? String(num) : String(num).padStart(2, "0");
+  }
+
+  // Přenos aktuálního stavu na váš hlavní web (předpokládá stejný původ nebo povolený origin)
+  function pushScoreToMainWebsite(data) {
+    const payload = {
+      type: "HRANICE_LIVE_SCORE",
+      updatedAt: new Date().toISOString(),
+      data
+    };
+
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(payload, "*");
+      }
+      if ("BroadcastChannel" in window) {
+        const channel = new BroadcastChannel("hranice_live_board");
+        channel.postMessage(payload);
+        channel.close();
+      }
+      // Pokud máte na serveru endpoint pro uložení JSONu pro hlavní web, lze odkomentovat:
+      // fetch("/api/live-score", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify(payload)
+      // }).catch(() => {});
+    } catch (err) {
+      console.warn("Přenos dat na hlavní web se nepodařil:", err);
+    }
   }
 
   function renderBoard(data) {
@@ -631,22 +601,48 @@
 
     document.getElementById("homeTimeout").textContent = data.homeTimeout ?? 0;
     document.getElementById("awayTimeout").textContent = data.awayTimeout ?? 0;
+
+    pushScoreToMainWebsite(data);
   }
 
-  const selectEl = document.getElementById("matchSelect");
-  MATCHES_FROM_HANDBALL_CZ.forEach((match, idx) => {
-    const opt = document.createElement("option");
-    opt.value = String(idx);
-    opt.textContent = match.label;
-    selectEl.appendChild(opt);
-  });
+  function initTodayMatches() {
+    const todayIso = getTodayIsoDate();
+    const todayMatches = ALL_MATCHES.filter((m) => m.date === todayIso);
 
-  selectEl.addEventListener("change", (e) => {
-    const selected = MATCHES_FROM_HANDBALL_CZ[Number(e.target.value)] || MATCHES_FROM_HANDBALL_CZ[0];
-    renderBoard(selected);
-  });
+    const selectorBar = document.getElementById("selectorBar");
+    const selectEl = document.getElementById("matchSelect");
+    const noMatchBox = document.getElementById("noMatchBox");
+    const boardContent = document.getElementById("boardContent");
 
-  renderBoard(MATCHES_FROM_HANDBALL_CZ[0]);
+    if (todayMatches.length === 0) {
+      selectorBar.style.display = "none";
+      boardContent.style.display = "none";
+      noMatchBox.style.display = "block";
+      pushScoreToMainWebsite(null);
+      return;
+    }
+
+    noMatchBox.style.display = "none";
+    boardContent.style.display = "block";
+    selectorBar.style.display = todayMatches.length > 1 ? "flex" : "none";
+
+    selectEl.innerHTML = "";
+    todayMatches.forEach((match, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = match.label;
+      selectEl.appendChild(opt);
+    });
+
+    selectEl.addEventListener("change", (e) => {
+      const chosen = todayMatches[Number(e.target.value)] || todayMatches[0];
+      renderBoard(chosen);
+    });
+
+    renderBoard(todayMatches[0]);
+  }
+
+  initTodayMatches();
 </script>
 
 </body>
