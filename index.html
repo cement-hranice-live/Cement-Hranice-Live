@@ -16,9 +16,6 @@
     --mladsi-accent: #c4b5fd;
     --mladsi-bg: rgba(167, 139, 250, 0.16);
     --mladsi-border: rgba(167, 139, 250, 0.45);
-    --friendly-accent: #fdba74;
-    --friendly-bg: rgba(251, 146, 60, 0.15);
-    --friendly-border: rgba(251, 146, 60, 0.45);
     --live-red: #ef4444;
     --win-green: #22c55e;
     --loss-red: #f87171;
@@ -252,12 +249,6 @@
     border-left-color: var(--mladsi-accent);
   }
 
-  .match-card.is-friendly {
-    border-style: dashed;
-    border-left-style: solid;
-    border-left-color: var(--friendly-accent);
-  }
-
   .match-card.is-live {
     border-color: rgba(239, 68, 68, 0.65);
     border-left: 4px solid var(--live-red);
@@ -269,13 +260,6 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-  }
-
-  .pills {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
   }
 
   .cat-pill {
@@ -294,16 +278,6 @@
     background: var(--mladsi-bg);
     color: var(--mladsi-accent);
     border-color: var(--mladsi-border);
-  }
-
-  .friendly-pill {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--friendly-bg);
-    color: var(--friendly-accent);
-    border: 1px solid var(--friendly-border);
   }
 
   .card-date {
@@ -378,7 +352,7 @@
     border: 1px solid rgba(56, 189, 248, 0.25);
   }
 
-  /* Sekce: aktuální zápas + následující zápasy mladších a starších žáků */
+  /* Sekce: aktuální zápas + následující ligové zápasy mladších a starších žáků */
   .section-block {
     margin-bottom: 22px;
   }
@@ -444,7 +418,7 @@
       Přímý přenos
     </div>
     <h1>TJ CEMENT HRANICE</h1>
-    <p class="subtitle">Mladší a starší žáci</p>
+    <p class="subtitle">Ligové zápasy • Mladší a starší žáci</p>
   </div>
 </header>
 
@@ -452,8 +426,8 @@
   <!-- 1. Skóre nad videem -->
   <section id="liveScoreboard" class="live-scoreboard" aria-label="Skóre zápasu">
     <div class="sb-top">
-      <span id="sbSource" class="sb-source">● Aktuální zápas</span>
-      <span id="sbCompetition">Soutěž</span>
+      <span id="sbSource" class="sb-source">● Ligový zápas</span>
+      <span id="sbCompetition">Liga</span>
       <span id="sbLastCheck">–</span>
     </div>
     <div class="sb-body">
@@ -478,15 +452,15 @@
     </div>
   </section>
 
-  <!-- 3. Zápas, který se hraje (se jménem soupeře a skóre) -->
+  <!-- 3. Zápas, který se hraje -->
   <section class="section-block" aria-label="Zápas, který se hraje">
     <h2 class="section-title">Zápas, který se hraje</h2>
     <div id="currentMatchContainer"></div>
   </section>
 
-  <!-- 4. Následující zápasy mladších i starších žáků (včetně přípravných) -->
-  <section class="section-block" aria-label="Následující zápasy mladších a starších žáků">
-    <h2 class="section-title">Následující zápasy</h2>
+  <!-- 4. Následující ligové zápasy mladších i starších žáků -->
+  <section class="section-block" aria-label="Následující ligové zápasy mladších a starších žáků">
+    <h2 class="section-title">Následující ligové zápasy</h2>
     <div class="next-grid">
       <div>
         <h3 class="col-heading mladsi">Mladší žáci</h3>
@@ -501,55 +475,26 @@
 </main>
 
 <script>
-  /*
-    Doplňování vlastních přípravných zápasů (které nikde jinde nejsou):
-    Přidejte objekt do pole MATCHES a nastavte friendly: true
-    (a category: "mladsi" nebo "starsi").
-  */
   const MATCHES = [
-    // Příklady přípravných zápasů – upravte nebo doplňte dle potřeby:
-    {
-      category: "mladsi",
-      categoryLabel: "Mladší žáci",
-      friendly: true,
-      date: "st 16. 12. 2026",
-      time: "16:30",
-      home: "TJ Cement Hranice",
-      away: "Přípravný soupeř MŽ",
-      scoreHome: null,
-      scoreAway: null,
-      venue: "Přípravné utkání (Hranice)",
-      status: "upcoming"
-    },
-    {
-      category: "starsi",
-      categoryLabel: "Starší žáci",
-      friendly: true,
-      date: "čt 17. 12. 2026",
-      time: "17:00",
-      home: "TJ Cement Hranice",
-      away: "Přípravný soupeř SŽ",
-      scoreHome: null,
-      scoreAway: null,
-      venue: "Přípravné utkání (Hranice)",
-      status: "upcoming"
-    },
+    // Starší žáci – Liga OLK-ZLK
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "10:30", home: "TJ Cement Hranice", away: "SK Žeravice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "ne 6. 12. 2026", time: "09:30", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 13. 2. 2027", time: "10:30", home: "TJ Rožnov p.R.", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 13. 2. 2027", time: "12:00", home: "SK Žeravice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 27. 2. 2027", time: "09:00", home: "TJ Cement Hranice", away: "TJ Sokol Centrum Haná", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 27. 2. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HBC Olomouc 1966", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 20. 3. 2027", time: "09:00", home: "Tatran Litovel", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 20. 3. 2027", time: "10:30", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 3. 4. 2027", time: "09:00", home: "TJ Cement Hranice", away: "SK Aktiv Olomouc", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 3. 4. 2027", time: "12:00", home: "TJ Cement Hranice", away: "TJ Sokol Osek n/B", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "pá 1. 5. 2027", time: "00:00", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "10:30", home: "Házená Velká Bystřice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HK Valaši Vsetín", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
 
-    // Starší žáci
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 7. 11. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 7. 11. 2026", time: "10:30", home: "TJ Cement Hranice", away: "SK Žeravice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "ne 6. 12. 2026", time: "09:30", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 13. 2. 2027", time: "10:30", home: "TJ Rožnov p.R.", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 13. 2. 2027", time: "12:00", home: "SK Žeravice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 27. 2. 2027", time: "09:00", home: "TJ Cement Hranice", away: "TJ Sokol Centrum Haná", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 27. 2. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HBC Olomouc 1966", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 20. 3. 2027", time: "09:00", home: "Tatran Litovel", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 20. 3. 2027", time: "10:30", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 3. 4. 2027", time: "09:00", home: "TJ Cement Hranice", away: "SK Aktiv Olomouc", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 3. 4. 2027", time: "12:00", home: "TJ Cement Hranice", away: "TJ Sokol Osek n/B", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "pá 1. 5. 2027", time: "00:00", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 22. 5. 2027", time: "10:30", home: "Házená Velká Bystřice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", friendly: false, date: "so 22. 5. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HK Valaši Vsetín", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" }
+    // Mladší žáci – Liga OLK (doplňte konkrétní ligové zápasy a soupeře)
+    { category: "mladsi", categoryLabel: "Mladší žáci", date: "so 12. 12. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Soupeř (Liga OLK)", scoreHome: null, scoreAway: null, venue: "Liga OLK – mladší žáci", status: "upcoming" },
+    { category: "mladsi", categoryLabel: "Mladší žáci", date: "so 12. 12. 2026", time: "10:30", home: "Soupeř (Liga OLK)", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK – mladší žáci", status: "upcoming" }
   ];
 
   const currentMatchContainer = document.getElementById("currentMatchContainer");
@@ -639,12 +584,9 @@
     const timePart = match.time && match.time !== "00:00" ? ` • ${match.time}` : "";
 
     return `
-      <article class="match-card ${isMladsi ? "cat-mladsi" : "cat-starsi"} ${match.friendly ? "is-friendly" : ""} ${isLive ? "is-live" : ""}">
+      <article class="match-card ${isMladsi ? "cat-mladsi" : "cat-starsi"} ${isLive ? "is-live" : ""}">
         <div class="card-top">
-          <div class="pills">
-            <span class="cat-pill ${isMladsi ? "mladsi" : ""}">${match.categoryLabel}</span>
-            ${match.friendly ? `<span class="friendly-pill">Přípravný zápas</span>` : ""}
-          </div>
+          <span class="cat-pill ${isMladsi ? "mladsi" : ""}">${match.categoryLabel}</span>
           <span class="card-date">${match.date}${timePart}</span>
         </div>
 
@@ -683,7 +625,7 @@
       scoreboard.classList.toggle("is-live", isLive);
       sbSource.textContent = isLive
         ? `● Právě se hraje (${current.categoryLabel})`
-        : `● ${current.categoryLabel}${current.friendly ? " – příprava" : ""}`;
+        : `● ${current.categoryLabel}`;
 
       sbHome.textContent = current.home;
       sbAway.textContent = current.away;
@@ -710,11 +652,11 @@
 
     nextMladsiContainer.innerHTML = nextMladsi.length > 0
       ? nextMladsi.map(renderMatchCard).join("")
-      : `<div class="match-card cat-mladsi"><span class="opponent-sub">Žádné další zápasy mladších žáků</span></div>`;
+      : `<div class="match-card cat-mladsi"><span class="opponent-sub">Žádné další ligové zápasy mladších žáků</span></div>`;
 
     nextStarsiContainer.innerHTML = nextStarsi.length > 0
       ? nextStarsi.map(renderMatchCard).join("")
-      : `<div class="match-card"><span class="opponent-sub">Žádné další zápasy starších žáků</span></div>`;
+      : `<div class="match-card"><span class="opponent-sub">Žádné další ligové zápasy starších žáků</span></div>`;
   }
 
   render();
