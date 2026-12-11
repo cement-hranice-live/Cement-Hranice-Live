@@ -112,7 +112,6 @@
 
   .scoreboard-card {
     background: linear-gradient(145deg, rgba(25, 55, 109, 0.85) 0%, rgba(11, 36, 71, 0.95) 100%);
-    backdrop-filter: blur(8px);
     border: 1px solid var(--starsi-border);
     border-radius: 18px;
     padding: 18px 20px;
@@ -122,11 +121,6 @@
 
   .scoreboard-card.cat-mladsi {
     border-color: var(--mladsi-border);
-  }
-
-  .scoreboard-card.is-live {
-    border-color: rgba(239, 68, 68, 0.75);
-    box-shadow: 0 14px 36px rgba(239, 68, 68, 0.18);
   }
 
   .sb-meta-bar {
@@ -201,13 +195,6 @@
     color: var(--cement-sky);
   }
 
-  .sb-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-
   .sb-score-display {
     background: #040d1d;
     border: 1px solid rgba(165, 215, 232, 0.25);
@@ -218,7 +205,6 @@
     letter-spacing: 0.06em;
     font-variant-numeric: tabular-nums;
     color: #ffffff;
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
   }
 
   .timer-panel {
@@ -276,25 +262,16 @@
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.15s ease, transform 0.1s ease;
   }
 
   .btn-ctrl:hover {
     background: #234b91;
   }
 
-  .btn-ctrl:active {
-    transform: scale(0.97);
-  }
-
   .btn-ctrl.primary {
     background: var(--cement-sky);
     color: #041124;
     border-color: var(--cement-sky);
-  }
-
-  .btn-ctrl.primary:hover {
-    background: #7dd3fc;
   }
 
   .video-section {
@@ -309,9 +286,10 @@
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   }
 
-  iframe {
+  .video-frame iframe {
     display: block;
     width: 100%;
+    min-height: 320px;
     aspect-ratio: 16 / 9;
     border: 0;
     border-radius: 12px;
@@ -321,15 +299,8 @@
     margin-bottom: 26px;
   }
 
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-
   .section-title {
-    margin: 0;
+    margin: 0 0 12px;
     font-size: 14px;
     font-weight: 800;
     text-transform: uppercase;
@@ -351,11 +322,6 @@
 
   .match-card.cat-mladsi {
     border-left-color: var(--mladsi-accent);
-  }
-
-  .match-card.is-live {
-    border-color: rgba(239, 68, 68, 0.65);
-    border-left: 5px solid var(--live-red);
   }
 
   .card-top {
@@ -431,24 +397,6 @@
     border: 1px solid rgba(239, 68, 68, 0.5);
   }
 
-  .score-win {
-    color: var(--win-green);
-    background: rgba(34, 197, 94, 0.14);
-    border: 1px solid rgba(34, 197, 94, 0.35);
-  }
-
-  .score-loss {
-    color: var(--loss-red);
-    background: rgba(248, 113, 113, 0.14);
-    border: 1px solid rgba(248, 113, 113, 0.35);
-  }
-
-  .score-draw {
-    color: var(--draw-amber);
-    background: rgba(251, 191, 36, 0.14);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-  }
-
   .score-upcoming {
     font-size: 13px;
     color: var(--cement-sky);
@@ -499,14 +447,6 @@
     gap: 12px;
   }
 
-  footer {
-    text-align: center;
-    padding: 20px 16px 34px;
-    color: var(--text-muted);
-    font-size: 13px;
-    border-top: 1px solid var(--border-subtle);
-  }
-
   @media (max-width: 740px) {
     .sb-main-grid {
       grid-template-columns: 1fr;
@@ -555,7 +495,7 @@
         <span id="sbHome" class="sb-team-name cement">TJ Cement Hranice</span>
       </div>
 
-      <div class="sb-center">
+      <div class="sb-score-wrap">
         <div id="sbScore" class="sb-score-display">0 : 0</div>
       </div>
 
@@ -563,4 +503,50 @@
         <span class="sb-role">Hosté</span>
         <span id="sbAway" class="sb-team-name">Soupeř</span>
       </div>
-    
+    </div>
+
+    <div class="timer-panel" aria-label="Časomíra utkání">
+      <div class="timer-readout">
+        <select id="halfSelect" class="timer-half-select" aria-label="Část utkání">
+          <option value="1. poločas">1. poločas</option>
+          <option value="Přestávka">Přestávka</option>
+          <option value="2. poločas">2. poločas</option>
+        </select>
+        <span id="timerClock" class="timer-clock">00:00</span>
+      </div>
+
+      <div class="timer-controls">
+        <button type="button" class="btn-ctrl primary" id="timerStartBtn">▶ Start</button>
+        <button type="button" class="btn-ctrl" id="timerPauseBtn">❚❚ Pauza</button>
+        <button type="button" class="btn-ctrl" id="timerResetBtn">↺ Reset</button>
+        <button type="button" class="btn-ctrl" id="homeGoalBtn">+1 Domácí</button>
+        <button type="button" class="btn-ctrl" id="awayGoalBtn">+1 Hosté</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="video-section" aria-label="Video z přenosu">
+    <div class="video-frame">
+      <iframe
+        src="https://auth.dcast.tv/embed/dbf10b5864f822fd0f46a7cf9a18df1d"
+        title="TJ Cement Hranice – video z přenosu"
+        allow="autoplay; fullscreen; encrypted-media; picture-in-picture; payment; clipboard-write"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section class="section-block" aria-label="Zápas, který se hraje">
+    <h2 class="section-title">Zápas, který se hraje</h2>
+    <div id="currentMatchContainer"></div>
+  </section>
+
+  <section class="section-block" aria-label="Následující zápasy mladších a starších žáků">
+    <h2 class="section-title">Následující zápasy</h2>
+    <div class="categories-grid">
+      <div>
+        <h3 class="col-title mladsi"><span class="dot"></span>Mladší žáci</h3>
+        <div id="nextMladsiContainer" class="cards-stack"></div>
+      </div>
+      <div>
+        <h3 class="col
