@@ -98,12 +98,22 @@
     padding: 22px 16px 48px;
   }
 
+  .section-title {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cement-ice);
+  }
+
+  /* Tabulka přímo nad videem */
   .scoreboard-card {
     background: linear-gradient(145deg, rgba(25, 55, 109, 0.88) 0%, rgba(11, 36, 71, 0.96) 100%);
     border: 1px solid rgba(56, 189, 248, 0.4);
     border-radius: 18px;
     padding: 20px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
   }
 
@@ -251,16 +261,7 @@
   }
 
   .video-section {
-    margin-bottom: 22px;
-  }
-
-  .section-title {
-    margin: 0 0 10px;
-    font-size: 14px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--cement-ice);
+    margin-bottom: 24px;
   }
 
   .video-frame {
@@ -357,62 +358,67 @@
 </header>
 
 <main>
-  <section class="scoreboard-card" aria-label="Časomíra, skóre, vyloučení a timeouty">
-    <div class="sb-top-bar">
-      <span id="sbCompetition">Liga OLK-ZLK – starší žáci</span>
-      <span id="sbVenue">📍 SH Žáčkova, Hranice</span>
-    </div>
-
-    <div class="sb-grid">
-      <!-- LEVÁ ČÁST: DOMÁCÍ -->
-      <div class="team-panel home">
-        <div class="team-tag">Domácí</div>
-        <div id="homeName" class="team-name cement">TJ Cement Hranice</div>
-        <div id="homeScore" class="team-score-box">0</div>
-
-        <div class="stat-row">
-          <span class="stat-label">Vyloučení (2m)</span>
-          <span id="homeSuspCount" class="stat-val susp">0</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Vyloučený hráč</span>
-          <span id="homeSuspendedPlayer" class="stat-val susp">–</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Timeouty</span>
-          <span id="homeTimeouts" class="stat-val timeout">0</span>
-        </div>
+  <!-- Tabulka umístěná přímo nad videem -->
+  <section aria-label="Časomíra, skóre, vyloučení a timeouty">
+    <h2 class="section-title">Přehled utkání</h2>
+    <div class="scoreboard-card">
+      <div class="sb-top-bar">
+        <span id="sbCompetition">Liga OLK-ZLK – starší žáci</span>
+        <span id="sbVenue">📍 SH Žáčkova, Hranice</span>
       </div>
 
-      <!-- STŘED: ČAS ZÁPASU A POLOČAS -->
-      <div class="clock-center">
-        <div id="matchHalf" class="half-badge">1. poločas</div>
-        <div id="matchClock" class="match-clock">00:00</div>
-        <div class="clock-caption">Čas utkání</div>
-      </div>
+      <div class="sb-grid">
+        <!-- LEVÁ ČÁST: DOMÁCÍ -->
+        <div class="team-panel home">
+          <div class="team-tag">Domácí</div>
+          <div id="homeName" class="team-name cement">TJ Cement Hranice</div>
+          <div id="homeScore" class="team-score-box">0</div>
 
-      <!-- PRAVÁ ČÁST: HOSTÉ -->
-      <div class="team-panel away">
-        <div class="team-tag">Hosté</div>
-        <div id="awayName" class="team-name">TJ Sokol Centrum Haná</div>
-        <div id="awayScore" class="team-score-box">0</div>
+          <div class="stat-row">
+            <span class="stat-label">Vyloučení (2m)</span>
+            <span id="homeSuspCount" class="stat-val susp">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Vyloučený hráč</span>
+            <span id="homeSuspendedPlayer" class="stat-val susp">–</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Timeouty</span>
+            <span id="homeTimeouts" class="stat-val timeout">0</span>
+          </div>
+        </div>
 
-        <div class="stat-row">
-          <span class="stat-label">Vyloučení (2m)</span>
-          <span id="awaySuspCount" class="stat-val susp">0</span>
+        <!-- STŘED: ČAS ZÁPASU A POLOČAS -->
+        <div class="clock-center">
+          <div id="matchHalf" class="half-badge">1. poločas</div>
+          <div id="matchClock" class="match-clock">00:00</div>
+          <div class="clock-caption">Čas utkání</div>
         </div>
-        <div class="stat-row">
-          <span class="stat-label">Vyloučený hráč</span>
-          <span id="awaySuspendedPlayer" class="stat-val susp">–</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Timeouty</span>
-          <span id="awayTimeouts" class="stat-val timeout">0</span>
+
+        <!-- PRAVÁ ČÁST: HOSTÉ -->
+        <div class="team-panel away">
+          <div class="team-tag">Hosté</div>
+          <div id="awayName" class="team-name">TJ Sokol Centrum Haná</div>
+          <div id="awayScore" class="team-score-box">0</div>
+
+          <div class="stat-row">
+            <span class="stat-label">Vyloučení (2m)</span>
+            <span id="awaySuspCount" class="stat-val susp">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Vyloučený hráč</span>
+            <span id="awaySuspendedPlayer" class="stat-val susp">–</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Timeouty</span>
+            <span id="awayTimeouts" class="stat-val timeout">0</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Video přímo pod tabulkou -->
   <section class="video-section" aria-label="Video z přenosu">
     <h2 class="section-title">Přímý videopřenos</h2>
     <div class="video-frame">
@@ -425,6 +431,7 @@
     </div>
   </section>
 
+  <!-- Aktuální zápas -->
   <section aria-label="Aktuální zápas">
     <h2 class="section-title">Aktuální zápas</h2>
     <div class="match-info-card">
