@@ -107,7 +107,6 @@
     padding: 22px 16px 48px;
   }
 
-  /* Tabule skóre + ukazatele trestů a timeoutů */
   .scoreboard-card {
     background: linear-gradient(145deg, rgba(25, 55, 109, 0.85) 0%, rgba(11, 36, 71, 0.95) 100%);
     border: 1px solid var(--starsi-border);
@@ -205,7 +204,6 @@
     color: #ffffff;
   }
 
-  /* Ukazatele skóre, trestů a timeoutů u časomíry */
   .indicators-bar {
     margin-top: 14px;
     padding-top: 12px;
@@ -550,14 +548,19 @@
 </footer>
 
 <script>
-  // Pouze budoucí / nadcházející zápasy (odehraná utkání jsou odstraněna)
+  /*
+    Upravte položky v UPCOMING_MATCHES přesně podle rozpisu na handball.cz:
+    - date: např. "13. 2. 2027"
+    - time: přesný čas výhozu např. "10:30" nebo "" (pokud čas ČSH teprve upřesní)
+    - status: "upcoming" | "live" | "finished"
+  */
   const UPCOMING_MATCHES = [
     // Mladší žáci – Liga OLK - mladší žáci
     {
       category: "mladsi",
       categoryLabel: "Mladší žáci",
-      date: "pá 29. 5. 2027",
-      time: "00:00",
+      date: "29. 5. 2027",
+      time: "",
       place: "Sokolka Horka nad Moravou",
       home: "Horka n.M. / Aktiv Olomouc",
       away: "TJ Cement Hranice",
@@ -575,7 +578,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 13. 2. 2027",
+      date: "13. 2. 2027",
       time: "10:30",
       place: "Rožnov pod Radhoštěm",
       home: "TJ Rožnov p.R.",
@@ -592,7 +595,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 13. 2. 2027",
+      date: "13. 2. 2027",
       time: "12:00",
       place: "Rožnov pod Radhoštěm",
       home: "SK Žeravice",
@@ -609,7 +612,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 27. 2. 2027",
+      date: "27. 2. 2027",
       time: "09:00",
       place: "SH Žáčkova, Hranice",
       home: "TJ Cement Hranice",
@@ -626,7 +629,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 27. 2. 2027",
+      date: "27. 2. 2027",
       time: "12:00",
       place: "SH Žáčkova, Hranice",
       home: "TJ Cement Hranice",
@@ -643,7 +646,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 20. 3. 2027",
+      date: "20. 3. 2027",
       time: "09:00",
       place: "Litovel",
       home: "Tatran Litovel",
@@ -660,7 +663,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 20. 3. 2027",
+      date: "20. 3. 2027",
       time: "10:30",
       place: "Litovel",
       home: "TJ Cement Hranice",
@@ -677,7 +680,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 3. 4. 2027",
+      date: "3. 4. 2027",
       time: "09:00",
       place: "SH Žáčkova, Hranice",
       home: "TJ Cement Hranice",
@@ -694,7 +697,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 3. 4. 2027",
+      date: "3. 4. 2027",
       time: "12:00",
       place: "SH Žáčkova, Hranice",
       home: "TJ Cement Hranice",
@@ -711,7 +714,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 22. 5. 2027",
+      date: "22. 5. 2027",
       time: "10:30",
       place: "Velká Bystřice",
       home: "Házená Velká Bystřice",
@@ -728,7 +731,7 @@
     {
       category: "starsi",
       categoryLabel: "Starší žáci",
-      date: "so 22. 5. 2027",
+      date: "22. 5. 2027",
       time: "12:00",
       place: "Velká Bystřice",
       home: "TJ Cement Hranice",
@@ -755,33 +758,39 @@
     return `${match.home} – ${match.away}`;
   }
 
+  function hasValidTime(timeStr = "") {
+    return /^\d{1,2}:\d{2}$/.test(timeStr.trim()) && timeStr.trim() !== "00:00";
+  }
+
   function parseTs(match) {
     const m = (match.date || "").match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
     if (!m) return Number.MAX_SAFE_INTEGER;
     const day = parseInt(m[1], 10);
     const month = parseInt(m[2], 10) - 1;
     const year = parseInt(m[3], 10);
-    let h = 0, min = 0;
-    const tm = (match.time || "").match(/^(\d{1,2}):(\d{2})$/);
-    if (tm) {
-      h = parseInt(tm[1], 10);
-      min = parseInt(tm[2], 10);
-      if (h === 0 && min === 0) { h = 23; min = 59; }
+
+    if (hasValidTime(match.time)) {
+      const [h, min] = match.time.trim().split(":").map(Number);
+      return new Date(year, month, day, h, min, 0).getTime();
     }
-    return new Date(year, month, day, h, min, 0).getTime();
+    return new Date(year, month, day, 23, 59, 0).getTime();
+  }
+
+  function formatDateTimeLabel(match) {
+    const timeText = hasValidTime(match.time) ? match.time.trim() : "Čas upřesní ČSH";
+    return `${match.date} • ${timeText}`;
   }
 
   function renderMatchCard(match) {
     const isMladsi = match.category === "mladsi";
     const opponent = getOpponent(match);
-    const timePart = match.time && match.time !== "00:00" ? ` • ${match.time}` : "";
-    const badgeText = match.time && match.time !== "00:00" ? `${match.date} • ${match.time}` : match.date;
+    const badgeText = hasValidTime(match.time) ? `${match.date} • ${match.time.trim()}` : match.date;
 
     return `
       <article class="match-card ${isMladsi ? "cat-mladsi" : "cat-starsi"}">
         <div class="card-top">
           <span class="cat-pill ${isMladsi ? "mladsi" : ""}">${match.categoryLabel}</span>
-          <span class="card-datetime">${match.date}${timePart}</span>
+          <span class="card-datetime">${formatDateTimeLabel(match)}</span>
         </div>
 
         <div>
@@ -799,11 +808,11 @@
 
   function renderAll() {
     const now = Date.now();
-    const upcomingOnly = UPCOMING_MATCHES
-      .filter(m => m.status === "upcoming" && parseTs(m) >= now - 2 * 3600 * 1000)
+    const sorted = [...UPCOMING_MATCHES]
+      .filter(m => m.status === "live" || (m.status === "upcoming" && parseTs(m) >= now - 2 * 3600 * 1000))
       .sort((a, b) => parseTs(a) - parseTs(b));
 
-    const current = upcomingOnly[0] || null;
+    const current = sorted.find(m => m.status === "live") || sorted[0] || null;
     const scoreboard = document.getElementById("scoreboard");
     const sbCategory = document.getElementById("sbCategory");
     const sbVenueTime = document.getElementById("sbVenueTime");
@@ -812,11 +821,9 @@
 
     if (current) {
       const isMladsi = current.category === "mladsi";
-      const timePart = current.time && current.time !== "00:00" ? ` • ${current.time}` : "";
-
       scoreboard.classList.toggle("cat-mladsi", isMladsi);
       sbCategory.textContent = `${current.categoryLabel} • ${current.competition}`;
-      sbVenueTime.textContent = `📍 ${current.place || "SH Žáčkova, Hranice"} • ${current.date}${timePart}`;
+      sbVenueTime.textContent = `📍 ${current.place || "SH Žáčkova, Hranice"} • ${formatDateTimeLabel(current)}`;
 
       sbHome.textContent = current.home;
       sbAway.textContent = current.away;
@@ -835,11 +842,11 @@
         `<div class="match-card"><span class="teams-sub">Žádné nadcházející zápasy</span></div>`;
     }
 
-    const nextMladsi = upcomingOnly
+    const nextMladsi = sorted
       .filter(m => m.category === "mladsi" && m !== current)
       .slice(0, 3);
 
-    const nextStarsi = upcomingOnly
+    const nextStarsi = sorted
       .filter(m => m.category === "starsi" && m !== current)
       .slice(0, 3);
 
