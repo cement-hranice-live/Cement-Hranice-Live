@@ -1,712 +1,829 @@
-```html
 <!DOCTYPE html>
-<html lang="cs" class="dark">
+<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TJ CEMENT HRANICE – ŽIVĚ</title>
-    <!-- Načtení Tailwind CSS pro moderní responzivní design -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font Inter pro čistou sportovní typografii -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        cement: {
-                            bg: '#071a33',       // Původní tmavě modré pozadí stránky
-                            header: '#102d52',   // Původní barva hlavičky a karet
-                            card: '#0d2544',     // Jemně odstíněné pozadí karet zápasů
-                            border: '#1e4273',   // Ohraničení prvků
-                            accent: '#38bdf8',   // Světle modrý sportovní akcent
-                            highlight: '#1d4ed8' // Zvýraznění týmu
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJ CEMENT HRANICE – ŽIVĚ</title>
+<style>
+  :root {
+    --bg-dark: #071a33;
+    --bg-header: #102d52;
+    --bg-card: #0d2544;
+    --bg-card-hover: #14345e;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --live-red: #ef4444;
+    --win-green: #22c55e;
+    --loss-red: #f87171;
+    --draw-amber: #fbbf24;
+    --text-main: #ffffff;
+    --text-muted: #b8c8dc;
+    --border-subtle: rgba(255, 255, 255, 0.12);
+  }
 
-    <style>
-        /* Vlastní jemné styly a animace */
-        body {
-            background-color: #071a33;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
+  * {
+    box-sizing: border-box;
+  }
 
-        /* Animace pulzujícího indikátoru živého vysílání */
-        @keyframes pulse-live {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-            50% {
-                transform: scale(1.35);
-                opacity: 0.45;
-            }
-        }
+  body {
+    margin: 0;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
 
-        .live-dot {
-            animation: pulse-live 1.8s infinite ease-in-out;
-        }
+  /* Hlavička */
+  header {
+    background: linear-gradient(180deg, #133663 0%, var(--bg-header) 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 28px 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
 
-        /* Jemný glow efekt kolem přehrávače */
-        .stream-glow {
-            box-shadow: 0 20px 50px -12px rgba(2, 12, 27, 0.85), 0 0 25px rgba(56, 189, 248, 0.12);
-        }
-    </style>
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--live-red);
+    border-radius: 50%;
+    animation: pulse 1.6s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(0.95); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.5; }
+    100% { transform: scale(0.95); opacity: 1; }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Hlavní obsah */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  /* Živá výsledková tabule napojená na ČSH */
+  .live-scoreboard {
+    background: linear-gradient(135deg, #102d52 0%, #0b203b 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 0 auto 18px;
+    max-width: 900px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .sb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .sb-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .sb-body {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .sb-team {
+    font-size: clamp(15px, 2.5vw, 19px);
+    font-weight: 700;
+  }
+
+  .sb-team.home {
+    text-align: right;
+  }
+
+  .sb-team.away {
+    text-align: left;
+  }
+
+  .sb-team.highlight {
+    color: var(--accent);
+  }
+
+  .sb-score-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sb-score {
+    background: #061428;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+
+  .sb-status {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fca5a5;
+  }
+
+  .sb-status.waiting {
+    color: var(--text-muted);
+  }
+
+  /* Přehrávač */
+  .player-section {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .player {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    background: #040f1f;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 11px;
+  }
+
+  /* Sekce zápasů z handball.cz */
+  .matches-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .matches-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .matches-title-group h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .matches-title-group p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    padding: 8px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #06162b;
+    border-color: var(--accent);
+  }
+
+  .refresh-btn {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .refresh-btn:hover {
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .status-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: rgba(7, 26, 51, 0.65);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .status-banner a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .status-banner a:hover {
+    text-decoration: underline;
+  }
+
+  .matches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .match-card {
+    display: grid;
+    grid-template-columns: 145px 1fr 115px;
+    align-items: center;
+    gap: 14px;
+    background: rgba(7, 26, 51, 0.75);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: background 0.2s ease;
+  }
+
+  .match-card:hover {
+    background: var(--bg-card-hover);
+  }
+
+  .match-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .match-date {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .category-pill {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .category-pill.mladsi {
+    background: rgba(167, 139, 250, 0.18);
+    color: #c4b5fd;
+  }
+
+  .match-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+  }
+
+  .team-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .team-highlight {
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .team-opponent {
+    color: var(--text-muted);
+  }
+
+  .match-venue {
+    font-size: 12px;
+    color: #8fa6c2;
+    margin-top: 2px;
+  }
+
+  .match-score-box {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .score-main {
+    font-size: 19px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    letter-spacing: 0.03em;
+    min-width: 84px;
+    text-align: center;
+  }
+
+  .score-win {
+    color: var(--win-green);
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .score-loss {
+    color: var(--loss-red);
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+  }
+
+  .score-draw {
+    color: var(--draw-amber);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+
+  .score-upcoming {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+
+  .score-half {
+    font-size: 12px;
+    color: #8fa6c2;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+    background: rgba(7, 26, 51, 0.45);
+    border-radius: 12px;
+    border: 1px dashed var(--border-subtle);
+  }
+
+  .empty-state a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px 16px 36px;
+    color: var(--text-muted);
+    font-size: 14px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 680px) {
+    .sb-body {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .sb-team.home,
+    .sb-team.away {
+      text-align: center;
+    }
+
+    .match-card {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .match-meta {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 8px;
+    }
+
+    .match-score-box {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+<body>
 
-    <!-- =====================================================================
-         1. HLAVIČKA WEBU (ČISTÁ TYPOGRAFIE BEZ LOGA)
-         ===================================================================== -->
-    <header class="bg-[#102d52] border-b border-[#1e4273] shadow-lg sticky top-0 z-30 backdrop-blur-md bg-opacity-95">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col items-center justify-center text-center">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#071a33]/85 border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-wider uppercase mb-2">
-                <span class="w-2 h-2 rounded-full bg-red-500 live-dot"></span>
-                Oficiální klubový přenos
+<header>
+  <div class="header-inner">
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      Přímý přenos
+    </div>
+    <h1>TJ CEMENT HRANICE</h1>
+    <p class="subtitle">ŽIVĚ</p>
+  </div>
+</header>
+
+<main>
+  <!-- Panel aktuálního skóre z ČSH (handball.cz) -->
+  <section class="live-scoreboard" aria-label="Aktuální stav utkání z ČSH">
+    <div class="sb-top">
+      <span class="sb-source">● Zápis ČSH (handball.cz)</span>
+      <span id="sbCompetition">Liga OLK-ZLK – Starší žáci</span>
+      <span id="sbLastCheck">Kontrola skóre: načítám…</span>
+    </div>
+    <div class="sb-body">
+      <div id="sbHome" class="sb-team home highlight">TJ Cement Hranice</div>
+      <div class="sb-score-wrap">
+        <div id="sbScore" class="sb-score">0 : 0</div>
+        <div id="sbStatus" class="sb-status waiting">Čeká na online zápis ČSH</div>
+      </div>
+      <div id="sbAway" class="sb-team away">Soupeř</div>
+    </div>
+  </section>
+
+  <!-- Přehrávač přenosu -->
+  <section class="player-section" aria-label="Živé vysílání">
+    <div class="player">
+      <iframe
+        src="https://auth.dcast.tv/embed/dbf10b5864f822fd0f46a7cf9a18df1d"
+        title="TJ Cement Hranice – živé vysílání"
+        allow="autoplay; fullscreen; encrypted-media; picture-in-picture; payment; clipboard-write"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Zápasy a výsledky z handball.cz -->
+  <section class="matches-section" aria-label="Zápasy a výsledky">
+    <div class="matches-header">
+      <div class="matches-title-group">
+        <h2>Zápasy a výsledky (handball.cz)</h2>
+        <p>Přehled utkání TJ Cement Hranice – Starší a Mladší žáci (sezóna 2026/2027)</p>
+      </div>
+      <button type="button" class="refresh-btn" id="refreshBtn" title="Znovu načíst data">
+        ↻ Aktualizovat data
+      </button>
+    </div>
+
+    <div class="controls-bar">
+      <div class="tabs" role="tablist" aria-label="Filtr věkové kategorie">
+        <button type="button" class="tab-btn active" data-category="all">Všechny kategorie</button>
+        <button type="button" class="tab-btn" data-category="starsi">Starší žáci</button>
+        <button type="button" class="tab-btn" data-category="mladsi">Mladší žáci</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filtr stavu utkání">
+        <button type="button" class="tab-btn active" data-status="all">Vše</button>
+        <button type="button" class="tab-btn" data-status="upcoming">Nadcházející</button>
+        <button type="button" class="tab-btn" data-status="finished">Odehrané</button>
+      </div>
+    </div>
+
+    <div class="status-banner">
+      <span id="dataSourceInfo">Načítám aktuální data ze soutěží ČSH…</span>
+      <div>
+        <a href="https://www.handball.cz/souteze/starsi-zaci/olk-starsi-zaci/detail/tym/c2801dfc-4ae4-44e4-91ae-7c3e4c23e25f" target="_blank" rel="noopener">Starší žáci ČSH ↗</a>
+        &nbsp;|&nbsp;
+        <a href="https://www.handball.cz/klub/ee6412d4-5977-492d-855e-7ee971f961b8" target="_blank" rel="noopener">Profil klubu ČSH ↗</a>
+      </div>
+    </div>
+
+    <div id="matchesContainer" class="matches-list"></div>
+  </section>
+</main>
+
+<footer>
+  <strong>TJ Cement Hranice</strong> &bull; Živé přenosy a výsledky z <a href="https://www.handball.cz/klub/ee6412d4-5977-492d-855e-7ee971f961b8" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">handball.cz</a>
+</footer>
+
+<script>
+  const HANDBALL_CONFIG = {
+    clubName: "TJ Cement Hranice",
+    jsonFeedUrl: "./zapasy.json",
+    clubProfileUrl: "https://www.handball.cz/klub/ee6412d4-5977-492d-855e-7ee971f961b8",
+    starsiZaciUrl: "https://www.handball.cz/souteze/starsi-zaci/olk-starsi-zaci/detail/tym/c2801dfc-4ae4-44e4-91ae-7c3e4c23e25f",
+    autoRefreshMs: 30000 // Automatická kontrola skóre z ČSH každých 30 sekund
+  };
+
+  // Ověřená data z oficiálního webu ČSH (handball.cz) pro sezónu 2026/2027
+  const VERIFIED_CSH_MATCHES = [
+    // Starší žáci – Liga OLK-ZLK (nadcházející / bez zadaného výsledku na ČSH)
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "10:30", home: "TJ Cement Hranice", away: "SK Žeravice", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "ne 6. 12. 2026", time: "09:30", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 13. 2. 2027", time: "10:30", home: "TJ Rožnov p.R.", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 13. 2. 2027", time: "12:00", home: "SK Žeravice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 27. 2. 2027", time: "09:00", home: "TJ Cement Hranice", away: "TJ Sokol Centrum Haná", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 27. 2. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HBC Olomouc 1966", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 20. 3. 2027", time: "09:00", home: "Tatran Litovel", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 20. 3. 2027", time: "10:30", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 3. 4. 2027", time: "09:00", home: "TJ Cement Hranice", away: "SK Aktiv Olomouc", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 3. 4. 2027", time: "12:00", home: "TJ Cement Hranice", away: "TJ Sokol Osek n/B", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "pá 1. 5. 2027", time: "00:00", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "10:30", home: "Házená Velká Bystřice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HK Valaši Vsetín", scoreHome: null, scoreAway: null, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
+
+    // Starší žáci – Liga OLK-ZLK (odehraná utkání podzim 2026)
+    { category: "starsi", categoryLabel: "Starší žáci", date: "ne 25. 10. 2026", time: "12:00", home: "TJ Sokol Osek n/B", away: "TJ Cement Hranice", scoreHome: 17, scoreAway: 25, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "ne 25. 10. 2026", time: "10:30", home: "TJ Sokol Centrum Haná", away: "TJ Cement Hranice", scoreHome: 35, scoreAway: 23, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 10. 10. 2026", time: "12:00", home: "TJ Cement Hranice", away: "HK Valaši Vsetín", scoreHome: 53, scoreAway: 22, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 10. 10. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Házená Velká Bystřice", scoreHome: 20, scoreAway: 37, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 26. 9. 2026", time: "10:30", home: "TJ Cement Hranice", away: "SK Aktiv Olomouc", scoreHome: 32, scoreAway: 42, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 26. 9. 2026", time: "09:00", home: "Tatran Litovel", away: "TJ Cement Hranice", scoreHome: 38, scoreAway: 23, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 12. 9. 2026", time: "12:00", home: "TJ Rožnov p.R.", away: "TJ Cement Hranice", scoreHome: 32, scoreAway: 22, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" },
+    { category: "starsi", categoryLabel: "Starší žáci", date: "so 12. 9. 2026", time: "10:30", home: "HBC Olomouc 1966", away: "TJ Cement Hranice", scoreHome: 40, scoreAway: 28, halfScore: "", venue: "Liga OLK-ZLK – starší žáci", status: "finished" }
+  ];
+
+  let allMatches = [];
+  let activeCategory = "all";
+  let activeStatus = "all";
+
+  const matchesContainer = document.getElementById("matchesContainer");
+  const dataSourceInfo = document.getElementById("dataSourceInfo");
+  const refreshBtn = document.getElementById("refreshBtn");
+
+  function isCement(teamName) {
+    return teamName.toLowerCase().includes("hranice") || teamName.toLowerCase().includes("cement");
+  }
+
+  function getMatchResultClass(match) {
+    if (match.status !== "finished" || match.scoreHome === null || match.scoreAway === null) {
+      return "score-upcoming";
+    }
+    const cementIsHome = isCement(match.home);
+    const cementScore = cementIsHome ? match.scoreHome : match.scoreAway;
+    const oppScore = cementIsHome ? match.scoreAway : match.scoreHome;
+
+    if (cementScore > oppScore) return "score-win";
+    if (cementScore < oppScore) return "score-loss";
+    return "score-draw";
+  }
+
+  // Aktualizace horní výsledkové tabule z dat ČSH
+  function updateLiveScoreboard(matches, liveMatchOverride = null) {
+    const sbHome = document.getElementById("sbHome");
+    const sbAway = document.getElementById("sbAway");
+    const sbScore = document.getElementById("sbScore");
+    const sbStatus = document.getElementById("sbStatus");
+    const sbCompetition = document.getElementById("sbCompetition");
+    const sbLastCheck = document.getElementById("sbLastCheck");
+
+    const nowTime = new Date().toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    sbLastCheck.textContent = `Aktualizováno: ${nowTime}`;
+
+    // 1. Pokud feed zapasy.json obsahuje přímo rozehraný zápas (status: "live")
+    const featured = liveMatchOverride
+      || matches.find(m => m.status === "live")
+      || matches.find(m => m.status === "upcoming")
+      || matches[0];
+
+    if (!featured) return;
+
+    sbHome.textContent = featured.home;
+    sbAway.textContent = featured.away;
+    sbHome.classList.toggle("highlight", isCement(featured.home));
+    sbAway.classList.toggle("highlight", isCement(featured.away));
+    sbCompetition.textContent = featured.venue || featured.categoryLabel;
+
+    if (featured.status === "live" && featured.scoreHome !== null && featured.scoreAway !== null) {
+      sbScore.textContent = `${featured.scoreHome} : ${featured.scoreAway}`;
+      sbStatus.textContent = featured.halfScore ? `Živě z ČSH (${featured.halfScore})` : "Živě z online zápisu ČSH";
+      sbStatus.classList.remove("waiting");
+    } else if (featured.status === "finished" && featured.scoreHome !== null) {
+      sbScore.textContent = `${featured.scoreHome} : ${featured.scoreAway}`;
+      sbStatus.textContent = `Konečný výsledek ČSH (${featured.date})`;
+      sbStatus.classList.add("waiting");
+    } else {
+      sbScore.textContent = "0 : 0";
+      sbStatus.textContent = `Plánováno: ${featured.date} v ${featured.time} (čeká na zápis ČSH)`;
+      sbStatus.classList.add("waiting");
+    }
+  }
+
+  function renderMatches() {
+    const filtered = allMatches.filter(m => {
+      const catOk = activeCategory === "all" || m.category === activeCategory;
+      const statusOk = activeStatus === "all" || m.status === activeStatus;
+      return catOk && statusOk;
+    });
+
+    if (filtered.length === 0) {
+      if (activeCategory === "mladsi") {
+        matchesContainer.innerHTML = `
+          <div class="empty-state">
+            Pro kategorii <strong>Mladší žáci (Liga OLK)</strong> nejsou v lokálním přehledu zatím načteny jednotlivé zápasy.<br>
+            Aktuální rozpis a zápisy z utkání najdete přímo na <a href="${HANDBALL_CONFIG.clubProfileUrl}" target="_blank" rel="noopener">profilu klubu TJ Cement Hranice na handball.cz ↗</a>.
+          </div>
+        `;
+      } else {
+        matchesContainer.innerHTML = `
+          <div class="empty-state">
+            Pro zvolený filtr nebyla nalezena žádná utkání.
+          </div>
+        `;
+      }
+      return;
+    }
+
+    matchesContainer.innerHTML = filtered.map(match => {
+      const scoreClass = getMatchResultClass(match);
+      const isPlayed = (match.status === "finished" || match.status === "live") && match.scoreHome !== null;
+      const scoreText = isPlayed ? `${match.scoreHome} : ${match.scoreAway}` : `${match.time}`;
+      const halfText = isPlayed
+        ? (match.status === "live" ? "Průběžný stav ČSH" : (match.halfScore ? `Poločas ${match.halfScore}` : "Konečný stav"))
+        : "Plánovaný výhoz";
+
+      return `
+        <article class="match-card">
+          <div class="match-meta">
+            <span class="match-date">${match.date}</span>
+            <span class="category-pill ${match.category}">${match.categoryLabel}</span>
+          </div>
+
+          <div class="match-teams">
+            <div class="team-row">
+              <span class="${isCement(match.home) ? "team-highlight" : "team-opponent"}">${match.home}</span>
             </div>
-            <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-none">
-                TJ CEMENT HRANICE
-            </h1>
-            <p class="text-xs sm:text-base font-semibold tracking-widest text-sky-300 mt-1.5 uppercase">
-                ŽIVĚ
-            </p>
-        </div>
-    </header>
-
-    <!-- =====================================================================
-         2. HLAVNÍ OBSAH STRÁNKY
-         ===================================================================== -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10 sm:space-y-14">
-
-        <!-- SEKCE A: ŽIVÉ VYSÍLÁNÍ (16:9 dcast.tv) -->
-        <section id="prenos" aria-labelledby="stream-heading" class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="flex items-center gap-3">
-                    <span class="flex h-3.5 w-3.5 relative">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500"></span>
-                    </span>
-                    <h2 id="stream-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                        Živé vysílání ze sportovní haly
-                    </h2>
-                </div>
-                <span class="text-xs sm:text-sm text-slate-300 bg-[#102d52] border border-[#1e4273] px-3 py-1 rounded-lg self-start sm:self-auto">
-                    Přenos: <strong class="text-sky-300">dcast.tv</strong> • HD kvalita
-                </span>
+            <div class="team-row">
+              <span class="${isCement(match.away) ? "team-highlight" : "team-opponent"}">${match.away}</span>
             </div>
+            <div class="match-venue">${match.venue}</div>
+          </div>
 
-            <!-- Kontejner videa v pevném poměru stran 16:9 -->
-            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border-2 border-[#1e4273] stream-glow">
-                <iframe 
-                    src="https://auth.dcast.tv/embed/dbf10b5864f822fd0f46a7cf9a18df1d" 
-                    title="Živé vysílání – TJ Cement Hranice"
-                    class="absolute inset-0 w-full h-full border-0"
-                    allow="autoplay; fullscreen; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-            </div>
+          <div class="match-score-box">
+            <div class="score-main ${scoreClass}">${scoreText}</div>
+            <div class="score-half">${halfText}</div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
 
-            <!-- Informační lišta pod přehrávačem -->
-            <div class="bg-[#102d52]/70 border border-[#1e4273] rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-200">
-                <p>
-                    <strong class="text-white">Tip pro sledování:</strong> Pokud se přenos nespustí automaticky, klikněte na ikonu přehrávání přímo v okně videa nebo obnovte stránku.
-                </p>
-                <a href="https://www.handball.cz" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 font-semibold whitespace-nowrap underline underline-offset-4">
-                    Oficiální portál ČSH (handball.cz) &rarr;
-                </a>
-            </div>
-        </section>
+  async function loadHandballData(isSilent = false) {
+    if (!isSilent) {
+      refreshBtn.textContent = "Načítám…";
+      refreshBtn.disabled = true;
+    }
 
-        <!-- SEKCE B: ZÁPASY A VÝSLEDKY (HANDBALL.CZ) -->
-        <section id="zapasy" aria-labelledby="matches-heading" class="space-y-6">
-            
-            <!-- Hlavička sekce + Ovládací prvky -->
-            <div class="bg-[#102d52] border border-[#1e4273] rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <h2 id="matches-heading" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                            Zápasy a výsledky <span class="text-sky-400">(handball.cz)</span>
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                            Přehled utkání mládežnických družstev <strong class="text-white">TJ Cement Hranice</strong> – Starší a Mladší žáci
-                        </p>
-                    </div>
+    try {
+      const response = await fetch(`${HANDBALL_CONFIG.jsonFeedUrl}?t=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Feed zapasy.json zatím neexistuje");
 
-                    <!-- Indikátor zdroje dat + Tlačítko pro ruční obnovení -->
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <div id="data-source-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071a33] border border-[#1e4273] text-xs font-medium text-slate-300">
-                            <span id="data-source-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                            <span id="data-source-text">Načítám data...</span>
-                        </div>
+      const data = await response.json();
+      if (data && Array.isArray(data.matches) && data.matches.length > 0) {
+        allMatches = data.matches;
+        const updatedLabel = data.updatedAt ? ` (${data.updatedAt})` : "";
+        dataSourceInfo.textContent = `Aktuální data z handball.cz${updatedLabel}`;
+        updateLiveScoreboard(allMatches, data.liveMatch || null);
+      } else {
+        throw new Error("Prázdný seznam utkání");
+      }
+    } catch (err) {
+      allMatches = VERIFIED_CSH_MATCHES;
+      dataSourceInfo.textContent = "Zobrazena ověřená data z ČSH (handball.cz – sezóna 2026/2027).";
+      updateLiveScoreboard(allMatches);
+    }
 
-                        <button id="refresh-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm">
-                            <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                            </svg>
-                            Obnovit data
-                        </button>
-                    </div>
-                </div>
+    renderMatches();
+    if (!isSilent) {
+      refreshBtn.textContent = "↻ Aktualizovat data";
+      refreshBtn.disabled = false;
+    }
+  }
 
-                <!-- Lišta filtrů: Kategorie + Stav zápasu -->
-                <div class="pt-4 border-t border-[#1e4273]/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    
-                    <!-- Přepínač kategorií -->
-                    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Výběr věkové kategorie">
-                        <button type="button" data-category="all" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-500 text-slate-950 shadow">
-                            Všechny kategorie
-                        </button>
-                        <button type="button" data-category="starsi" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-[#071a33] text-slate-200 hover:bg-[#0b2342] border border-[#1e4273]">
-                            Starší žáci
-                        </button>
-                        <button type="button" data-category="mladsi" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-[#071a33] text-slate-200 hover:bg-[#0b2342] border border-[#1e4273]">
-                            Mladší žáci
-                        </button>
-                    </div>
+  document.querySelectorAll("[data-category]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-category]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.category;
+      renderMatches();
+    });
+  });
 
-                    <!-- Filtr stavu (Vše / Nadcházející / Odehrané) -->
-                    <div class="flex items-center gap-1.5 bg-[#071a33] p-1.5 rounded-xl border border-[#1e4273] self-start lg:self-auto" role="group" aria-label="Filtr stavu utkání">
-                        <button type="button" data-status="all" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#102d52] text-white shadow-sm">
-                            Vše
-                        </button>
-                        <button type="button" data-status="upcoming" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white">
-                            Nadcházející
-                        </button>
-                        <button type="button" data-status="finished" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white">
-                            Odehrané
-                        </button>
-                    </div>
-                </div>
-            </div>
+  document.querySelectorAll("[data-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-status]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeStatus = btn.dataset.status;
+      renderMatches();
+    });
+  });
 
-            <!-- Kontejner pro vykreslení karet zápasů -->
-            <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-                <!-- Zápasy se zde dynamicky vygenerují pomocí JavaScriptu -->
-            </div>
+  refreshBtn.addEventListener("click", () => loadHandballData(false));
 
-            <!-- Odkazy na oficiální rozpis soutěží ČSH -->
-            <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 px-1">
-                <span>Klub: <strong class="text-slate-200">TJ Cement Hranice</strong> • Zdroj dat: Český svaz házené (handball.cz)</span>
-                <div class="flex flex-wrap gap-4">
-                    <a id="link-starsi" href="https://www.handball.cz" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">
-                        Soutěž Starší žáci &nearr;
-                    </a>
-                    <a id="link-mladsi" href="https://www.handball.cz" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">
-                        Soutěž Mladší žáci &nearr;
-                    </a>
-                </div>
-            </div>
-        </section>
+  // Prvotní načtení a průběžná kontrola každých 30 s
+  loadHandballData(false);
+  setInterval(() => loadHandballData(true), HANDBALL_CONFIG.autoRefreshMs);
+</script>
 
-    </main>
-
-    <!-- =====================================================================
-         3. PATIČKA STRÁNKY
-         ===================================================================== -->
-    <footer class="bg-[#102d52] border-t border-[#1e4273] mt-auto">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-                <p class="font-bold text-white text-sm sm:text-base">TJ Cement Hranice</p>
-                <p class="text-xs text-slate-300 mt-0.5">Přímé přenosy a výsledkový servis</p>
-            </div>
-            <p class="text-xs text-slate-400">
-                &copy; <span id="current-year"></span> TJ Cement Hranice. Všechna práva vyhrazena.
-            </p>
-        </div>
-    </footer>
-
-    <!-- =====================================================================
-         4. JAVASCRIPT MODUL PRO NAČÍTÁNÍ A ZOBRAZENÍ DAT Z HANDBALL.CZ
-         ===================================================================== -->
-    <script>
-        /**
-         * KONFIGURACE ZDROJŮ HANDBALL.CZ PRO TJ CEMENT HRANICE
-         * ---------------------------------------------------------------------
-         * Zde můžete kdykoli upravit přímé URL adresy konkrétních soutěží nebo
-         * týmových karet na webu handball.cz (např. Zlínský / Olomoucký kraj).
-         */
-        const HANDBALL_CONFIG = {
-            clubKeyword: 'Hranice',
-            competitions: {
-                starsi: {
-                    label: 'Starší žáci',
-                    // Odkaz na soutěž / klubový přehled na handball.cz
-                    url: 'https://www.handball.cz/souteze/muzi/starsi-zaci',
-                },
-                mladsi: {
-                    label: 'Mladší žáci',
-                    // Odkaz na soutěž / klubový přehled na handball.cz
-                    url: 'https://www.handball.cz/souteze/muzi/mladsi-zaci',
-                }
-            },
-            // Veřejná CORS proxy pro případ, že prohlížeč blokuje přímý dotaz na handball.cz
-            corsProxy: 'https://api.allorigins.win/get?url='
-        };
-
-        /**
-         * ZÁLOŽNÍ / UKÁZKOVÁ DATA ZÁPASŮ (FALLBACK)
-         * Použije se automaticky, pokud portál handball.cz nevrátí strojově čitelná data
-         * nebo pokud prohlížeč zablokuje externí CORS požadavek.
-         */
-        const FALLBACK_MATCHES = [
-            {
-                id: 'sz-1',
-                category: 'starsi',
-                categoryLabel: 'Starší žáci',
-                competition: 'Liga starších žáků – Morava',
-                date: '14. 12. 2026',
-                time: '10:30',
-                homeTeam: 'TJ Cement Hranice',
-                awayTeam: 'HC Zubří',
-                status: 'live', // 'live' | 'finished' | 'upcoming'
-                scoreHome: 18,
-                scoreAway: 16,
-                halftimeScore: '14:12',
-                venue: 'SH Hranice'
-            },
-            {
-                id: 'mz-1',
-                category: 'mladsi',
-                categoryLabel: 'Mladší žáci',
-                competition: 'Krajský přebor mladších žáků',
-                date: '14. 12. 2026',
-                time: '12:00',
-                homeTeam: 'TJ Cement Hranice',
-                awayTeam: 'SKKP Handball Brno',
-                status: 'upcoming',
-                scoreHome: null,
-                scoreAway: null,
-                halftimeScore: null,
-                venue: 'SH Hranice'
-            },
-            {
-                id: 'sz-2',
-                category: 'starsi',
-                categoryLabel: 'Starší žáci',
-                competition: 'Liga starších žáků – Morava',
-                date: '06. 12. 2026',
-                time: '11:00',
-                homeTeam: 'HCB Karviná',
-                awayTeam: 'TJ Cement Hranice',
-                status: 'finished',
-                scoreHome: 25,
-                scoreAway: 27,
-                halftimeScore: '13:14',
-                venue: 'SH Karviná'
-            },
-            {
-                id: 'mz-2',
-                category: 'mladsi',
-                categoryLabel: 'Mladší žáci',
-                competition: 'Krajský přebor mladších žáků',
-                date: '05. 12. 2026',
-                time: '09:30',
-                homeTeam: 'TJ Cement Hranice',
-                awayTeam: 'TJ Sokol Centrum Haná',
-                status: 'finished',
-                scoreHome: 22,
-                scoreAway: 17,
-                halftimeScore: '11:8',
-                venue: 'SH Hranice'
-            },
-            {
-                id: 'sz-3',
-                category: 'starsi',
-                categoryLabel: 'Starší žáci',
-                competition: 'Liga starších žáků – Morava',
-                date: '20. 12. 2026',
-                time: '14:00',
-                homeTeam: 'TJ Cement Hranice',
-                awayTeam: 'TJ Tatran Litovel',
-                status: 'upcoming',
-                scoreHome: null,
-                scoreAway: null,
-                halftimeScore: null,
-                venue: 'SH Hranice'
-            },
-            {
-                id: 'mz-3',
-                category: 'mladsi',
-                categoryLabel: 'Mladší žáci',
-                competition: 'Krajský přebor mladších žáků',
-                date: '21. 12. 2026',
-                time: '10:00',
-                homeTeam: 'TJ Sokol Nové Veselí',
-                awayTeam: 'TJ Cement Hranice',
-                status: 'upcoming',
-                scoreHome: null,
-                scoreAway: null,
-                halftimeScore: null,
-                venue: 'SH Nové Veselí'
-            }
-        ];
-
-        // Stav aplikace
-        const state = {
-            matches: [],
-            selectedCategory: 'all', // 'all' | 'starsi' | 'mladsi'
-            selectedStatus: 'all',   // 'all' | 'upcoming' | 'finished'
-            isLiveSource: false
-        };
-
-        // Reference na DOM elementy
-        const matchesContainer = document.getElementById('matches-container');
-        const dataSourceDot = document.getElementById('data-source-dot');
-        const dataSourceText = document.getElementById('data-source-text');
-        const refreshBtn = document.getElementById('refresh-btn');
-        const refreshIcon = document.getElementById('refresh-icon');
-
-        /**
-         * Pokusí se načíst a naparsovat zápasy TJ Cement Hranice z handball.cz přes CORS proxy.
-         * Pokud se vzdálené HTML nepodaří stáhnout nebo neobsahuje zápasy Hranic,
-         * bezpečně vrátí záložní data, aby web vždy spolehlivě fungoval.
-         */
-        async function fetchHandballCzData() {
-            setLoadingState(true);
-
-            try {
-                const fetchedMatches = [];
-
-                // Paralelní stažení obou kategorií (Starší a Mladší žáci)
-                const entries = Object.entries(HANDBALL_CONFIG.competitions);
-                const results = await Promise.allSettled(
-                    entries.map(async ([catKey, config]) => {
-                        const proxyUrl = `${HANDBALL_CONFIG.corsProxy}${encodeURIComponent(config.url)}`;
-                        const controller = new AbortController();
-                        const timeoutId = setTimeout(() => controller.abort(), 6500);
-
-                        const response = await fetch(proxyUrl, { signal: controller.signal });
-                        clearTimeout(timeoutId);
-
-                        if (!response.ok) {
-                            throw new Error(`HTTP chyba ${response.status}`);
-                        }
-
-                        const payload = await response.json();
-                        if (!payload || !payload.contents) {
-                            throw new Error('Prázdná odpověď z proxy');
-                        }
-
-                        return parseHandballHtml(payload.contents, catKey, config.label);
-                    })
-                );
-
-                results.forEach(res => {
-                    if (res.status === 'fulfilled' && Array.isArray(res.value)) {
-                        fetchedMatches.push(...res.value);
-                    }
-                });
-
-                if (fetchedMatches.length > 0) {
-                    state.matches = fetchedMatches;
-                    state.isLiveSource = true;
-                    updateSourceIndicator(true, `Živá data z handball.cz (${fetchedMatches.length} utkání)`);
-                } else {
-                    throw new Error('Nenalezeny žádné zápasy Hranic v aktuálním HTML');
-                }
-            } catch (error) {
-                console.info('Používám záložní přehled zápasů (důvod:', error.message, ')');
-                state.matches = [...FALLBACK_MATCHES];
-                state.isLiveSource = false;
-                updateSourceIndicator(false, 'Přehled zápasů (záložní data • handball.cz)');
-            } finally {
-                setLoadingState(false);
-                renderMatches();
-            }
-        }
-
-        /**
-         * Parser HTML struktury ze stránek handball.cz
-         * Hledá řádky tabulek nebo karty utkání obsahující klub "Hranice".
-         */
-        function parseHandballHtml(htmlString, categoryKey, categoryLabel) {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(htmlString, 'text/html');
-            const parsed = [];
-
-            // Hledáme řádky tabulky nebo bloky utkání na portálu ČSH
-            const rows = doc.querySelectorAll('tr, .match-item, .game-row');
-
-            rows.forEach((row, index) => {
-                const text = row.textContent.replace(/\s+/g, ' ').trim();
-                if (!text.toLowerCase().includes(HANDBALL_CONFIG.clubKeyword.toLowerCase())) {
-                    return;
-                }
-
-                // Pokus o extrakci data (DD.MM.YYYY nebo DD. MM. YYYY)
-                const dateMatch = text.match(/(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})/);
-                // Pokus o extrakci času (HH:MM)
-                const timeMatch = text.match(/(\d{1,2}:\d{2})/);
-                // Pokus o extrakci skóre (např. 24:19 nebo 24 : 19)
-                const scoreMatch = text.match(/(\d{1,2})\s*:\s*(\d{1,2})(?!\d)/g);
-
-                // Zkusíme najít buňky v řádku
-                const cells = Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim()).filter(Boolean);
-
-                if (cells.length >= 3 && dateMatch) {
-                    const teamCells = cells.filter(c => c.length > 3 && !/^\d{1,2}\.\s*\d{1,2}/.test(c) && !/^\d{1,2}:\d{2}$/.test(c));
-                    const homeTeam = teamCells[0] || 'TJ Cement Hranice';
-                    const awayTeam = teamCells[1] || 'Soupeř';
-
-                    let scoreHome = null;
-                    let scoreAway = null;
-                    let status = 'upcoming';
-
-                    // Pokud existuje skóre odlišné od času
-                    if (scoreMatch && scoreMatch.length > 0) {
-                        const possibleScore = scoreMatch.find(s => s !== (timeMatch ? timeMatch[0] : ''));
-                        if (possibleScore) {
-                            const parts = possibleScore.split(':').map(n => parseInt(n.trim(), 10));
-                            scoreHome = parts[0];
-                            scoreAway = parts[1];
-                            status = 'finished';
-                        }
-                    }
-
-                    parsed.push({
-                        id: `${categoryKey}-live-${index}`,
-                        category: categoryKey,
-                        categoryLabel: categoryLabel,
-                        competition: `${categoryLabel} – ČSH`,
-                        date: dateMatch[1],
-                        time: timeMatch ? timeMatch[1] : '—',
-                        homeTeam,
-                        awayTeam,
-                        status,
-                        scoreHome,
-                        scoreAway,
-                        halftimeScore: null,
-                        venue: 'handball.cz'
-                    });
-                }
-            });
-
-            return parsed;
-        }
-
-        /**
-         * Aktualizuje indikátor stavu načtení dat v hlavičce sekce
-         */
-        function updateSourceIndicator(isLive, message) {
-            dataSourceText.textContent = message;
-            dataSourceDot.className = `w-2 h-2 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-sky-400'}`;
-        }
-
-        /**
-         * Vizuální stav načítání na tlačítku Obnovit
-         */
-        function setLoadingState(isLoading) {
-            if (isLoading) {
-                refreshBtn.disabled = true;
-                refreshBtn.classList.add('opacity-70');
-                refreshIcon.classList.add('animate-spin');
-                dataSourceText.textContent = 'Synchronizuji s handball.cz...';
-                dataSourceDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
-            } else {
-                refreshBtn.disabled = false;
-                refreshBtn.classList.remove('opacity-70');
-                refreshIcon.classList.remove('animate-spin');
-            }
-        }
-
-        /**
-         * Zvýrazní název týmu TJ Cement Hranice v kartě zápasu
-         */
-        function formatTeamName(name) {
-            const isCement = name.toLowerCase().includes('hranice');
-            if (isCement) {
-                return `<span class="font-extrabold text-sky-300">${escapeHtml(name)}</span>`;
-            }
-            return `<span class="font-semibold text-slate-100">${escapeHtml(name)}</span>`;
-        }
-
-        /**
-         * Ochrana proti XSS při vykreslování externího textu
-         */
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        /**
-         * Vykreslí vyfiltrované zápasy do responzivní mřížky
-         */
-        function renderMatches() {
-            const filtered = state.matches.filter(match => {
-                const categoryMatch = state.selectedCategory === 'all' || match.category === state.selectedCategory;
-                
-                let statusMatch = true;
-                if (state.selectedStatus === 'upcoming') {
-                    statusMatch = match.status === 'upcoming' || match.status === 'live';
-                } else if (state.selectedStatus === 'finished') {
-                    statusMatch = match.status === 'finished';
-                }
-
-                return categoryMatch && statusMatch;
-            });
-
-            if (filtered.length === 0) {
-                matchesContainer.innerHTML = `
-                    <div class="col-span-full bg-[#0d2544] border border-[#1e4273] rounded-2xl p-8 text-center space-y-2">
-                        <p class="text-base sm:text-lg font-bold text-white">Pro zvolený filtr nebyly nalezeny žádné zápasy.</p>
-                        <p class="text-xs sm:text-sm text-slate-300">Zkuste přepnout věkovou kategorii nebo zobrazit všechna utkání.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            matchesContainer.innerHTML = filtered.map(match => {
-                // Odznak kategorie (Starší vs. Mladší žáci)
-                const isStarsi = match.category === 'starsi';
-                const categoryBadgeClass = isStarsi
-                    ? 'bg-sky-500/20 text-sky-300 border-sky-400/30'
-                    : 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30';
-
-                // Odznak stavu zápasu (Živě / Odehráno / Nadcházející)
-                let statusBadge = '';
-                if (match.status === 'live') {
-                    statusBadge = `
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase tracking-wide">
-                            <span class="w-2 h-2 rounded-full bg-red-500 live-dot"></span>
-                            Právě se hraje
-                        </span>
-                    `;
-                } else if (match.status === 'finished') {
-                    statusBadge = `
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-                            Odehráno
-                        </span>
-                    `;
-                } else {
-                    statusBadge = `
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs font-semibold">
-                            Nadcházející
-                        </span>
-                    `;
-                }
-
-                // Zobrazení skóre nebo času výhozu
-                let scoreBlock = '';
-                if (match.scoreHome !== null && match.scoreAway !== null) {
-                    const halftimeHtml = match.halftimeScore
-                        ? `<span class="text-[11px] text-slate-400 font-medium mt-0.5">(${escapeHtml(match.halftimeScore)})</span>`
-                        : '';
-                    
-                    scoreBlock = `
-                        <div class="flex flex-col items-center justify-center bg-[#071a33] border border-[#1e4273] rounded-xl px-3.5 py-2 min-w-[84px]">
-                            <span class="text-lg sm:text-xl font-black tracking-tight text-white">
-                                ${match.scoreHome} : ${match.scoreAway}
-                            </span>
-                            ${halftimeHtml}
-                        </div>
-                    `;
-                } else {
-                    scoreBlock = `
-                        <div class="flex flex-col items-center justify-center bg-[#071a33] border border-[#1e4273] rounded-xl px-3.5 py-2 min-w-[84px]">
-                            <span class="text-sm sm:text-base font-extrabold text-sky-300">${escapeHtml(match.time)}</span>
-                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Výhoz</span>
-                        </div>
-                    `;
-                }
-
-                return `
-                    <article class="bg-[#0d2544] hover:bg-[#102d52] border ${match.status === 'live' ? 'border-red-500/50 shadow-[0_0_20px_rgba(239,68,68,0.12)]' : 'border-[#1e4273]'} rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-4 shadow-md">
-                        
-                        <!-- Horní lišta karty: Kategorie + Stav -->
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-xs font-bold ${categoryBadgeClass}">
-                                ${escapeHtml(match.categoryLabel)}
-                            </span>
-                            ${statusBadge}
-                        </div>
-
-                        <!-- Střední část karty: Týmy a skóre -->
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="space-y-1.5 flex-1 min-w-0">
-                                <div class="text-sm sm:text-base truncate" title="${escapeHtml(match.homeTeam)}">
-                                    ${formatTeamName(match.homeTeam)}
-                                </div>
-                                <div class="text-sm sm:text-base truncate" title="${escapeHtml(match.awayTeam)}">
-                                    ${formatTeamName(match.awayTeam)}
-                                </div>
-                            </div>
-                            ${scoreBlock}
-                        </div>
-
-                        <!-- Spodní lišta karty: Datum, čas a místo konání -->
-                        <div class="pt-3 border-t border-[#1e4273]/70 flex items-center justify-between text-xs text-slate-300">
-                            <span class="font-medium">
-                                📅 ${escapeHtml(match.date)} • ${escapeHtml(match.time)}
-                            </span>
-                            <span class="text-slate-400 truncate max-w-[140px]" title="${escapeHtml(match.venue)}">
-                                📍 ${escapeHtml(match.venue)}
-                            </span>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        /**
-         * Inicializace posluchačů událostí pro filtry a tlačítka
-         */
-        function initEventListeners() {
-            // Přepínání kategorií (Vše / Starší žáci / Mladší žáci)
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.selectedCategory = btn.dataset.category;
-
-                    document.querySelectorAll('.cat-btn').forEach(b => {
-                        b.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-[#071a33] text-slate-200 hover:bg-[#0b2342] border border-[#1e4273]';
-                    });
-                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-500 text-slate-950 shadow';
-
-                    renderMatches();
-                });
-            });
-
-            // Přepínání filtru stavu (Vše / Nadcházející / Odehrané)
-            document.querySelectorAll('.status-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.selectedStatus = btn.dataset.status;
-
-                    document.querySelectorAll('.status-btn').forEach(b => {
-                        b.className = 'status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white';
-                    });
-                    btn.className = 'status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#102d52] text-white shadow-sm';
-
-                    renderMatches();
-                });
-            });
-
-            // Ruční obnovení dat
-            refreshBtn.addEventListener('click', () => {
-                fetchHandballCzData();
-            });
-        }
-
-        // Spuštění po načtení stránky
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-            document.getElementById('link-starsi').href = HANDBALL_CONFIG.competitions.starsi.url;
-            document.getElementById('link-mladsi').href = HANDBALL_CONFIG.competitions.mladsi.url;
-
-            initEventListeners();
-            fetchHandballCzData();
-        });
-    </script>
 </body>
 </html>
-```
