@@ -92,37 +92,6 @@
     padding: 8px 10px 28px;
   }
 
-  .match-selector-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    background: rgba(3, 9, 20, 0.85);
-    border: 1px solid var(--line);
-    font-size: 12px;
-  }
-
-  .match-selector-bar label {
-    color: var(--text-muted);
-    font-weight: 700;
-  }
-
-  .match-selector-bar select {
-    flex: 1;
-    min-width: 240px;
-    background: #07142b;
-    color: #ffffff;
-    border: 1px solid rgba(125, 211, 252, 0.45);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
   .no-match-box {
     text-align: center;
     padding: 20px 12px;
@@ -411,26 +380,22 @@
 </header>
 
 <main>
-  <div class="match-selector-bar" id="selectorBar" style="display: none;">
-    <label for="matchSelect">Dnešní zápasy (mladší a starší žáci):</label>
-    <select id="matchSelect"></select>
-  </div>
-
   <section class="stadium-board" aria-label="Výsledková tabule a časomíra">
     <div id="noMatchBox" class="no-match-box" style="display: none;">
-      Dnes nejsou na programu žádná utkání mladších ani starších žáků TJ Cement Hranice.
+      Dnes není na programu žádné utkání mladších ani starších žáků TJ Cement Hranice.
     </div>
 
     <div id="boardContent">
       <div class="board-top-ribbon">
         <span id="matchCompetition" class="ribbon-pill">Liga OLK-ZLK • Starší žáci</span>
+        <span id="matchStartTime" class="ribbon-pill">Výkop 09:00</span>
         <span id="matchPlace" class="ribbon-pill">SH Žáčkova, Hranice</span>
       </div>
 
       <div class="board-teams-strip">
-        <div id="homeTeamBanner" class="team-banner home">TJ Cement Hranice</div>
+        <div id="homeTeamBanner" class="team-banner home">Domácí tým</div>
         <div id="matchHalf" class="half-badge">1. poločas</div>
-        <div id="awayTeamBanner" class="team-banner away">Domácí / Hosté</div>
+        <div id="awayTeamBanner" class="team-banner away">Hostující tým</div>
       </div>
 
       <div class="board-main-score">
@@ -500,11 +465,15 @@
 </main>
 
 <script>
-  // Seznam zápasů (mladší a starší žáci) – zobrazí se pouze ty, které mají date === dnešní datum (YYYY-MM-DD)
-  const ALL_MATCHES = [
+  // Rozpis dle handball.cz: v daný den hrají buď mladší ("young"), nebo starší ("older") žáci.
+  // Pokud je více zápasů ve stejný den, vybírá se ten aktuální/nejbližší podle času výkopu (HH:MM).
+  // TJ Cement Hranice nemusí být vždy v "home" (může být i v "away").
+  const SCHEDULE_MATCHES = [
     {
       date: "2026-12-11",
-      label: "[Starší žáci] TJ Cement Hranice – Soupeř (1. poločas)",
+      startTime: "18:00",
+      durationMinutes: 75,
+      category: "older",
       competition: "Liga OLK-ZLK • Starší žáci",
       place: "SH Žáčkova, Hranice",
       half: "1. poločas",
@@ -522,13 +491,15 @@
     },
     {
       date: "2026-12-11",
-      label: "[Mladší žáci] TJ Cement Hranice – Soupeř (1. poločas)",
-      competition: "Liga OLK • Mladší žáci",
+      startTime: "19:45",
+      durationMinutes: 75,
+      category: "older",
+      competition: "Liga OLK-ZLK • Starší žáci",
       place: "SH Žáčkova, Hranice",
       half: "1. poločas",
       clock: "00:00",
-      home: "TJ Cement Hranice",
-      away: "SK Žeravice",
+      home: "SK Žeravice",
+      away: "TJ Cement Hranice",
       scoreHome: 0,
       scoreAway: 0,
       homeSusp: 0,
@@ -540,12 +511,44 @@
     }
   ];
 
-  function getTodayIsoDate() {
-    const now = new Date();
+  function getTodayIsoDate(now = new Date()) {
     const y = now.getFullYear();
     const m = String(now.getMonth() + 1).padStart(2, "0");
     const d = String(now.getDate()).padStart(2, "0");
     return `${y}-${m}-${d}`;
+  }
+
+  function parseTimeToMinutes(hhmm) {
+    if (!hhmm || typeof hhmm !== "string") return 0;
+    const [h, min] = hhmm.split(":").map((n) => Number(n) || 0);
+    return h * 60 + min;
+  }
+
+  // Vybere jediný aktivní nebo nejbližší zápas podle časového rozvrhu daného dne
+  function selectCurrentMatchForToday(matches, now = new Date()) {
+    const todayIso = getTodayIsoDate(now);
+    const sameDay = matches
+      .filter((m) => m.date === todayIso)
+      .sort((a, b) => parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime));
+
+    if (sameDay.length === 0) return null;
+
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+    // 1. Zápas, který právě probíhá (od startTime do startTime + durationMinutes)
+    const ongoing = sameDay.find((m) => {
+      const start = parseTimeToMinutes(m.startTime);
+      const end = start + (Number(m.durationMinutes) || 80);
+      return currentMinutes >= start && currentMinutes <= end;
+    });
+    if (ongoing) return ongoing;
+
+    // 2. Nejbližší nadcházející zápas dnes
+    const upcoming = sameDay.find((m) => parseTimeToMinutes(m.startTime) > currentMinutes);
+    if (upcoming) return upcoming;
+
+    // 3. Pokud už všechny dnešní zápasy začaly/skončily, zobrazí poslední dnešní utkání
+    return sameDay[sameDay.length - 1];
   }
 
   function formatScore(val) {
@@ -553,7 +556,6 @@
     return num < 10 ? String(num) : String(num).padStart(2, "0");
   }
 
-  // Přenos aktuálního stavu na váš hlavní web (předpokládá stejný původ nebo povolený origin)
   function pushScoreToMainWebsite(data) {
     const payload = {
       type: "HRANICE_LIVE_SCORE",
@@ -570,19 +572,30 @@
         channel.postMessage(payload);
         channel.close();
       }
-      // Pokud máte na serveru endpoint pro uložení JSONu pro hlavní web, lze odkomentovat:
-      // fetch("/api/live-score", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify(payload)
-      // }).catch(() => {});
     } catch (err) {
       console.warn("Přenos dat na hlavní web se nepodařil:", err);
     }
   }
 
   function renderBoard(data) {
-    document.getElementById("matchCompetition").textContent = data.competition || "Házená";
+    const noMatchBox = document.getElementById("noMatchBox");
+    const boardContent = document.getElementById("boardContent");
+
+    if (!data) {
+      boardContent.style.display = "none";
+      noMatchBox.style.display = "block";
+      pushScoreToMainWebsite(null);
+      return;
+    }
+
+    noMatchBox.style.display = "none";
+    boardContent.style.display = "block";
+
+    const fallbackCompetition =
+      data.category === "young" ? "Liga OLK • Mladší žáci" : "Liga OLK-ZLK • Starší žáci";
+
+    document.getElementById("matchCompetition").textContent = data.competition || fallbackCompetition;
+    document.getElementById("matchStartTime").textContent = data.startTime ? `Výkop ${data.startTime}` : "";
     document.getElementById("matchPlace").textContent = data.place || "SH Žáčkova, Hranice";
     document.getElementById("matchHalf").textContent = data.half || "1. poločas";
     document.getElementById("matchClock").textContent = data.clock || "00:00";
@@ -605,44 +618,14 @@
     pushScoreToMainWebsite(data);
   }
 
-  function initTodayMatches() {
-    const todayIso = getTodayIsoDate();
-    const todayMatches = ALL_MATCHES.filter((m) => m.date === todayIso);
-
-    const selectorBar = document.getElementById("selectorBar");
-    const selectEl = document.getElementById("matchSelect");
-    const noMatchBox = document.getElementById("noMatchBox");
-    const boardContent = document.getElementById("boardContent");
-
-    if (todayMatches.length === 0) {
-      selectorBar.style.display = "none";
-      boardContent.style.display = "none";
-      noMatchBox.style.display = "block";
-      pushScoreToMainWebsite(null);
-      return;
-    }
-
-    noMatchBox.style.display = "none";
-    boardContent.style.display = "block";
-    selectorBar.style.display = todayMatches.length > 1 ? "flex" : "none";
-
-    selectEl.innerHTML = "";
-    todayMatches.forEach((match, idx) => {
-      const opt = document.createElement("option");
-      opt.value = String(idx);
-      opt.textContent = match.label;
-      selectEl.appendChild(opt);
-    });
-
-    selectEl.addEventListener("change", (e) => {
-      const chosen = todayMatches[Number(e.target.value)] || todayMatches[0];
-      renderBoard(chosen);
-    });
-
-    renderBoard(todayMatches[0]);
+  function refreshBoardBySchedule() {
+    const activeMatch = selectCurrentMatchForToday(SCHEDULE_MATCHES, new Date());
+    renderBoard(activeMatch);
   }
 
-  initTodayMatches();
+  refreshBoardBySchedule();
+  // Kontrola časového rozvrhu každou minutu pro automatické přepnutí na další dnešní zápas
+  setInterval(refreshBoardBySchedule, 60000);
 </script>
 
 </body>
