@@ -6,23 +6,31 @@
 <title>TJ CEMENT HRANICE – ŽIVĚ</title>
 <style>
   :root {
-    --bg-dark: #071a33;
-    --bg-header: #102d52;
-    --bg-card: #0d2544;
-    --accent: #38bdf8;
+    /* Klubové barvy TJ Cement Hranice */
+    --cement-navy: #051329;
+    --cement-blue: #0b2447;
+    --cement-royal: #19376d;
+    --cement-sky: #38bdf8;
+    --cement-ice: #a5d7e8;
+
+    /* Barevné rozlišení kategorií */
     --starsi-accent: #38bdf8;
     --starsi-bg: rgba(56, 189, 248, 0.14);
     --starsi-border: rgba(56, 189, 248, 0.45);
-    --mladsi-accent: #c4b5fd;
-    --mladsi-bg: rgba(167, 139, 250, 0.16);
-    --mladsi-border: rgba(167, 139, 250, 0.45);
+
+    --mladsi-accent: #c084fc;
+    --mladsi-bg: rgba(192, 132, 252, 0.16);
+    --mladsi-border: rgba(192, 132, 252, 0.45);
+
+    /* Stavové barvy */
     --live-red: #ef4444;
     --win-green: #22c55e;
     --loss-red: #f87171;
     --draw-amber: #fbbf24;
+
     --text-main: #ffffff;
     --text-muted: #b8c8dc;
-    --border-subtle: rgba(255, 255, 255, 0.12);
+    --border-subtle: rgba(165, 215, 232, 0.16);
   }
 
   * {
@@ -31,39 +39,39 @@
 
   body {
     margin: 0;
-    background: var(--bg-dark);
+    background: radial-gradient(circle at top, #0f2c59 0%, var(--cement-navy) 65%);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.5;
   }
 
+  /* Hlavička */
   header {
-    background: linear-gradient(180deg, #133663 0%, var(--bg-header) 100%);
+    background: linear-gradient(135deg, var(--cement-royal) 0%, var(--cement-blue) 100%);
     border-bottom: 1px solid var(--border-subtle);
-    padding: 24px 16px;
-    text-align: center;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    padding: 22px 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
   }
 
   .header-inner {
-    max-width: 900px;
+    max-width: 960px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    text-align: center;
   }
 
-  .live-badge {
+  .live-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(239, 68, 68, 0.16);
-    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.5);
     color: #fca5a5;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
     padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 8px;
@@ -75,57 +83,58 @@
     height: 8px;
     background: var(--live-red);
     border-radius: 50%;
-    animation: pulse 1.6s infinite;
+    animation: pulse 1.5s infinite;
   }
 
   @keyframes pulse {
     0% { transform: scale(0.95); opacity: 1; }
-    50% { transform: scale(1.35); opacity: 0.5; }
+    50% { transform: scale(1.35); opacity: 0.45; }
     100% { transform: scale(0.95); opacity: 1; }
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(24px, 4vw, 32px);
-    font-weight: 800;
-    letter-spacing: 0.04em;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 900;
+    letter-spacing: 0.05em;
   }
 
   .subtitle {
     margin: 4px 0 0;
-    color: var(--accent);
-    font-size: 14px;
+    color: var(--cement-ice);
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
   main {
-    max-width: 900px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 24px 16px 48px;
+    padding: 22px 16px 48px;
   }
 
-  /* 1. Skóre nad videem */
-  .live-scoreboard {
-    background: linear-gradient(135deg, #102d52 0%, #0b203b 100%);
+  /* 1. Výsledková tabule + Časomíra */
+  .scoreboard-card {
+    background: linear-gradient(145deg, rgba(25, 55, 109, 0.85) 0%, rgba(11, 36, 71, 0.95) 100%);
+    backdrop-filter: blur(8px);
     border: 1px solid var(--starsi-border);
-    border-radius: 14px;
-    padding: 16px 20px;
+    border-radius: 18px;
+    padding: 18px 20px;
     margin-bottom: 18px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
   }
 
-  .live-scoreboard.cat-mladsi {
+  .scoreboard-card.cat-mladsi {
     border-color: var(--mladsi-border);
   }
 
-  .live-scoreboard.is-live {
-    border-color: rgba(239, 68, 68, 0.7);
-    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.18);
+  .scoreboard-card.is-live {
+    border-color: rgba(239, 68, 68, 0.75);
+    box-shadow: 0 14px 36px rgba(239, 68, 68, 0.18);
   }
 
-  .sb-top {
+  .sb-meta-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -133,94 +142,178 @@
     gap: 8px;
     font-size: 12px;
     color: var(--text-muted);
-    margin-bottom: 12px;
-    padding-bottom: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .sb-source {
-    font-weight: 700;
-    color: var(--starsi-accent);
+  .sb-cat-badge {
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--starsi-bg);
+    color: var(--starsi-accent);
+    border: 1px solid var(--starsi-border);
   }
 
-  .live-scoreboard.cat-mladsi .sb-source {
+  .scoreboard-card.cat-mladsi .sb-cat-badge {
+    background: var(--mladsi-bg);
     color: var(--mladsi-accent);
+    border-color: var(--mladsi-border);
   }
 
-  .live-scoreboard.is-live .sb-source {
-    color: #fca5a5;
+  .sb-venue-time {
+    font-weight: 600;
+    color: var(--cement-ice);
   }
 
-  .sb-body {
+  .sb-main-grid {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 16px;
-    text-align: center;
   }
 
-  .sb-team {
-    font-size: clamp(15px, 2.5vw, 19px);
-    font-weight: 700;
+  .sb-team-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .sb-team.home {
+  .sb-team-box.home {
     text-align: right;
   }
 
-  .sb-team.away {
+  .sb-team-box.away {
     text-align: left;
   }
 
-  .sb-team.highlight {
-    color: var(--accent);
-  }
-
-  .sb-score-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .sb-score {
-    background: #061428;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 10px;
-    padding: 8px 20px;
-    font-size: clamp(24px, 4vw, 32px);
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    font-variant-numeric: tabular-nums;
-    color: #ffffff;
-  }
-
-  .sb-status {
-    margin-top: 6px;
+  .sb-role {
     font-size: 11px;
-    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #fca5a5;
-  }
-
-  .sb-status.waiting {
+    letter-spacing: 0.08em;
     color: var(--text-muted);
   }
 
-  /* 2. Video z přenosu */
-  .player-section {
-    margin-bottom: 24px;
+  .sb-team-name {
+    font-size: clamp(16px, 2.6vw, 22px);
+    font-weight: 800;
   }
 
-  .player {
-    width: 100%;
-    background: #040f1f;
+  .sb-team-name.cement {
+    color: var(--cement-sky);
+  }
+
+  .sb-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sb-score-display {
+    background: #040d1d;
+    border: 1px solid rgba(165, 215, 232, 0.25);
+    border-radius: 14px;
+    padding: 10px 24px;
+    font-size: clamp(28px, 4.5vw, 38px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Časomíra */
+  .timer-panel {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .timer-readout {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(4, 13, 29, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    padding: 6px 14px;
+  }
+
+  .timer-clock {
+    font-size: 20px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--cement-sky);
+    letter-spacing: 0.04em;
+  }
+
+  .timer-half-select {
+    background: #0b2447;
+    color: #ffffff;
+    border: 1px solid rgba(165, 215, 232, 0.25);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .timer-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .btn-ctrl {
+    background: rgba(25, 55, 109, 0.9);
+    color: #ffffff;
+    border: 1px solid rgba(165, 215, 232, 0.28);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn-ctrl:hover {
+    background: #234b91;
+  }
+
+  .btn-ctrl:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ctrl.primary {
+    background: var(--cement-sky);
+    color: #041124;
+    border-color: var(--cement-sky);
+  }
+
+  .btn-ctrl.primary:hover {
+    background: #7dd3fc;
+  }
+
+  /* 2. Video z přenosu */
+  .video-section {
+    margin-bottom: 26px;
+  }
+
+  .video-frame {
+    background: #030b18;
     padding: 6px;
-    border-radius: 16px;
+    border-radius: 18px;
     border: 1px solid var(--border-subtle);
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   }
 
   iframe {
@@ -228,21 +321,40 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
-    border-radius: 11px;
+    border-radius: 12px;
   }
 
-  /* Karta zápasu */
+  /* Sekce zápasů */
+  .section-block {
+    margin-bottom: 26px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cement-ice);
+  }
+
   .match-card {
-    background: var(--bg-card);
+    background: linear-gradient(160deg, rgba(16, 45, 92, 0.72) 0%, rgba(11, 36, 71, 0.9) 100%);
     border: 1px solid var(--border-subtle);
-    border-left: 4px solid var(--starsi-accent);
+    border-left: 5px solid var(--starsi-accent);
     border-radius: 14px;
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
   }
 
   .match-card.cat-mladsi {
@@ -251,7 +363,7 @@
 
   .match-card.is-live {
     border-color: rgba(239, 68, 68, 0.65);
-    border-left: 4px solid var(--live-red);
+    border-left: 5px solid var(--live-red);
   }
 
   .card-top {
@@ -265,10 +377,10 @@
   .cat-pill {
     font-size: 11px;
     font-weight: 800;
-    padding: 2px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     background: var(--starsi-bg);
     color: var(--starsi-accent);
     border: 1px solid var(--starsi-border);
@@ -280,18 +392,19 @@
     border-color: var(--mladsi-border);
   }
 
-  .card-date {
+  .card-datetime {
     font-size: 12px;
+    font-weight: 600;
     color: var(--text-muted);
   }
 
-  .opponent-line {
-    font-size: 17px;
+  .opponent-title {
+    font-size: 18px;
     font-weight: 800;
     color: #ffffff;
   }
 
-  .opponent-sub {
+  .teams-sub {
     font-size: 13px;
     color: var(--text-muted);
     margin-top: 2px;
@@ -301,366 +414,43 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(165, 215, 232, 0.1);
   }
 
-  .card-venue {
+  .card-place {
     font-size: 12px;
-    color: #8fa6c2;
+    color: var(--cement-ice);
   }
 
-  .score-badge {
-    font-size: 16px;
+  .score-pill {
+    font-size: 15px;
     font-weight: 800;
-    padding: 4px 11px;
+    padding: 4px 12px;
     border-radius: 8px;
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
 
   .score-live {
     color: #fca5a5;
-    background: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.22);
     border: 1px solid rgba(239, 68, 68, 0.5);
   }
 
   .score-win {
     color: var(--win-green);
     background: rgba(34, 197, 94, 0.14);
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    border: 1px solid rgba(34, 197, 94, 0.35);
   }
 
   .score-loss {
     color: var(--loss-red);
     background: rgba(248, 113, 113, 0.14);
-    border: 1px solid rgba(248, 113, 113, 0.3);
+    border: 1px solid rgba(248, 113, 113, 0.35);
   }
 
   .score-draw {
     color: var(--draw-amber);
-    background: rgba(251, 191, 36, 0.14);
-    border: 1px solid rgba(251, 191, 36, 0.3);
-  }
-
-  .score-upcoming {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-  }
-
-  /* Sekce: aktuální zápas + následující ligové zápasy mladších a starších žáků */
-  .section-block {
-    margin-bottom: 22px;
-  }
-
-  .section-title {
-    margin: 0 0 10px;
-    font-size: 15px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-  }
-
-  .next-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .col-heading {
-    margin: 0 0 10px;
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .col-heading.starsi {
-    color: var(--starsi-accent);
-  }
-
-  .col-heading.mladsi {
-    color: var(--mladsi-accent);
-  }
-
-  .col-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  @media (max-width: 720px) {
-    .sb-body {
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .sb-team.home,
-    .sb-team.away {
-      text-align: center;
-    }
-
-    .next-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="header-inner">
-    <div class="live-badge">
-      <span class="live-dot"></span>
-      Přímý přenos
-    </div>
-    <h1>TJ CEMENT HRANICE</h1>
-    <p class="subtitle">Ligové zápasy • Mladší a starší žáci</p>
-  </div>
-</header>
-
-<main>
-  <!-- 1. Skóre nad videem -->
-  <section id="liveScoreboard" class="live-scoreboard" aria-label="Skóre zápasu">
-    <div class="sb-top">
-      <span id="sbSource" class="sb-source">● Ligový zápas</span>
-      <span id="sbCompetition">Liga</span>
-      <span id="sbLastCheck">–</span>
-    </div>
-    <div class="sb-body">
-      <div id="sbHome" class="sb-team home highlight">TJ Cement Hranice</div>
-      <div class="sb-score-wrap">
-        <div id="sbScore" class="sb-score">0 : 0</div>
-        <div id="sbStatus" class="sb-status waiting">Čeká na výhoz</div>
-      </div>
-      <div id="sbAway" class="sb-team away">Soupeř</div>
-    </div>
-  </section>
-
-  <!-- 2. Video z přenosu -->
-  <section class="player-section" aria-label="Živé vysílání">
-    <div class="player">
-      <iframe
-        src="https://auth.dcast.tv/embed/dbf10b5864f822fd0f46a7cf9a18df1d"
-        title="TJ Cement Hranice – živé vysílání"
-        allow="autoplay; fullscreen; encrypted-media; picture-in-picture; payment; clipboard-write"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </section>
-
-  <!-- 3. Zápas, který se hraje -->
-  <section class="section-block" aria-label="Zápas, který se hraje">
-    <h2 class="section-title">Zápas, který se hraje</h2>
-    <div id="currentMatchContainer"></div>
-  </section>
-
-  <!-- 4. Následující ligové zápasy mladších i starších žáků -->
-  <section class="section-block" aria-label="Následující ligové zápasy mladších a starších žáků">
-    <h2 class="section-title">Následující ligové zápasy</h2>
-    <div class="next-grid">
-      <div>
-        <h3 class="col-heading mladsi">Mladší žáci</h3>
-        <div id="nextMladsiContainer" class="col-stack"></div>
-      </div>
-      <div>
-        <h3 class="col-heading starsi">Starší žáci</h3>
-        <div id="nextStarsiContainer" class="col-stack"></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<script>
-  const MATCHES = [
-    // Starší žáci – Liga OLK-ZLK
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 7. 11. 2026", time: "10:30", home: "TJ Cement Hranice", away: "SK Žeravice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "ne 6. 12. 2026", time: "09:30", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 13. 2. 2027", time: "10:30", home: "TJ Rožnov p.R.", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 13. 2. 2027", time: "12:00", home: "SK Žeravice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 27. 2. 2027", time: "09:00", home: "TJ Cement Hranice", away: "TJ Sokol Centrum Haná", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 27. 2. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HBC Olomouc 1966", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 20. 3. 2027", time: "09:00", home: "Tatran Litovel", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 20. 3. 2027", time: "10:30", home: "TJ Cement Hranice", away: "Fatra-Slavia Napajedla", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 3. 4. 2027", time: "09:00", home: "TJ Cement Hranice", away: "SK Aktiv Olomouc", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 3. 4. 2027", time: "12:00", home: "TJ Cement Hranice", away: "TJ Sokol Osek n/B", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "pá 1. 5. 2027", time: "00:00", home: "TJ Slovácká Slavia Uh.Hradiště", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "10:30", home: "Házená Velká Bystřice", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-    { category: "starsi", categoryLabel: "Starší žáci", date: "so 22. 5. 2027", time: "12:00", home: "TJ Cement Hranice", away: "HK Valaši Vsetín", scoreHome: null, scoreAway: null, venue: "Liga OLK-ZLK – starší žáci", status: "upcoming" },
-
-    // Mladší žáci – Liga OLK (doplňte konkrétní ligové zápasy a soupeře)
-    { category: "mladsi", categoryLabel: "Mladší žáci", date: "so 12. 12. 2026", time: "09:00", home: "TJ Cement Hranice", away: "Soupeř (Liga OLK)", scoreHome: null, scoreAway: null, venue: "Liga OLK – mladší žáci", status: "upcoming" },
-    { category: "mladsi", categoryLabel: "Mladší žáci", date: "so 12. 12. 2026", time: "10:30", home: "Soupeř (Liga OLK)", away: "TJ Cement Hranice", scoreHome: null, scoreAway: null, venue: "Liga OLK – mladší žáci", status: "upcoming" }
-  ];
-
-  const currentMatchContainer = document.getElementById("currentMatchContainer");
-  const nextMladsiContainer = document.getElementById("nextMladsiContainer");
-  const nextStarsiContainer = document.getElementById("nextStarsiContainer");
-
-  function isCement(name = "") {
-    const n = name.toLowerCase();
-    return n.includes("hranice") || n.includes("cement");
-  }
-
-  function getOpponentName(match) {
-    if (isCement(match.home)) return match.away;
-    if (isCement(match.away)) return match.home;
-    return `${match.home} – ${match.away}`;
-  }
-
-  function parseTs(match) {
-    const m = (match.date || "").match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
-    if (!m) return Number.MAX_SAFE_INTEGER;
-    const day = parseInt(m[1], 10);
-    const month = parseInt(m[2], 10) - 1;
-    const year = parseInt(m[3], 10);
-    let h = 0, min = 0;
-    const tm = (match.time || "").match(/^(\d{1,2}):(\d{2})$/);
-    if (tm) {
-      h = parseInt(tm[1], 10);
-      min = parseInt(tm[2], 10);
-      if (h === 0 && min === 0) { h = 23; min = 59; }
-    }
-    return new Date(year, month, day, h, min, 0).getTime();
-  }
-
-  function getScoreBadge(match) {
-    const hasScore = match.scoreHome !== null && match.scoreAway !== null;
-    if (match.status === "live") {
-      return {
-        text: hasScore ? `${match.scoreHome} : ${match.scoreAway}` : "ŽIVĚ",
-        cls: "score-live"
-      };
-    }
-    if (match.status === "finished" && hasScore) {
-      const homeIsCement = isCement(match.home);
-      const myScore = homeIsCement ? match.scoreHome : match.scoreAway;
-      const oppScore = homeIsCement ? match.scoreAway : match.scoreHome;
-      let cls = "score-draw";
-      if (myScore > oppScore) cls = "score-win";
-      else if (myScore < oppScore) cls = "score-loss";
-      return { text: `${match.scoreHome} : ${match.scoreAway}`, cls };
-    }
-    if (hasScore) {
-      return { text: `${match.scoreHome} : ${match.scoreAway}`, cls: "score-upcoming" };
-    }
-    return {
-      text: match.time && match.time !== "00:00" ? match.time : "Upřesní ČSH",
-      cls: "score-upcoming"
-    };
-  }
-
-  function pickCurrentMatch(matches) {
-    const sorted = [...matches].sort((a, b) => parseTs(a) - parseTs(b));
-    const liveMatch = sorted.find(m => m.status === "live");
-    if (liveMatch) return liveMatch;
-
-    const now = Date.now();
-    const upcomingMatch = sorted.find(m => m.status === "upcoming" && parseTs(m) >= now - 2 * 3600 * 1000);
-    return upcomingMatch || sorted[sorted.length - 1] || null;
-  }
-
-  function pickNextByCategory(matches, category, excludeMatch = null) {
-    const now = Date.now();
-    const filtered = matches
-      .filter(m => m.category === category && m !== excludeMatch)
-      .sort((a, b) => parseTs(a) - parseTs(b));
-
-    const upcoming = filtered.filter(m => m.status === "upcoming" && parseTs(m) >= now - 2 * 3600 * 1000);
-    const list = upcoming.length > 0 ? upcoming : filtered;
-    return list.slice(0, 2);
-  }
-
-  function renderMatchCard(match) {
-    const isMladsi = match.category === "mladsi";
-    const isLive = match.status === "live";
-    const badge = getScoreBadge(match);
-    const opponent = getOpponentName(match);
-    const homeAwayLabel = isCement(match.home) ? "Domácí" : (isCement(match.away) ? "Venku" : "Utkání");
-    const timePart = match.time && match.time !== "00:00" ? ` • ${match.time}` : "";
-
-    return `
-      <article class="match-card ${isMladsi ? "cat-mladsi" : "cat-starsi"} ${isLive ? "is-live" : ""}">
-        <div class="card-top">
-          <span class="cat-pill ${isMladsi ? "mladsi" : ""}">${match.categoryLabel}</span>
-          <span class="card-date">${match.date}${timePart}</span>
-        </div>
-
-        <div>
-          <div class="opponent-line">Soupeř: ${opponent}</div>
-          <div class="opponent-sub">${homeAwayLabel}: ${match.home} vs. ${match.away}</div>
-        </div>
-
-        <div class="card-bottom">
-          <span class="card-venue">${match.venue || match.categoryLabel}</span>
-          <span class="score-badge ${badge.cls}">${badge.text}</span>
-        </div>
-      </article>
-    `;
-  }
-
-  function render() {
-    const current = pickCurrentMatch(MATCHES);
-    const scoreboard = document.getElementById("liveScoreboard");
-    const sbSource = document.getElementById("sbSource");
-    const sbHome = document.getElementById("sbHome");
-    const sbAway = document.getElementById("sbAway");
-    const sbScore = document.getElementById("sbScore");
-    const sbStatus = document.getElementById("sbStatus");
-    const sbCompetition = document.getElementById("sbCompetition");
-    const sbLastCheck = document.getElementById("sbLastCheck");
-
-    sbLastCheck.textContent = new Date().toLocaleTimeString("cs-CZ");
-
-    if (current) {
-      const isLive = current.status === "live";
-      const isMladsi = current.category === "mladsi";
-      const hasScore = current.scoreHome !== null && current.scoreAway !== null;
-
-      scoreboard.classList.toggle("cat-mladsi", isMladsi);
-      scoreboard.classList.toggle("is-live", isLive);
-      sbSource.textContent = isLive
-        ? `● Právě se hraje (${current.categoryLabel})`
-        : `● ${current.categoryLabel}`;
-
-      sbHome.textContent = current.home;
-      sbAway.textContent = current.away;
-      sbHome.classList.toggle("highlight", isCement(current.home));
-      sbAway.classList.toggle("highlight", isCement(current.away));
-      sbCompetition.textContent = current.venue || current.categoryLabel;
-
-      if (hasScore) {
-        sbScore.textContent = `${current.scoreHome} : ${current.scoreAway}`;
-        sbStatus.textContent = isLive ? "Živě" : "Výsledek";
-        sbStatus.classList.toggle("waiting", !isLive);
-      } else {
-        sbScore.textContent = "0 : 0";
-        const timePart = current.time && current.time !== "00:00" ? ` v ${current.time}` : "";
-        sbStatus.textContent = `${current.date}${timePart}`;
-        sbStatus.classList.add("waiting");
-      }
-
-      currentMatchContainer.innerHTML = renderMatchCard(current);
-    }
-
-    const nextMladsi = pickNextByCategory(MATCHES, "mladsi", current);
-    const nextStarsi = pickNextByCategory(MATCHES, "starsi", current);
-
-    nextMladsiContainer.innerHTML = nextMladsi.length > 0
-      ? nextMladsi.map(renderMatchCard).join("")
-      : `<div class="match-card cat-mladsi"><span class="opponent-sub">Žádné další ligové zápasy mladších žáků</span></div>`;
-
-    nextStarsiContainer.innerHTML = nextStarsi.length > 0
-      ? nextStarsi.map(renderMatchCard).join("")
-      : `<div class="match-card"><span class="opponent-sub">Žádné další ligové zápasy starších žáků</span></div>`;
-  }
-
-  render();
-</script>
-
-</body>
-</html>
+    background: rgba(2
