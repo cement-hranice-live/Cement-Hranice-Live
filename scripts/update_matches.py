@@ -2,172 +2,171 @@
 import json
 import re
 import sys
+import traceback
 from pathlib import Path
-from datetime import datetime, date
+from datetime import date, datetime, timedelta
 from html import unescape
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
 
-BASE = "https://handball.cz"
+BASE = "https://www.handball.cz"
 
+# Přímé stránky týmů TJ Cement Hranice
 SOURCES = {
     "Mladší žáci": (
-        BASE + "/souteze/muzi/olk-mladsi-zaci/"
+        f"{BASE}/souteze/muzi/olk-mladsi-zaci/"
         "detail/tym/df45a8cf-5d47-44bf-a9a0-4fee276bd3dd"
     ),
     "Starší žáci": (
-        BASE + "/souteze/muzi/olk-starsi/"
+        f"{BASE}/souteze/muzi/olk-starsi/"
         "detail/tym/c2801dfc-4ae4-44e4-91ae-7c3e4c23e25f"
     ),
 }
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 Chrome/131.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (compatible; CementHraniceLive/1.0)"
 }
 
+DATE_RE = re.compile(
+    r"(?:po|út|ut|st|čt|ct|pá|pa|so|ne)?\s*"
+    r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})?",
+    re.IGNORECASE
+)
 
-def clean(value):
-    return re.sub(r"\s+", " ", unescape(value)).strip()
+TIME_RE = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+SCORE_RE = re.compile(r"^\s*(\d{1,2})\s*:\s*(\d{1,2})\s*$")
 
 
-def parse_date(value):
-    match = re.search(
-        r"(\d{1,2})\.\s*(\d{1,2})\.(?:\s*(\d{4}))?",
-        value
-    )
+def parse_date(text):
+    text = re.sub(r"\s+", " ", text.replace("\xa0", " ")).strip()
+    match = DATE_RE.search(text)
 
     if not match:
-        raise ValueError("Datum nenalezeno: " + value)
+        raise ValueError(f"Nerozpoznané datum: {text}")
 
     day, month, year = match.groups()
-    today = date.today()
 
     if year:
         return date(int(year), int(month), int(day))
 
+    today = date.today()
     result = date(today.year, int(month), int(day))
 
-    if result < today.replace(month=1, day=1) - __import__("datetime").timedelta(days=180):
+    if result < today - timedelta(days=180):
         result = date(today.year + 1, int(month), int(day))
+    elif result > today + timedelta(days=180):
+        result = date(today.year - 1, int(month), int(day))
 
     return result
 
 
-def read_match(row, category, source):
-    cells = row.find_all("td")
+def decode_html(content):
+    # Některé stránky vracejí HTML zakódované jako text.
+    for _ in range(4):
+        decoded = unescape(content)
+        if decoded == content:
+            break
+        content = decoded
+    return content
 
-    if len(cells) < 2:
+
+def get_match(row, category, source_url):
+    cells = [
+        cell.get_text(" ", strip=True)
+        for cell in row.find_all("td")
+    ]
+
+    cells = [
+        re.sub(r"\s+", " ", c.replace("\xa0", " ")).strip()
+        for c in cells
+    ]
+
+    full_text = row.get_text(" ", strip=True)
+    full_text = re.sub(r"\s+", " ", full_text.replace("\xa0", " "))
+
+    if not cells:
         return None
 
-    date_text = clean(cells[0].get_text(" ", strip=True))
+    date_text = next(
+        (c for c in cells if DATE_RE.search(c)),
+        full_text
+    )
     match_date = parse_date(date_text)
 
-    time_match = re.search(
-        r"\b([01]?\d|2[0-3]):([0-5]\d)\b",
-        row.get_text(" ", strip=True)
-    )
-
+    time_match = TIME_RE.search(full_text)
     match_time = (
-        time_match.group(1).zfill(2) + ":" + time_match.group(2)
+        f"{time_match.group(1).zfill(2)}:{time_match.group(2)}"
         if time_match else ""
     )
 
-    teams = []
-
-    for span in row.find_all("span"):
-        name = clean(span.get_text(" ", strip=True))
-
-        if (
-            name
-            and "cement" not in name.lower()
-            and len(name) > 2
-            and name not in teams
-        ):
-            teams.append(name)
-
-    cement_span = [
-        clean(span.get_text(" ", strip=True))
-        for span in row.find_all("span")
-        if "cement" in clean(span.get_text(" ", strip=True)).lower()
-    ]
-
-    if not cement_span:
-        return None
-
-    cement = cement_span[0]
-
-    # Vybereme soupeře z textových částí řádku.
-    team_candidates = []
-
-    for element in row.find_all(["span", "b", "strong"]):
-        name = clean(element.get_text(" ", strip=True))
-
-        if (
-            name
-            and len(name) > 2
-            and not re.search(r"\d{1,2}\.\s*\d{1,2}\.", name)
-            and not re.search(r"\d{1,2}:\d{2}", name)
-            and not re.fullmatch(r"\d+\s*:\s*\d+", name)
-        ):
-            if name not in team_candidates:
-                team_candidates.append(name)
-
-    team_candidates = [
-        name for name in team_candidates
-        if not re.search(r"cement", name, re.I) or name == cement
-    ]
-
-    opponents = [name for name in team_candidates if name != cement]
-
-    if not opponents:
-        # Záložní čtení názvů z buněk tabulky.
-        for cell in cells[1:]:
-            name = clean(cell.get_text(" ", strip=True))
-            if (
-                name
-                and "cement" not in name.lower()
-                and not re.search(r"\d{1,2}:\d{2}", name)
-                and not re.fullmatch(r"\d+\s*:\s*\d+", name)
-            ):
-                opponents.append(name)
-
-    if not opponents:
-        return None
-
-    opponent = opponents[0]
-
-    # Určení domácího a hostujícího týmu podle pořadí v řádku.
-    spans = [
-        clean(span.get_text(" ", strip=True))
-        for span in row.find_all("span")
-    ]
-
-    spans = [s for s in spans if s]
-
-    if cement in spans and opponent in spans:
-        home, away = (
-            (cement, opponent)
-            if spans.index(cement) < spans.index(opponent)
-            else (opponent, cement)
-        )
-    else:
-        home, away = opponent, cement
-
+    score_index = None
     score = ""
 
-    for element in row.find_all(["td", "span", "b", "strong"]):
-        value = clean(element.get_text(" ", strip=True))
-        score_match = re.fullmatch(r"(\d{1,2})\s*:\s*(\d{1,2})", value)
-
+    for i, cell in enumerate(cells):
+        score_match = SCORE_RE.match(cell)
         if score_match:
+            score_index = i
             score = (
-                score_match.group(1) + ":" + score_match.group(2)
+                f"{score_match.group(1)}:{score_match.group(2)}"
             )
             break
 
+    candidates = []
+
+    for i, cell in enumerate(cells):
+        if not cell or i == score_index:
+            continue
+        if DATE_RE.search(cell):
+            continue
+        if TIME_RE.fullmatch(cell):
+            continue
+        candidates.append((i, cell))
+
+    cement = next(
+        ((i, value) for i, value in candidates
+         if "cement" in value.lower()),
+        None
+    )
+
+    if cement is None:
+        return None
+
+    cement_index, cement_name = cement
+
+    opponents = [
+        (i, value)
+        for i, value in candidates
+        if i != cement_index
+    ]
+
+    if not opponents:
+        return None
+
+    opponent_index, opponent_name = min(
+        opponents,
+        key=lambda item: abs(item[0] - cement_index)
+    )
+
+    if cement_index < opponent_index:
+        home, away = cement_name, opponent_name
+    else:
+        home, away = opponent_name, cement_name
+
+    # Nula u budoucího zápasu znamená, že se ještě nehrálo.
     if score == "0:0" and match_date >= date.today():
         score = ""
+
+    detail = source_url
+
+    for link in row.find_all("a", href=True):
+        href = link["href"]
+        if any(word in href.lower() for word in (
+            "utkani", "zapas", "zápas", "match"
+        )):
+            detail = urljoin(BASE, href)
+            break
 
     return {
         "category": category,
@@ -176,68 +175,68 @@ def read_match(row, category, source):
         "home": home,
         "away": away,
         "score": score,
-        "url": source
+        "url": detail
     }
 
 
 def main():
+    all_matches = []
+
     session = requests.Session()
     session.headers.update(HEADERS)
 
-    all_matches = []
-
     for category, url in SOURCES.items():
-        print("\nSOUTĚŽ:", category)
+        print(f"\nNAČÍTÁM: {category}")
+        print(f"Zdroj: {url}")
 
         response = session.get(url, timeout=40)
+        print(f"HTTP stav: {response.status_code}")
         response.raise_for_status()
 
-        html = response.text
-
-        # Odstranění případného vícenásobného HTML kódování.
-        for _ in range(3):
-            decoded = unescape(html)
-            if decoded == html:
-                break
-            html = decoded
-
+        html = decode_html(response.text)
         soup = BeautifulSoup(html, "html.parser")
 
-        rows = soup.select("tr.matches__row")
-
-        print("ŘÁDKY TABULKY:", len(rows))
+        rows = soup.select(".matches__row")
 
         if not rows:
-            raise RuntimeError(
-                "Stránka neobsahuje rozpoznatelné řádky zápasů."
-            )
+            rows = soup.find_all("tr")
+
+        print(f"Nalezené řádky: {len(rows)}")
 
         found = []
 
         for row in rows:
+            if "cement" not in row.get_text(
+                " ", strip=True
+            ).lower():
+                continue
+
             try:
-                match = read_match(row, category, url)
+                match = get_match(row, category, url)
 
                 if match:
                     found.append(match)
                     print(
                         match["date"],
                         match["time"],
+                        "|",
                         match["home"],
                         "-",
                         match["away"],
-                        match["score"]
+                        "|",
+                        match["score"] or "zatím nehráno"
                     )
-            except Exception as error:
-                print("Přeskočen řádek:", error)
 
-        print("NAČTENO:", len(found))
+            except Exception as error:
+                print("Zápas přeskočen:", error)
 
         if not found:
             raise RuntimeError(
-                "Nebyl rozpoznán žádný zápas v kategorii " + category
+                f"Nebyly nalezeny žádné zápasy: {category}. "
+                "Původní matches.json zůstává zachován."
             )
 
+        print(f"Úspěšně načteno: {len(found)}")
         all_matches.extend(found)
 
     unique = {}
@@ -252,32 +251,40 @@ def main():
         )
         unique[key] = match
 
-    matches = list(unique.values())
-    matches.sort(key=lambda m: (m["date"], m["time"]))
+    all_matches = list(unique.values())
+    all_matches.sort(key=lambda m: (m["date"], m["time"]))
 
     output = {
         "updatedAt": datetime.now().astimezone().isoformat(),
         "status": "success",
-        "matches": matches
+        "matches": all_matches
     }
 
-    path = Path(__file__).resolve().parent.parent / "matches.json"
-    temp = path.with_suffix(".tmp")
+    output_path = (
+        Path(__file__).resolve().parent.parent / "matches.json"
+    )
 
-    temp.write_text(
+    temp_path = output_path.with_suffix(".tmp")
+
+    temp_path.write_text(
         json.dumps(output, ensure_ascii=False, indent=2),
         encoding="utf-8"
     )
 
-    temp.replace(path)
+    temp_path.replace(output_path)
 
-    print("\nCELKEM ZÁPASŮ:", len(matches))
-    print("AKTUALIZACE DOKONČENA")
+    print("\n================================")
+    print("AKTUALIZACE ÚSPĚŠNĚ DOKONČENA")
+    print("Celkem zápasů:", len(all_matches))
+    print("Mladší a starší žáci načteni.")
+    print("Soubor:", output_path)
+    print("================================")
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as error:
-        print("CHYBA:", error)
+        print("\nCHYBA AKTUALIZACE:", error)
+        traceback.print_exc()
         sys.exit(1)
