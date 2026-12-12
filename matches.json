@@ -1,29 +1,29 @@
 {
-  "updatedAt": "2026-12-12T18:28:30.394886+00:00",
+  "updatedAt": "2026-12-12T18:50:38.400689+00:00",
   "status": "success",
   "matches": [
     {
       "category": "Starší žáci",
       "date": "2026-09-12",
-      "time": "",
+      "time": "10:30",
       "home": "HBC Olomouc 1966",
       "away": "TJ Cement Hranice",
       "score": "40:28",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2026-09-12",
-      "time": "",
+      "time": "12:00",
       "home": "TJ Rožnov p.R.",
       "away": "TJ Cement Hranice",
       "score": "32:22",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2026-09-20",
-      "time": "17:28",
+      "time": "14:45",
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
       "score": "17:28",
@@ -32,7 +32,7 @@
     {
       "category": "Mladší žáci",
       "date": "2026-09-20",
-      "time": "23:28",
+      "time": "16:00",
       "home": "TJ Sokol Centrum Haná",
       "away": "TJ Cement Hranice",
       "score": "23:28",
@@ -41,25 +41,25 @@
     {
       "category": "Starší žáci",
       "date": "2026-09-26",
-      "time": "",
+      "time": "09:00",
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
       "score": "38:23",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2026-09-26",
-      "time": "",
+      "time": "10:30",
       "home": "TJ Cement Hranice",
       "away": "SK Aktiv Olomouc",
       "score": "32:42",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2026-10-03",
-      "time": "",
+      "time": "09:00",
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
       "score": "25:30",
@@ -68,7 +68,7 @@
     {
       "category": "Mladší žáci",
       "date": "2026-10-03",
-      "time": "",
+      "time": "10:15",
       "home": "TJ Cement Hranice",
       "away": "Tatran Litovel",
       "score": "30:22",
@@ -77,25 +77,25 @@
     {
       "category": "Starší žáci",
       "date": "2026-10-10",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
-      "away": "HK Valaši Vsetín",
-      "score": "53:22",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "away": "Házená Velká Bystřice",
+      "score": "20:37",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2026-10-10",
-      "time": "20:37",
+      "time": "12:00",
       "home": "TJ Cement Hranice",
-      "away": "Házená Velká Bystřice",
-      "score": "20:37",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "away": "HK Valaši Vsetín",
+      "score": "53:22",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2026-10-17",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Házená Uničov",
       "score": "29:33",
@@ -104,7 +104,7 @@
     {
       "category": "Mladší žáci",
       "date": "2026-10-17",
-      "time": "",
+      "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
       "score": "34:18",
@@ -113,7 +113,7 @@
     {
       "category": "Mladší žáci",
       "date": "2026-10-24",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Horka n.M. / Aktiv Olomouc",
       "score": "42:9",
@@ -122,70 +122,70 @@
     {
       "category": "Starší žáci",
       "date": "2026-10-25",
-      "time": "",
+      "time": "10:30",
       "home": "TJ Sokol Centrum Haná",
       "away": "TJ Cement Hranice",
       "score": "35:23",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2026-10-25",
-      "time": "17:25",
+      "time": "12:00",
       "home": "TJ Sokol Osek n/B",
       "away": "TJ Cement Hranice",
       "score": "17:25",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2026-11-07",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Fatra-Slavia Napajedla",
       "score": "28:33",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2026-11-07",
-      "time": "",
+      "time": "10:30",
       "home": "TJ Cement Hranice",
       "away": "SK Žeravice",
       "score": "28:38",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2026-11-14",
-      "time": "",
-      "home": "TJ Cement Hranice",
-      "away": "TJ Sokol Centrum Haná",
-      "score": "31:29",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
-    },
-    {
-      "category": "Mladší žáci",
-      "date": "2026-11-14",
-      "time": "21:30",
+      "time": "11:30",
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
       "score": "21:30",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
     },
     {
+      "category": "Mladší žáci",
+      "date": "2026-11-14",
+      "time": "12:45",
+      "home": "TJ Cement Hranice",
+      "away": "TJ Sokol Centrum Haná",
+      "score": "31:29",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+    },
+    {
       "category": "Starší žáci",
       "date": "2026-12-06",
-      "time": "",
+      "time": "09:30",
       "home": "TJ Slovácká Slavia Uh.Hradiště",
       "away": "TJ Cement Hranice",
       "score": "32:35",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2027-01-31",
-      "time": "",
+      "time": "10:15",
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
       "score": "",
@@ -194,7 +194,7 @@
     {
       "category": "Mladší žáci",
       "date": "2027-01-31",
-      "time": "",
+      "time": "11:30",
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
       "score": "",
@@ -203,43 +203,43 @@
     {
       "category": "Starší žáci",
       "date": "2027-02-13",
-      "time": "",
+      "time": "10:30",
       "home": "TJ Rožnov p.R.",
       "away": "TJ Cement Hranice",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2027-02-13",
-      "time": "",
+      "time": "12:00",
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2027-02-27",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2027-02-27",
-      "time": "",
+      "time": "12:00",
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2027-03-07",
-      "time": "",
+      "time": "09:00",
       "home": "Házená Uničov",
       "away": "TJ Cement Hranice",
       "score": "",
@@ -248,16 +248,34 @@
     {
       "category": "Mladší žáci",
       "date": "2027-03-07",
-      "time": "",
+      "time": "10:15",
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
       "score": "",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
     },
     {
+      "category": "Starší žáci",
+      "date": "2027-03-20",
+      "time": "09:00",
+      "home": "Tatran Litovel",
+      "away": "TJ Cement Hranice",
+      "score": "",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+    },
+    {
+      "category": "Starší žáci",
+      "date": "2027-03-20",
+      "time": "10:30",
+      "home": "TJ Cement Hranice",
+      "away": "Fatra-Slavia Napajedla",
+      "score": "",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+    },
+    {
       "category": "Mladší žáci",
       "date": "2027-03-20",
-      "time": "",
+      "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "Horka n.M. / Aktiv Olomouc",
       "score": "",
@@ -265,44 +283,26 @@
     },
     {
       "category": "Starší žáci",
-      "date": "2027-03-20",
-      "time": "",
-      "home": "Tatran Litovel",
-      "away": "TJ Cement Hranice",
-      "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
-    },
-    {
-      "category": "Starší žáci",
-      "date": "2027-03-20",
-      "time": "",
-      "home": "TJ Cement Hranice",
-      "away": "Fatra-Slavia Napajedla",
-      "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
-    },
-    {
-      "category": "Starší žáci",
       "date": "2027-04-03",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "SK Aktiv Olomouc",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2027-04-03",
-      "time": "",
+      "time": "12:00",
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Osek n/B",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2027-04-10",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
       "score": "",
@@ -311,7 +311,7 @@
     {
       "category": "Mladší žáci",
       "date": "2027-04-10",
-      "time": "",
+      "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "SK Žeravice",
       "score": "",
@@ -320,7 +320,7 @@
     {
       "category": "Mladší žáci",
       "date": "2027-04-24",
-      "time": "",
+      "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Tatran Litovel",
       "score": "",
@@ -329,7 +329,7 @@
     {
       "category": "Mladší žáci",
       "date": "2027-04-24",
-      "time": "",
+      "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "Házená Velká Bystřice",
       "score": "",
@@ -338,16 +338,16 @@
     {
       "category": "Starší žáci",
       "date": "2027-05-01",
-      "time": "",
+      "time": "00:00",
       "home": "TJ Slovácká Slavia Uh.Hradiště",
       "away": "TJ Cement Hranice",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2027-05-08",
-      "time": "",
+      "time": "00:00",
       "home": "HBC Olomouc 1966",
       "away": "TJ Cement Hranice",
       "score": "",
@@ -356,7 +356,7 @@
     {
       "category": "Mladší žáci",
       "date": "2027-05-08",
-      "time": "",
+      "time": "00:00",
       "home": "Házená Uničov",
       "away": "TJ Cement Hranice",
       "score": "",
@@ -365,25 +365,25 @@
     {
       "category": "Starší žáci",
       "date": "2027-05-22",
-      "time": "",
+      "time": "10:30",
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Starší žáci",
       "date": "2027-05-22",
-      "time": "",
+      "time": "12:00",
       "home": "TJ Cement Hranice",
       "away": "HK Valaši Vsetín",
       "score": "",
-      "url": "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
     },
     {
       "category": "Mladší žáci",
       "date": "2027-05-29",
-      "time": "",
+      "time": "00:00",
       "home": "Horka n.M. / Aktiv Olomouc",
       "away": "TJ Cement Hranice",
       "score": "",
