@@ -10,7 +10,7 @@ SOURCES = {
         "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
     ),
     "Starší žáci": (
-        "https://www.handball.cz/souteze/starsi-zaci/olk-starsi-zaci"
+        "https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
     ),
 }
 
