@@ -144,7 +144,7 @@ footer{text-align:center;color:#8197b1;font-size:12px;padding-top:25px}
   <h2>Soutěže</h2>
   <div class="panel">
     <p><a href="https://www.handball.cz/souteze/muzi/olk-mladsi-zaci" target="_blank">Olomoucký kraj – mladší žáci</a></p>
-    <p><a href="https://www.handball.cz/souteze/muzi/olk-starsi" target="_blank">Olomoucký kraj – starší žáci</a></p>
+    <p><a href="https://www.handball.cz/souteze/starsi-zaci/olk-starsi" target="_blank">Olomoucký kraj – starší žáci</a></p>
   </div>
 </section>
 
@@ -263,7 +263,8 @@ function render(){
     ?matchHTML(next)
     :'<div class="empty">V rozpisu není nalezen další zápas.</div>';
 
-  const visible=sorted.filter(m=>
+  // V rozpisu dalších utkání ponecháme pouze budoucí zápasy bez výsledku.
+  const visible=upcoming.filter(m=>
     activeFilter==="vse" || m.category===activeFilter
   );
 
@@ -279,7 +280,7 @@ function render(){
         ${m.detail?`<a href="${safeURL(m.detail)}" target="_blank" rel="noopener">Detail ↗</a>`:""}
       </article>
     `).join("")
-    :'<div class="panel empty">Pro tuto kategorii nejsou žádná utkání.</div>';
+    :'<div class="panel empty">Pro tuto kategorii nejsou žádná další utkání.</div>';
 }
 
 async function loadMatches(){
