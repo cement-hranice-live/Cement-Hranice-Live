@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a33">
-<title>CEMENT HRANICE – ŽIVĚ</title>
+<title>TJ Cement Hranice – ŽIVĚ</title>
 
 <style>
 :root {
@@ -42,25 +42,35 @@ a{color:#8fc7ff}
 header{
   display:flex;
   align-items:center;
-  gap:15px;
-  padding:17px;
+  gap:22px;
+  padding:20px 24px;
   border:1px solid var(--line);
   border-radius:18px;
-  background:linear-gradient(120deg,#12365b,#071a33)
+  background:linear-gradient(120deg,#12365b,#071a33);
+  min-height:130px
 }
 
 .logo{
-  width:70px;
-  height:70px;
+  width:100px;
+  height:100px;
+  flex:0 0 100px;
   object-fit:contain;
   background:white;
-  border-radius:12px;
-  padding:4px
+  border-radius:15px;
+  padding:5px
+}
+
+.header-text{
+  flex:1;
+  min-width:0;
+  padding-left:3px
 }
 
 h1{
-  font-size:clamp(22px,5vw,32px);
-  margin:3px 0
+  font-size:clamp(25px,5vw,36px);
+  margin:0 0 5px;
+  line-height:1.15;
+  letter-spacing:.3px
 }
 
 .sub{
@@ -284,8 +294,30 @@ footer{
 }
 
 @media(max-width:600px){
-  header{padding:13px}
-  .logo{width:58px;height:58px}
+  header{
+    padding:15px;
+    gap:14px;
+    min-height:100px
+  }
+
+  .logo{
+    width:76px;
+    height:76px;
+    flex:0 0 76px;
+    border-radius:12px
+  }
+
+  .header-text{
+    padding-left:0
+  }
+
+  h1{
+    font-size:clamp(21px,5.5vw,28px)
+  }
+
+  .sub{
+    font-size:12px
+  }
 
   .fixture{
     grid-template-columns:75px 1fr;
@@ -311,9 +343,9 @@ footer{
        alt="TJ Cement Hranice"
        onerror="this.style.display='none'">
 
-  <div>
-    <h1>CEMENT HRANICE – ŽIVĚ</h1>
-    <p class="sub">Zápasy mladších a starších žáků na jednom místě.</p>
+  <div class="header-text">
+    <h1>TJ Cement Hranice</h1>
+    <p class="sub">ŽIVĚ · Zápasy mladších a starších žáků na jednom místě.</p>
   </div>
 </header>
 
@@ -436,7 +468,6 @@ function normalize(item){
     "time","cas","čas","match_time","start_time"
   ]);
 
-  // Čas 00:00 znamená, že přesný začátek utkání není určen.
   if(String(rawTime).trim()==="00:00"){
     rawTime="";
   }
@@ -578,7 +609,6 @@ function render(){
     (Number.isFinite(b.date.getTime())?b.date.getTime():Infinity)
   );
 
-  // Zobrazujeme pouze budoucí utkání bez výsledku.
   const upcoming=sorted.filter(m=>
     !m.score &&
     (!Number.isFinite(m.date.getTime()) || m.date>=now)
