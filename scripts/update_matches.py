@@ -87,7 +87,7 @@ def parse_row(row, category, source_url):
 
     time = ""
     for value in cells:
-        time_match = TIME_RE.fullmatch(value)
+        time_match = TIME_RE.search(date_text)
         if time_match:
             time = (
                 time_match.group(1).zfill(2)
