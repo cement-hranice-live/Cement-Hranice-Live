@@ -30,6 +30,10 @@ jobs:
       - name: Načtení zápasů
         run: python scripts/update_matches.py
 
+      - name: Kontrola dat
+        run: |
+          python -c "import json; d=json.load(open('matches.json', encoding='utf-8')); assert d['status']=='success' and len(d['matches'])>0, 'Rozpis je prázdný!'"
+
       - name: Uložení aktualizovaných dat
         run: |
           git config user.name "github-actions[bot]"
