@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test živých dat ČSH</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 24px;
+}
+button {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #16a34a;
+  color: white;
+  font-size: 16px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #202c3d;
+  padding: 15px;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<h2>CEMENT HRANICE – TEST ČSH</h2>
+<p>Ověření přístupu k veřejnému zápisu utkání.</p>
+<button onclick="test()">Otestovat připojení</button>
+<pre id="vysledek">Čekám na spuštění testu…</pre>
+
+<script>
+async function test() {
+  const out = document.getElementById("vysledek");
+  out.textContent = "Načítám veřejnou stránku ČSH…";
+
+  const url = "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/07b07dc5-303b-425f-82b1-4e4973cb2793";
+
+  try {
+    const response = await fetch(url);
+    const html = await response.text();
+
+    out.textContent =
+      "PŘIPOJENÍ ÚSPĚŠNÉ\n" +
+      "HTTP: " + response.status + "\n" +
+      "Délka odpovědi: " + html.length + " znaků\n\n" +
+      "Ukázka získaných dat:\n" + html.slice(0, 1500);
+  } catch (error) {
+    out.textContent =
+      "PŘÍMÉ NAČTENÍ SE NEPODAŘILO\n\n" +
+      error.name + ": " + error.message +
+      "\n\nMůže jít o omezení CORS nebo jinou ochranu webu ČSH.";
+  }
+}
+</script>
+</body>
+</html>
