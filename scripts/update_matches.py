@@ -1,40 +1,43 @@
 
 import requests
 from bs4 import BeautifulSoup
-import re
+from html import unescape
 
 SOURCES = {
     "Mladší žáci": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci",
     "Starší žáci": "https://www.handball.cz/souteze/muzi/olk-starsi",
 }
 
-HEADERS = {"User-Agent": "Mozilla/5.0"}
-
 for category, url in SOURCES.items():
     print("\n" + "=" * 50)
     print("SOUTĚŽ:", category)
 
-    response = requests.get(url, headers=HEADERS, timeout=40)
+    response = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=40
+    )
     response.raise_for_status()
 
-    html = response.text
+    soup = BeautifulSoup(
+        unescape(response.text),
+        "html.parser"
+    )
 
-    for term in ["/detail/zapas/", "detail/zapas", "TJ Cement Hranice"]:
-        print("\nHLEDÁNÍ:", term)
-        positions = [
-            m.start() for m in re.finditer(
-                re.escape(term), html, re.IGNORECASE
-            )
-        ]
-        print("POČET VÝSKYTŮ:", len(positions))
+    rows = soup.select("tr.matches__row")
+    print("POČET ŘÁDKŮ:", len(rows))
 
-        for pos in positions[:3]:
-            print("UKÁZKA:", html[max(0, pos-300):pos+500])
+    found = 0
 
-    soup = BeautifulSoup(html, "html.parser")
-    print("\nODKAZY S TEXTEM CEMENT:")
-    for a in soup.find_all("a", href=True):
-        if "cement" in a.get_text(" ", strip=True).lower():
-            print(a.get_text(" ", strip=True), a["href"])
+    for row in rows:
+        text = row.get_text(" ", strip=True)
 
-print("\nKONEC DIAGNOSTIKY")
+        if "cement" in text.lower():
+            found += 1
+            print("\nZÁPAS:", text)
+            print("ATRIBUTY:", row.attrs)
+            print("HTML:", str(row)[:1800])
+
+    print("\nZÁPASY CEMENTU:", found)
+
+print("\nKONEC KONTROLY")
