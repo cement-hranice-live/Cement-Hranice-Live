@@ -9,363 +9,342 @@
 
 <style>
 :root {
-  --arena-bg: #040c1a;
-  --panel-deep: #030914;
-  --home-red: #b91c1c;
-  --home-red-bright: #ef4444;
-  --away-blue: #1d4ed8;
-  --away-sky: #38bdf8;
-  --gold: #fbbf24;
-  --text-main: #ffffff;
-  --text-muted: #9fb3cc;
-  --line: rgba(148,197,255,.22);
+  --arena-bg:#040c1a;
+  --panel-deep:#030914;
+  --home-red:#b91c1c;
+  --home-red-bright:#ef4444;
+  --away-blue:#1d4ed8;
+  --away-sky:#38bdf8;
+  --gold:#fbbf24;
+  --text-main:#fff;
+  --text-muted:#9fb3cc;
+  --line:rgba(148,197,255,.22);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
+  margin:0;
+  min-height:100vh;
   background:
     radial-gradient(ellipse at 50% 0%,rgba(56,189,248,.22) 0%,transparent 55%),
     radial-gradient(circle at 15% 20%,rgba(239,68,68,.14) 0%,transparent 40%),
     radial-gradient(circle at 85% 20%,rgba(59,130,246,.18) 0%,transparent 40%),
     var(--arena-bg);
-  color: var(--text-main);
-  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  line-height: 1.35;
+  color:var(--text-main);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.35;
 }
 
 header {
-  padding: 12px 12px 6px;
-  text-align: center;
+  padding:12px 12px 6px;
+  text-align:center;
 }
 
 .live-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(239,68,68,.16);
-  border: 1px solid rgba(239,68,68,.5);
-  color: #fca5a5;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:rgba(239,68,68,.16);
+  border:1px solid rgba(239,68,68,.5);
+  color:#fca5a5;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
 }
 
 .live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--home-red-bright);
-  box-shadow: 0 0 8px var(--home-red-bright);
-  animation: blink 1.5s infinite;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--home-red-bright);
+  box-shadow:0 0 8px var(--home-red-bright);
+  animation:blink 1.5s infinite;
 }
 
 @keyframes blink {
-  0%,100% { opacity: 1; }
-  50% { opacity: .45; }
+  0%,100% { opacity:1; }
+  50% { opacity:.45; }
 }
 
 h1 {
-  margin: 4px 0 0;
-  font-size: clamp(18px,5vw,30px);
-  font-weight: 900;
-  letter-spacing: .05em;
-  text-transform: uppercase;
+  margin:4px 0 0;
+  font-size:clamp(18px,5vw,30px);
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
 }
 
 .brand-live {
-  margin: 2px 0 0;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: .16em;
-  color: var(--away-sky);
-  text-transform: uppercase;
+  margin:2px 0 0;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.16em;
+  color:var(--away-sky);
+  text-transform:uppercase;
 }
 
 main {
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 8px 10px 28px;
+  max-width:1020px;
+  margin:0 auto;
+  padding:8px 10px 28px;
 }
 
 .no-match-box {
-  text-align: center;
-  padding: 20px 12px;
-  border-radius: 12px;
-  background: rgba(3,9,20,.75);
-  border: 1px dashed var(--line);
-  color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 700;
+  text-align:center;
+  padding:20px 12px;
+  border-radius:12px;
+  background:rgba(3,9,20,.75);
+  border:1px dashed var(--line);
+  color:var(--text-muted);
+  font-size:14px;
+  font-weight:700;
 }
 
 .stadium-board {
-  background: linear-gradient(180deg,#0d2347 0%,#07142b 55%,#040c1a 100%);
-  border: 1.5px solid rgba(125,211,252,.45);
-  border-radius: 16px;
-  padding: 12px;
-  margin-bottom: 12px;
-  box-shadow: 0 0 24px rgba(56,189,248,.16),0 12px 28px rgba(0,0,0,.6);
+  background:linear-gradient(180deg,#0d2347 0%,#07142b 55%,#040c1a 100%);
+  border:1.5px solid rgba(125,211,252,.45);
+  border-radius:16px;
+  padding:12px;
+  margin-bottom:12px;
+  box-shadow:0 0 24px rgba(56,189,248,.16),0 12px 28px rgba(0,0,0,.6);
 }
 
 .board-top-ribbon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:10px;
 }
 
 .ribbon-pill {
-  background: linear-gradient(180deg,#1e3a8a 0%,#172554 100%);
-  border: 1px solid rgba(147,197,253,.4);
-  border-radius: 6px;
-  padding: 3px 10px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: #e0f2fe;
+  background:linear-gradient(180deg,#1e3a8a 0%,#172554 100%);
+  border:1px solid rgba(147,197,253,.4);
+  border-radius:6px;
+  padding:3px 10px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#e0f2fe;
 }
 
 .board-teams-strip {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
 }
 
 .team-banner {
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: clamp(11px,3.2vw,15px);
-  font-weight: 900;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:clamp(11px,3.2vw,15px);
+  font-weight:900;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
 .team-banner.home {
-  background: linear-gradient(90deg,var(--home-red) 0%,#7f1d1d 100%);
-  border-left: 3px solid #fca5a5;
-  text-align: left;
+  background:linear-gradient(90deg,var(--home-red) 0%,#7f1d1d 100%);
+  border-left:3px solid #fca5a5;
+  text-align:left;
 }
 
 .team-banner.away {
-  background: linear-gradient(270deg,var(--away-blue) 0%,#1e3a8a 100%);
-  border-right: 3px solid #93c5fd;
-  text-align: right;
+  background:linear-gradient(270deg,var(--away-blue) 0%,#1e3a8a 100%);
+  border-right:3px solid #93c5fd;
+  text-align:right;
 }
 
 .half-badge {
-  background: linear-gradient(180deg,#0284c7 0%,#0369a1 100%);
-  border: 1px solid #7dd3fc;
-  color: white;
-  font-size: clamp(9px,2.5vw,11px);
-  font-weight: 900;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 6px;
-  white-space: nowrap;
+  background:linear-gradient(180deg,#0284c7 0%,#0369a1 100%);
+  border:1px solid #7dd3fc;
+  color:#fff;
+  font-size:clamp(9px,2.5vw,11px);
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:5px 10px;
+  border-radius:6px;
+  white-space:nowrap;
 }
 
 .board-main-score {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-  background: rgba(3,9,20,.88);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:8px;
+  background:rgba(3,9,20,.88);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
 }
 
 .score-side {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
 }
 
-.score-side.home {
-  align-items: flex-start;
-  text-align: left;
-}
-
-.score-side.away {
-  align-items: flex-end;
-  text-align: right;
-}
+.score-side.home { align-items:flex-start;text-align:left; }
+.score-side.away { align-items:flex-end;text-align:right; }
 
 .side-label {
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:2px 7px;
+  border-radius:4px;
 }
 
 .score-side.home .side-label {
-  background: rgba(185,28,28,.35);
-  border: 1px solid rgba(248,113,113,.5);
-  color: #fecaca;
+  background:rgba(185,28,28,.35);
+  border:1px solid rgba(248,113,113,.5);
+  color:#fecaca;
 }
 
 .score-side.away .side-label {
-  background: rgba(29,78,216,.35);
-  border: 1px solid rgba(96,165,250,.5);
-  color: #bfdbfe;
+  background:rgba(29,78,216,.35);
+  border:1px solid rgba(96,165,250,.5);
+  color:#bfdbfe;
 }
 
 .digital-score {
-  font-family: "Courier New",monospace;
-  font-size: clamp(28px,8.5vw,56px);
-  font-weight: 900;
-  line-height: 1;
-  color: white;
-  text-shadow: 0 0 14px rgba(56,189,248,.45);
-  font-variant-numeric: tabular-nums;
+  font-family:"Courier New",monospace;
+  font-size:clamp(28px,8.5vw,56px);
+  font-weight:900;
+  line-height:1;
+  color:#fff;
+  text-shadow:0 0 14px rgba(56,189,248,.45);
+  font-variant-numeric:tabular-nums;
 }
 
 .center-divider {
-  font-family: "Courier New",monospace;
-  font-size: clamp(22px,6vw,38px);
-  font-weight: 900;
-  color: var(--away-sky);
+  font-family:"Courier New",monospace;
+  font-size:clamp(22px,6vw,38px);
+  font-weight:900;
+  color:var(--away-sky);
 }
 
 .details-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
 }
 
 .team-box {
-  background: rgba(4,12,26,.78);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
+  background:rgba(4,12,26,.78);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
 }
 
-.team-box.home {
-  border-top: 2.5px solid var(--home-red-bright);
-}
-
-.team-box.away {
-  border-top: 2.5px solid var(--away-sky);
-}
+.team-box.home { border-top:2.5px solid var(--home-red-bright); }
+.team-box.away { border-top:2.5px solid var(--away-sky); }
 
 .metric-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  font-size: clamp(10px,2.8vw,13px);
-  padding: 4px 6px;
-  border-radius: 6px;
-  background: rgba(13,35,71,.55);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+  font-size:clamp(10px,2.8vw,13px);
+  padding:4px 6px;
+  border-radius:6px;
+  background:rgba(13,35,71,.55);
 }
 
-.metric-title {
-  color: var(--text-muted);
-  font-weight: 700;
-}
+.metric-title { color:var(--text-muted);font-weight:700; }
 
 .metric-value {
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 58%;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:58%;
 }
 
-.metric-value.susp { color: #fca5a5; }
-.metric-value.player { color: #fde68a; }
-.metric-value.to { color: var(--gold); }
+.metric-value.susp { color:#fca5a5; }
+.metric-value.player { color:#fde68a; }
+.metric-value.to { color:var(--gold); }
 
 .clock-bar {
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
 }
 
 .clock-label {
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--text-muted);
 }
 
 .digital-clock {
-  background: #020710;
-  border: 1.5px solid rgba(56,189,248,.55);
-  border-radius: 10px;
-  padding: 5px 18px;
-  font-family: "Courier New",monospace;
-  font-size: clamp(22px,6.5vw,34px);
-  font-weight: 900;
-  letter-spacing: .06em;
-  color: #e0f2fe;
-  text-shadow: 0 0 12px rgba(56,189,248,.5);
-  font-variant-numeric: tabular-nums;
+  background:#020710;
+  border:1.5px solid rgba(56,189,248,.55);
+  border-radius:10px;
+  padding:5px 18px;
+  font-family:"Courier New",monospace;
+  font-size:clamp(22px,6.5vw,34px);
+  font-weight:900;
+  letter-spacing:.06em;
+  color:#e0f2fe;
+  text-shadow:0 0 12px rgba(56,189,248,.5);
+  font-variant-numeric:tabular-nums;
 }
 
-/* Optimalizovaný prostor pro živé vysílání */
-
 .stream-section {
-  margin-top: 4px;
-  width: 100%;
-  contain: layout;
+  margin-top:4px;
+  width:100%;
 }
 
 .stream-heading {
-  margin: 0 0 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--away-sky);
+  margin:0 0 6px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--away-sky);
 }
 
 .stream-wrapper {
-  background: #000;
-  padding: 0;
-  border-radius: 12px;
-  border: 1px solid rgba(148,197,255,.18);
-  overflow: hidden;
-  box-shadow: none;
-  width: 100%;
+  background:#000;
+  padding:0;
+  border-radius:16px;
+  border:1px solid var(--line);
+  overflow:hidden;
+  width:100%;
 }
 
 .stream-wrapper iframe {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  border-radius: 0;
-  background: #000;
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 9;
+  height:auto;
+  border:0;
+  border-radius:16px;
+  background:#000;
 }
 </style>
 </head>
@@ -459,21 +438,19 @@ main {
   <h2 class="stream-heading">Živé vysílání</h2>
 
   <div class="stream-wrapper">
-    <
-      
-<iframe
-  src="https://auth.dcast.tv/embed/dbf10b5864f822fd0f46a7cf9a18df1d"
-  width="720"
-  height="405"
-  title="Video player"
-  frameborder="0"
-  allow="autoplay; fullscreen; encrypted-media; picture-in-picture; payment; clipboard-write"
-  allowfullscreen
-  webkitallowfullscreen
-  referrerpolicy="strict-origin-when-cross-origin"
-  style="border:0;border-radius:16px;overflow:hidden;">
-</iframe>
-
+    <!-- Původní funkční Dcast iframe -->
+    <iframe
+      src="https://auth.dcast.tv/embed/dbf10b5864f822fd0f46a7cf9a18df1d"
+      width="720"
+      height="405"
+      title="Video player"
+      frameborder="0"
+      allow="autoplay; fullscreen; encrypted-media; picture-in-picture; payment; clipboard-write"
+      allowfullscreen
+      webkitallowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+      style="border:0;border-radius:16px;overflow:hidden;">
+    </iframe>
   </div>
 </section>
 
@@ -482,184 +459,176 @@ main {
 <script>
 const SCHEDULE_MATCHES = [
   {
-    date: "2026-12-11",
-    startTime: "18:00",
-    durationMinutes: 75,
-    category: "older",
-    competition: "Liga OLK-ZLK • Starší žáci",
-    place: "SH Žáčkova, Hranice",
-    half: "1. poločas",
-    clock: "00:00",
-    home: "TJ Cement Hranice",
-    away: "TJ Sokol Centrum Haná",
-    scoreHome: 0,
-    scoreAway: 0,
-    homeSusp: 0,
-    awaySusp: 0,
-    homeSuspendedPlayer: "–",
-    awaySuspendedPlayer: "–",
-    homeTimeout: 0,
-    awayTimeout: 0
+    date:"2026-12-11",
+    startTime:"18:00",
+    durationMinutes:75,
+    category:"older",
+    competition:"Liga OLK-ZLK • Starší žáci",
+    place:"SH Žáčkova, Hranice",
+    half:"1. poločas",
+    clock:"00:00",
+    home:"TJ Cement Hranice",
+    away:"TJ Sokol Centrum Haná",
+    scoreHome:0,
+    scoreAway:0,
+    homeSusp:0,
+    awaySusp:0,
+    homeSuspendedPlayer:"–",
+    awaySuspendedPlayer:"–",
+    homeTimeout:0,
+    awayTimeout:0
   },
   {
-    date: "2026-12-11",
-    startTime: "19:45",
-    durationMinutes: 75,
-    category: "older",
-    competition: "Liga OLK-ZLK • Starší žáci",
-    place: "SH Žáčkova, Hranice",
-    half: "1. poločas",
-    clock: "00:00",
-    home: "SK Žeravice",
-    away: "TJ Cement Hranice",
-    scoreHome: 0,
-    scoreAway: 0,
-    homeSusp: 0,
-    awaySusp: 0,
-    homeSuspendedPlayer: "–",
-    awaySuspendedPlayer: "–",
-    homeTimeout: 0,
-    awayTimeout: 0
+    date:"2026-12-11",
+    startTime:"19:45",
+    durationMinutes:75,
+    category:"older",
+    competition:"Liga OLK-ZLK • Starší žáci",
+    place:"SH Žáčkova, Hranice",
+    half:"1. poločas",
+    clock:"00:00",
+    home:"SK Žeravice",
+    away:"TJ Cement Hranice",
+    scoreHome:0,
+    scoreAway:0,
+    homeSusp:0,
+    awaySusp:0,
+    homeSuspendedPlayer:"–",
+    awaySuspendedPlayer:"–",
+    homeTimeout:0,
+    awayTimeout:0
   }
 ];
 
-function getTodayIsoDate(now = new Date()) {
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
+function getTodayIsoDate(now=new Date()) {
+  const y=now.getFullYear();
+  const m=String(now.getMonth()+1).padStart(2,"0");
+  const d=String(now.getDate()).padStart(2,"0");
   return `${y}-${m}-${d}`;
 }
 
 function parseTimeToMinutes(hhmm) {
-  if (!hhmm || typeof hhmm !== "string") return 0;
-  const [h,min] = hhmm.split(":").map(n => Number(n) || 0);
-  return h * 60 + min;
+  if (!hhmm || typeof hhmm!=="string") return 0;
+  const [h,min]=hhmm.split(":").map(n=>Number(n)||0);
+  return h*60+min;
 }
 
-function selectCurrentMatchForToday(matches, now = new Date()) {
-  const todayIso = getTodayIsoDate(now);
-
-  const sameDay = matches
-    .filter(m => m.date === todayIso)
-    .sort((a,b) => parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime));
+function selectCurrentMatchForToday(matches,now=new Date()) {
+  const todayIso=getTodayIsoDate(now);
+  const sameDay=matches
+    .filter(m=>m.date===todayIso)
+    .sort((a,b)=>parseTimeToMinutes(a.startTime)-parseTimeToMinutes(b.startTime));
 
   if (!sameDay.length) return null;
 
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const currentMinutes=now.getHours()*60+now.getMinutes();
 
-  const ongoing = sameDay.find(m => {
-    const start = parseTimeToMinutes(m.startTime);
-    const end = start + (Number(m.durationMinutes) || 80);
-    return currentMinutes >= start && currentMinutes <= end;
+  const ongoing=sameDay.find(m=>{
+    const start=parseTimeToMinutes(m.startTime);
+    const end=start+(Number(m.durationMinutes)||80);
+    return currentMinutes>=start && currentMinutes<=end;
   });
 
   if (ongoing) return ongoing;
 
-  const upcoming = sameDay.find(
-    m => parseTimeToMinutes(m.startTime) > currentMinutes
+  const upcoming=sameDay.find(
+    m=>parseTimeToMinutes(m.startTime)>currentMinutes
   );
 
   if (upcoming) return upcoming;
 
-  return sameDay[sameDay.length - 1];
+  return sameDay[sameDay.length-1];
 }
 
 function formatScore(val) {
-  const num = Math.max(0,Number(val) || 0);
-  return num < 10 ? String(num) : String(num).padStart(2,"0");
+  const num=Math.max(0,Number(val)||0);
+  return num<10?String(num):String(num).padStart(2,"0");
 }
 
 function pushScoreToMainWebsite(data) {
-  const payload = {
-    type: "HRANICE_LIVE_SCORE",
-    updatedAt: new Date().toISOString(),
+  const payload={
+    type:"HRANICE_LIVE_SCORE",
+    updatedAt:new Date().toISOString(),
     data
   };
 
   try {
-    if (window.parent && window.parent !== window) {
+    if (window.parent && window.parent!==window) {
       window.parent.postMessage(payload,"*");
     }
 
     if ("BroadcastChannel" in window) {
-      const channel = new BroadcastChannel("hranice_live_board");
+      const channel=new BroadcastChannel("hranice_live_board");
       channel.postMessage(payload);
       channel.close();
     }
-  } catch (err) {
+  } catch(err) {
     console.warn("Přenos dat na hlavní web se nepodařil:",err);
   }
 }
 
 function renderBoard(data) {
-  const noMatchBox = document.getElementById("noMatchBox");
-  const boardContent = document.getElementById("boardContent");
+  const noMatchBox=document.getElementById("noMatchBox");
+  const boardContent=document.getElementById("boardContent");
 
   if (!data) {
-    boardContent.style.display = "none";
-    noMatchBox.style.display = "block";
+    boardContent.style.display="none";
+    noMatchBox.style.display="block";
     pushScoreToMainWebsite(null);
     return;
   }
 
-  noMatchBox.style.display = "none";
-  boardContent.style.display = "block";
+  noMatchBox.style.display="none";
+  boardContent.style.display="block";
 
-  const fallbackCompetition =
-    data.category === "young"
-      ? "Liga OLK • Mladší žáci"
-      : "Liga OLK-ZLK • Starší žáci";
+  const fallbackCompetition=data.category==="young"
+    ?"Liga OLK • Mladší žáci"
+    :"Liga OLK-ZLK • Starší žáci";
 
-  document.getElementById("matchCompetition").textContent =
-    data.competition || fallbackCompetition;
+  document.getElementById("matchCompetition").textContent=
+    data.competition||fallbackCompetition;
 
-  document.getElementById("matchStartTime").textContent =
-    data.startTime ? `Výkop ${data.startTime}` : "";
+  document.getElementById("matchStartTime").textContent=
+    data.startTime?`Výkop ${data.startTime}`:"";
 
-  document.getElementById("matchPlace").textContent =
-    data.place || "SH Žáčkova, Hranice";
+  document.getElementById("matchPlace").textContent=
+    data.place||"SH Žáčkova, Hranice";
 
-  document.getElementById("matchHalf").textContent =
-    data.half || "1. poločas";
+  document.getElementById("matchHalf").textContent=
+    data.half||"1. poločas";
 
-  document.getElementById("matchClock").textContent =
-    data.clock || "00:00";
+  document.getElementById("matchClock").textContent=
+    data.clock||"00:00";
 
-  document.getElementById("homeTeamBanner").textContent =
-    data.home || "Domácí";
+  document.getElementById("homeTeamBanner").textContent=
+    data.home||"Domácí";
 
-  document.getElementById("awayTeamBanner").textContent =
-    data.away || "Hosté";
+  document.getElementById("awayTeamBanner").textContent=
+    data.away||"Hosté";
 
-  document.getElementById("homeScore").textContent =
+  document.getElementById("homeScore").textContent=
     formatScore(data.scoreHome);
 
-  document.getElementById("awayScore").textContent =
+  document.getElementById("awayScore").textContent=
     formatScore(data.scoreAway);
 
-  document.getElementById("homeSusp").textContent =
-    data.homeSusp ?? 0;
+  document.getElementById("homeSusp").textContent=data.homeSusp??0;
+  document.getElementById("awaySusp").textContent=data.awaySusp??0;
 
-  document.getElementById("awaySusp").textContent =
-    data.awaySusp ?? 0;
+  document.getElementById("homeSuspendedPlayer").textContent=
+    data.homeSuspendedPlayer||"–";
 
-  document.getElementById("homeSuspendedPlayer").textContent =
-    data.homeSuspendedPlayer || "–";
+  document.getElementById("awaySuspendedPlayer").textContent=
+    data.awaySuspendedPlayer||"–";
 
-  document.getElementById("awaySuspendedPlayer").textContent =
-    data.awaySuspendedPlayer || "–";
-
-  document.getElementById("homeTimeout").textContent =
-    data.homeTimeout ?? 0;
-
-  document.getElementById("awayTimeout").textContent =
-    data.awayTimeout ?? 0;
+  document.getElementById("homeTimeout").textContent=data.homeTimeout??0;
+  document.getElementById("awayTimeout").textContent=data.awayTimeout??0;
 
   pushScoreToMainWebsite(data);
 }
 
 function refreshBoardBySchedule() {
-  const activeMatch = selectCurrentMatchForToday(
+  const activeMatch=selectCurrentMatchForToday(
     SCHEDULE_MATCHES,
     new Date()
   );
