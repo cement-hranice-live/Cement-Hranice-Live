@@ -106,7 +106,7 @@ def find_team_logo(item, side, team_name):
     }[side]
     name_keys = {"name", "teamname", "clubname", "shortname", "hometeamname", "guestteamname"}
     logo_keys = re.compile(r"(logo|crest|emblem|badge|team.?image|club.?image)", re.I)
-    wanted = re.sub(r"\\s+", " ", str(team_name or "")).strip().casefold()
+    wanted = re.sub(r"\s+", " ", str(team_name or "")).strip().casefold()
 
     def valid(value):
         if isinstance(value, dict):
