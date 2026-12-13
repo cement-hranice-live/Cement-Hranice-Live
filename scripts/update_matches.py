@@ -110,6 +110,27 @@ def get_match(row, category, source_url, match_id=None):
         if time_match else ""
     )
 
+    # Místo přebíráme pouze z výslovně označeného sloupce/atributu ČSH.
+    venue = ""
+    table = row.find_parent("table")
+    if table:
+        headers = table.find_all("th")
+        venue_index = next((i for i, th in enumerate(headers)
+                            if re.search(r"místo|misto|hala|sportoviště|sportoviste|venue",
+                                          th.get_text(" ", strip=True), re.I)), None)
+        if venue_index is not None and venue_index < len(cells):
+            venue = cells[venue_index].strip()
+    if not venue:
+        for element in [row] + row.find_all(True):
+            for attr_name, attr_value in element.attrs.items():
+                if re.search(r"venue|location|place|misto|místo", attr_name, re.I):
+                    value = " ".join(attr_value) if isinstance(attr_value, list) else str(attr_value)
+                    if value.strip():
+                        venue = value.strip()
+                        break
+            if venue:
+                break
+
     candidates = []
 
     for i, cell in enumerate(cells):
@@ -209,6 +230,7 @@ def get_match(row, category, source_url, match_id=None):
         "home": home,
         "away": away,
         "score": score,
+        "venue": venue,
         "url": detail
     }
 
@@ -258,7 +280,8 @@ def main():
                         match["home"],
                         "-",
                         match["away"],
-                        match["score"]
+                        match["score"],
+                        "Místo:", match.get("venue") or "neuvedeno"
                     )
 
             except Exception as error:
