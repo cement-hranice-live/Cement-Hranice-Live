@@ -575,7 +575,9 @@ function renderLiveTeam(m,team){
   const rows=teamPenalties.map((p,index)=>{
     const player=p.player||p.number||"Vyloučení";
     const key=String(p.id||[p.team,player,p.startedAt||p.startTimestamp||p.time||index].join("|"));
-    let started=Number(p.startedAt||p.startTimestamp||0);
+    const rawStarted=p.startedAt||p.startTimestamp||"";
+    let started=Number(rawStarted);
+    if(!Number.isFinite(started) && rawStarted) started=Date.parse(rawStarted);
     if(started && started<1000000000000) started*=1000;
     if(!started || !Number.isFinite(started)) {
       if(!penaltyStarts.has(key)) penaltyStarts.set(key,Date.now());
