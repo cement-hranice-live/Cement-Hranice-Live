@@ -96,6 +96,13 @@ h2{font-size:20px;margin:0}
 .live-score{display:flex;align-items:center;justify-content:center;padding:5px 2px;background:linear-gradient(180deg,#1979d2,#0b3672);font-size:clamp(34px,5.8vw,52px);line-height:1;font-weight:900;letter-spacing:2px;white-space:nowrap;text-shadow:0 3px 12px rgba(0,0,0,.35)}
 .live-match-clock{display:flex;align-items:center;justify-content:center;min-height:22px;padding:2px 6px;border:1px solid rgba(210,220,232,.55);border-radius:5px;background:linear-gradient(180deg,#647487,#39495c);color:#fff;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
 .live-penalty-player{overflow-wrap:anywhere}
+.live-timeouts{align-items:center}
+.live-timeout-icon{font-size:15px;line-height:1;margin-right:2px;color:#d9eaff}
+.live-penalties-area{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.live-penalty-group{min-width:0;padding:8px 10px;border:1px solid rgba(255,70,83,.75);border-radius:10px;background:rgba(3,20,43,.62);text-align:center}
+.live-penalty-heading{font-size:11px;font-weight:900;letter-spacing:.35px;color:#ffd9dd;margin-bottom:5px}
+.live-penalty-group .live-penalties{margin-top:0}
+.live-penalty-empty{color:#9fb9d5;font-size:12px}
 .live-scoreboard .live-side:first-child{border-right:1px solid rgba(117,190,255,.18)}
 .live-scoreboard .live-side:last-child{border-left:1px solid rgba(117,190,255,.18)}
 .live-clock{text-align:center;color:#e5f3ff;font-weight:800;font-size:13px;margin-top:11px}
@@ -565,31 +572,42 @@ function teamMatches(value,team){
 
 function renderLiveTeam(m,team){
   const timeouts=Array.isArray(m.timeouts)?m.timeouts:[];
-  const penalties=Array.isArray(m.penalties)?m.penalties:[];
   const used=timeouts.filter(t=>teamMatches(t.team,team)).length;
   const dots=[0,1,2].map(i=>
     '<span class="live-timeout-dot'+(i<used?' used':'')+'"></span>'
   ).join("");
-  const teamPenalties=penalties.filter(p=>teamMatches(p.team,team));
-  const rows=teamPenalties.map((p,index)=>{
-    const player=p.player||p.number||"Vyloučení";
-    const key=String(p.id||[p.team,player,p.startedAt||p.startTimestamp||p.time||index].join("|"));
-    const rawStarted=p.startedAt||p.startTimestamp||"";
-    let started=Number(rawStarted);
-    if(!Number.isFinite(started) && rawStarted) started=Date.parse(rawStarted);
-    if(started && started<1000000000000) started*=1000;
-    if(!started || !Number.isFinite(started)) {
-      if(!penaltyStarts.has(key)) penaltyStarts.set(key,Date.now());
-      started=penaltyStarts.get(key);
-    }
-    const duration=Math.max(1,Number(p.durationSeconds||p.duration||p.minutes*60||120));
-    return '<div class="live-penalty"><span class="live-penalty-player">'+
-      escapeHTML(player)+'</span><span class="live-penalty-clock" data-start="'+started+
-      '" data-duration="'+duration+'">02:00</span></div>';
-  }).join("");
   return '<div class="live-side"><span class="live-team-name">'+escapeHTML(team||"")+
-    '</span><div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+dots+
-    '</div>'+(rows?'<div class="live-penalties">'+rows+'</div>':'')+'</div>';
+    '</span><div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+
+    '<span class="live-timeout-icon" aria-hidden="true">⏱</span>'+dots+
+    '</div></div>';
+}
+
+function renderLivePenalties(m){
+  const penalties=Array.isArray(m.penalties)?m.penalties:[];
+  const home=String(m.home||"TJ Cement Hranice");
+  const away=String(m.away||"Soupeř");
+  function group(team){
+    const rows=penalties.filter(p=>teamMatches(p.team,team)).map((p,index)=>{
+      const player=p.player||p.number||"Vyloučení";
+      const key=String(p.id||[p.team,player,p.startedAt||p.startTimestamp||p.time||index].join("|"));
+      const rawStarted=p.startedAt||p.startTimestamp||"";
+      let started=Number(rawStarted);
+      if(!Number.isFinite(started) && rawStarted) started=Date.parse(rawStarted);
+      if(started && started<1000000000000) started*=1000;
+      if(!started || !Number.isFinite(started)) {
+        if(!penaltyStarts.has(key)) penaltyStarts.set(key,Date.now());
+        started=penaltyStarts.get(key);
+      }
+      const duration=Math.max(1,Number(p.durationSeconds||p.duration||p.minutes*60||120));
+      return '<div class="live-penalty"><span class="live-penalty-player">'+
+        escapeHTML(player)+'</span><span class="live-penalty-clock" data-start="'+started+
+        '" data-duration="'+duration+'">02:00</span></div>';
+    }).join("");
+    return '<div class="live-penalty-group"><div class="live-penalty-heading">'+
+      escapeHTML(team)+'</div><div class="live-penalties">'+
+      (rows||'<div class="live-penalty-empty">Bez trestu</div>')+'</div></div>';
+  }
+  return '<div class="live-penalties-area" aria-label="Tresty hráčů">'+group(home)+group(away)+'</div>';
 }
 
 function updatePenaltyClocks(){
@@ -625,7 +643,7 @@ async function loadLive(){
           '<div class="live-center"><div class="live-period">—</div><div class="live-score">0 : 0</div><div class="live-match-clock">00:00</div></div>'+
           renderLiveTeam({},"Soupeř")+
         '</div>'+
-        
+        renderLivePenalties({home:"TJ Cement Hranice",away:"Soupeř"})+
         '<div class="live-note">Tabule je připravena. Skóre a čas se začnou měnit po zpřístupnění údajů z veřejného zápisu ČSH.</div>';
     }else{
       status.textContent="ŽIVÉ SKÓRE";
@@ -639,6 +657,7 @@ async function loadLive(){
             '<div class="live-match-clock">'+escapeHTML(m.matchClock||m.clock||m.elapsedTime||"00:00")+'</div></div>'+
           renderLiveTeam(m,m.away)+
         '</div>'+
+        renderLivePenalties(m)+
         '<div class="live-note">Veřejný zápis ČSH · zobrazený čas závisí na dostupných údajích veřejného zápisu · '+
           '<a href="'+safeURL(m.detailUrl)+'" target="_blank" rel="noopener">Úplný zápis ↗</a>'+
         '</div>';
