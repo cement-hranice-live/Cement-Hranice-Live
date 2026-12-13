@@ -230,7 +230,13 @@ def main():
             r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
             response.text
         )
-        print("UUIDS IN PAGE:", list(dict.fromkeys(uuids))[:40])
+        unique_uuids = list(dict.fromkeys(uuids))
+        print("UUIDS IN PAGE:", unique_uuids[:40])
+        for script_tag in soup.find_all("script", src=True):
+            print("PAGE SCRIPT SRC:", script_tag.get("src"))
+        for match_id in unique_uuids[:4]:
+            position = response.text.find(match_id)
+            print("UUID CONTEXT:", response.text[max(0, position-500):position+700])
 
         for row in rows:
             if "cement" not in row.get_text(
