@@ -232,15 +232,10 @@ def main():
         )
         unique_uuids = list(dict.fromkeys(uuids))
         print("UUIDS IN PAGE:", unique_uuids[:40])
-        match_array = re.search(
-            r"matches:\s*\[(.*?)\]\s*,\s*currentCompetitionPart",
-            response.text,
-            flags=re.DOTALL
-        )
         match_ids = re.findall(
-            r'id:"([0-9a-fA-F-]{36})"',
-            match_array.group(1)
-        ) if match_array else []
+            r'id:"([0-9a-fA-F-]{36})",competitionCode',
+            response.text
+        )
         print("MATCH ROWS / EMBEDDED MATCH IDS:", len(rows), len(match_ids))
         print("FIRST MATCH IDS:", match_ids[:8])
         if match_ids:
