@@ -256,7 +256,7 @@ def main():
 
         if category == "Mladší žáci":
             import subprocess
-            payload_match = re.search(r"window\\.__NUXT__=(.*?)</script>", response.text, re.DOTALL)
+            payload_match = re.search(r"window\.__NUXT__\s*=\s*(.*?)</script>", response.text, re.DOTALL)
             print("NUXT REGEX FOUND:", bool(payload_match))
             if payload_match:
                 expression = payload_match.group(1).strip().rstrip(";")
