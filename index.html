@@ -464,15 +464,6 @@ function matchHTML(m){
       ${escapeHTML(timeLabel(m))}
     </div>
 
-    ${m.detail
-      ?`<a class="detail"
-            href="${safeURL(m.detail)}"
-            target="_blank"
-            rel="noopener">
-            ${m.hasMatchDetail ? "Detail utkání na Handball.cz ↗" : "Rozpis soutěže na Handball.cz ↗"}
-         </a>`
-      :""
-    }
   `;
 }
 
@@ -521,14 +512,6 @@ function render(){
           ${m.score?escapeHTML(m.score):"—"}
         </div>
 
-        ${m.detail
-          ?`<a href="${safeURL(m.detail)}"
-                target="_blank"
-                rel="noopener">
-                ${m.hasMatchDetail ? "Detail ↗" : "Rozpis soutěže ↗"}
-             </a>`
-          :""
-        }
 
       </article>
     `).join("")
@@ -552,10 +535,6 @@ function renderResults(){
           <span class="result-meta">${categoryName(m)}</span>
         </div>
         <div class="result-score">${escapeHTML(m.score)}</div>
-        ${m.detail
-          ?`<a class="result-link" href="${safeURL(m.detail)}" target="_blank" rel="noopener">Detail ↗</a>`
-          :""
-        }
       </article>
     `).join("")
     :'<div class="panel empty">Pro tuto kategorii zatím nejsou dostupné výsledky.</div>';
