@@ -417,6 +417,27 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   #vysledky .result-player svg{width:29px;height:33px}
 }
 
+
+/* CLUB LOGOS IN MATCH CARDS, FIXTURES AND RESULTS */
+.match-team{display:flex;align-items:center;gap:9px;min-width:0;font-size:inherit;font-weight:900;overflow-wrap:anywhere}
+.match-team-home{justify-content:flex-start;text-align:left}
+.match-team-away{justify-content:flex-end;text-align:right}
+.team-logo{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#173e68,#07182d);border:1px solid rgba(151,205,255,.45);box-shadow:0 4px 13px rgba(0,0,0,.24);color:#cfeaff;font-size:11px;font-weight:950;letter-spacing:.3px}
+.team-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2px;background:#fff;border-radius:50%}
+.team-logo-small{flex-basis:30px;width:30px;height:30px;font-size:9px}
+.team-logo-live{flex-basis:48px;width:48px;height:48px;margin-bottom:5px}
+.fixture-match-teams .teams,.result-match-teams .teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px;text-align:initial}
+.fixture-match-teams .match-team,.result-match-teams .match-team{font-size:13px;line-height:1.25}
+.fixture-match-teams .vs,.result-match-teams .vs{font-size:11px}
+.result-match-teams{margin-bottom:3px}
+@media(max-width:640px){
+ .match-team{gap:5px;font-size:13px}
+ .team-logo{flex-basis:34px;width:34px;height:34px}
+ .team-logo-small{flex-basis:26px;width:26px;height:26px}
+ .team-logo-live{flex-basis:34px;width:34px;height:34px}
+ .fixture-match-teams .match-team,.result-match-teams .match-team{font-size:11px;gap:4px}
+ .fixture-match-teams .teams,.result-match-teams .teams{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -597,6 +618,9 @@ function normalize(item){
     "venue","place","location","misto","místo"
   ]);
 
+  const homeLogo=get(item,["homeLogo","home_logo","homeTeamLogo","homeTeamImage","logoHome"]);
+  const awayLogo=get(item,["awayLogo","away_logo","guestTeamLogo","guestTeamImage","logoAway"]);
+
   const homeScore=get(item,[
     "home_score","score_home","score1"
   ]);
@@ -626,6 +650,8 @@ function normalize(item){
   return {
     home:String(home||"TJ Cement Hranice"),
     away:String(away||"Soupeř bude doplněn"),
+    homeLogo:String(homeLogo||(/cement\s*hranice/i.test(String(home))?"znak-tj-cement-hranice-1.png":"")),
+    awayLogo:String(awayLogo||(/cement\s*hranice/i.test(String(away))?"znak-tj-cement-hranice-1.png":"")),
     date,
     rawDate,
     time:String(rawTime||""),
@@ -640,6 +666,28 @@ function normalize(item){
         :""
     )
   };
+}
+
+function initials(name){
+  const words=String(name||"").trim().split(" ").filter(Boolean);
+  if(!words.length) return "HK";
+  return (words.length===1?words[0].slice(0,2):words.slice(0,2).map(w=>w[0]).join("")).toLocaleUpperCase("cs-CZ");
+}
+
+function teamLogoHTML(name,logo,size="normal"){
+  const src=logo || (/cement\s*hranice/i.test(String(name))?"znak-tj-cement-hranice-1.png":"");
+  return '<span class="team-logo team-logo-'+size+'" aria-label="Logo '+escapeHTML(name||"klub")+'">'+
+    '<span class="team-logo-fallback">'+escapeHTML(initials(name))+'</span>'+
+    (src?'<img src="'+safeURL(src)+'" alt="" loading="lazy" onerror="this.remove()">':"")+
+  '</span>';
+}
+
+function teamsHTML(m,size="normal"){
+  return '<div class="match-team match-team-home">'+teamLogoHTML(m.home,m.homeLogo,size)+
+    '<span>'+escapeHTML(m.home)+'</span></div>'+
+    '<div class="vs">'+(m.score?"–":"VS")+'</div>'+
+    '<div class="match-team match-team-away"><span>'+escapeHTML(m.away)+'</span>'+
+    teamLogoHTML(m.away,m.awayLogo,size)+'</div>';
 }
 
 function dateLabel(m){
@@ -695,9 +743,7 @@ function matchHTML(m){
     </div>
 
     <div class="teams">
-      <div class="team">${escapeHTML(m.home)}</div>
-      <div class="vs">${m.score?"–":"VS"}</div>
-      <div class="team">${escapeHTML(m.away)}</div>
+      ${teamsHTML(m)}
     </div>
 
     <div class="match-time">
@@ -742,7 +788,7 @@ function render(){
         </div>
 
         <div class="fixture-teams">
-          ${escapeHTML(m.home)} – ${escapeHTML(m.away)}
+          <div class="fixture-match-teams">${teamsHTML(m,"small")}</div>
 
           <span class="fixture-category category-text-${m.category}">
             ${categoryName(m)}
@@ -800,7 +846,7 @@ function renderResults(){
       <article class="result-item result-${m.category} result-${outcome}">
         <div class="result-date">${escapeHTML(dateLabel(m))}</div>
         <div class="result-teams">
-          ${escapeHTML(m.home)} – ${escapeHTML(m.away)}
+          <div class="result-match-teams">${teamsHTML(m,"small")}</div>
           <span class="result-meta">${categoryName(m)}</span>
         </div>
         <div class="result-outcome">
@@ -819,13 +865,13 @@ function teamMatches(value,team){
     String(team||"").trim().toLocaleLowerCase("cs-CZ");
 }
 
-function renderLiveTeam(m,team){
+function renderLiveTeam(m,team,logo){
   const timeouts=Array.isArray(m.timeouts)?m.timeouts:[];
   const used=timeouts.filter(t=>teamMatches(t.team,team)).length;
   const dots=[0,1,2].map(i=>
     '<span class="live-timeout-dot'+(i<used?' used':'')+'"></span>'
   ).join("");
-  return '<div class="live-side"><span class="live-team-name">'+escapeHTML(team||"")+
+  return '<div class="live-side">'+teamLogoHTML(team,logo,"live")+'<span class="live-team-name">'+escapeHTML(team||"")+
     '</span><div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+
     '<span class="live-timeout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9V13L15 15M9 2H15M12 2V5M18 6L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+dots+
     '</div></div>';
@@ -900,11 +946,11 @@ async function loadLive(){
       const m=data.match;
       content.innerHTML=
         '<div class="live-scoreboard">'+
-          renderLiveTeam(m,m.home)+
+          renderLiveTeam(m,m.home,m.homeLogo)+
           '<div class="live-center"><div class="live-period">'+escapeHTML(m.periodLabel||m.period||m.halfName||m.half||"POLOČAS")+'</div>'+
             '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
             '<div class="live-match-clock">'+escapeHTML(m.matchClock||m.clock||m.elapsedTime||"00:00")+'</div></div>'+
-          renderLiveTeam(m,m.away)+
+          renderLiveTeam(m,m.away,m.awayLogo)+
         '</div>'+
         renderLivePenalties(m)+
         (m.venue?'<div class="live-venue">Místo: '+escapeHTML(m.venue)+'</div>':'')+
