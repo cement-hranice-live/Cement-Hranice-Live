@@ -96,6 +96,23 @@ process.stdout.write(JSON.stringify(matches));
     return json.loads(result.stdout)
 
 
+
+def display_venue(value):
+    """Zkrátí pouze oficiální název sportoviště; nic neodhaduje."""
+    value = re.sub(r"\\s+", " ", str(value or "")).strip(" ,.")
+    if not value:
+        return ""
+    if "," in value:
+        return value.split(",")[-1].strip(" ,.")
+    value = re.sub(
+        r"^(?:městská\\s+)?sportovní\\s+hala\\s+|^(?:městská\\s+)?hala\\s+|^hala\\s+",
+        "",
+        value,
+        flags=re.IGNORECASE
+    ).strip()
+    return value
+
+
 def get_match(row, category, source_url, match_id=None):
     cells = [
         cell.get_text(" ", strip=True)
@@ -288,73 +305,76 @@ def main():
         )
 
         nuxt_matches = extract_nuxt_matches(response.text)
-        cement_records = [
-            item for item in nuxt_matches
-            if "cement" in (
-                str(item.get("homeTeamName", "")) + " " +
-                str(item.get("guestTeamName", ""))
-            ).lower()
-        ]
-        print("NUXT MATCH COUNT:", len(nuxt_matches))
-        print("CEMENT MATCH COUNT:", len(cement_records))
-        if cement_records:
-            sample = cement_records[0]
-            print("NUXT MATCH SAMPLE:", json.dumps(sample, ensure_ascii=False))
-            match_id = sample.get("id", "")
-            candidates = [
-                url.rstrip("/") + f"/detail/zapas/{match_id}",
-                url.replace("/souteze/muzi/", "/souteze/starsi-zaci/").rstrip("/") + f"/detail/zapas/{match_id}",
-            ]
-            for candidate in candidates:
-                try:
-                    detail_response = session.get(candidate, timeout=20)
-                    detail_soup = BeautifulSoup(detail_response.text, "html.parser")
-                    print(
-                        "DETAIL TEST:",
-                        detail_response.status_code,
-                        detail_response.url,
-                        "TITLE:",
-                        detail_soup.title.get_text(" ", strip=True) if detail_soup.title else "",
-                        "HAS VENUE:",
-                        str(sample.get("sportFieldName", "")) in detail_response.text
-                    )
-                except Exception as detail_error:
-                    print("DETAIL TEST ERROR:", candidate, detail_error)
-
-        rows = soup.select("tr.matches__row")
-
-        if not rows:
-            rows = [
-                row for row in soup.find_all("tr")
-                if "cement" in row.get_text(" ", strip=True).lower()
-            ]
-
         found = []
 
-        for row_index, row in enumerate(rows):
-            if "cement" not in row.get_text(
-                " ", strip=True
-            ).lower():
+        for item in nuxt_matches:
+            home = re.sub(
+                r"\\s+", " ", str(item.get("homeTeamName", "")).strip()
+            )
+            away = re.sub(
+                r"\\s+", " ", str(item.get("guestTeamName", "")).strip()
+            )
+
+            if "cement" not in (home + " " + away).lower():
                 continue
 
+            match_start = str(item.get("matchStart", ""))
+            if len(match_start) < 16:
+                print("Utkání přeskočeno – chybí datum/čas:", item.get("id"))
+                continue
+
+            match_date = match_start[:10]
+            match_time = match_start[11:16]
+
             try:
-                match = get_match(row, category, url)
+                datetime.strptime(match_date, "%Y-%m-%d")
+                datetime.strptime(match_time, "%H:%M")
+            except ValueError:
+                print("Utkání přeskočeno – neplatné datum/čas:", match_start)
+                continue
 
-                if match:
-                    found.append(match)
+            home_score = item.get("homeTeamScore")
+            away_score = item.get("guestTeamScore")
+            score = ""
+            if home_score is not None and away_score is not None:
+                score = f"{home_score}:{away_score}"
+                if score == "0:0" and date.fromisoformat(match_date) >= date.today():
+                    score = ""
 
-                    print(
-                        match["date"],
-                        match["time"],
-                        match["home"],
-                        "-",
-                        match["away"],
-                        match["score"],
-                        "Místo:", match.get("venue") or "neuvedeno"
-                    )
+            match_id = str(item.get("id", "")).strip()
+            if re.fullmatch(
+                r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+                r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                match_id
+            ):
+                detail_url = f"{url.rstrip('/')}/detail/zapas/{match_id}"
+            else:
+                detail_url = url
 
-            except Exception as error:
-                print("Zápas přeskočen:", error)
+            venue = display_venue(item.get("sportFieldName", ""))
+
+            match = {
+                "category": category,
+                "date": match_date,
+                "time": match_time,
+                "home": home,
+                "away": away,
+                "score": score,
+                "venue": venue,
+                "url": detail_url
+            }
+            found.append(match)
+
+            print(
+                match["date"],
+                match["time"],
+                match["home"],
+                "-",
+                match["away"],
+                match["score"],
+                "Místo:", match["venue"] or "neuvedeno",
+                "Detail:", match_id or "bez ID"
+            )
 
         if not found:
             raise RuntimeError(
