@@ -247,8 +247,8 @@ def main():
                 js_response = session.get(urljoin(BASE, src), timeout=30)
                 js_text = js_response.text
                 print("MATCH PAGE JS LENGTH:", len(js_text))
-                for token in ("detail/zapas", "zapas/detail", "matchId",
-                              "match_id", "match.id", "match_uuid"):
+                for token in ("getMatchDetailLink", "detail/zapas", "zapas/detail",
+                              "matchId", "match_id", "match.id", "match_uuid"):
                     pos = js_text.lower().find(token.lower())
                     if pos >= 0:
                         print("JS TOKEN CONTEXT", token,
