@@ -1,3 +1,4 @@
+# ČSH Nuxt data includes official match IDs and sportFieldName for venue lookup.
 # Spolehlivé získávání individuálních odkazů na utkání z řádků ČSH.
 # Zpracování podporuje oba veřejné tvary detailních URL používané ČSH.
 # Spouští kontrolní běh po úpravě ukládání dat.
