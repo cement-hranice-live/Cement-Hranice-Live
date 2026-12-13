@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061a35">
-<meta name="description" content="CEMENT HRANICE – ŽIVĚ. Přímé přenosy a výsledky mládežnické házené TJ Cement Hranice.">
+<meta name="description" content="TJ Cement Hranice. Přímé přenosy, živé skóre, výsledky a tabulky soutěží.">
 <title>TJ Cement Hranice</title>
 <style>
 :root{
@@ -129,6 +129,18 @@ h2{font-size:20px;margin:0}
 .fixture-category{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:800}
 .score{font-weight:800;white-space:nowrap}
 .empty{text-align:center;color:var(--muted);padding:18px}
+.results-list{display:grid;gap:9px}
+.result-item{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-left:4px solid #20a7e8;border-radius:13px;background:rgba(5,22,42,.58)}
+.result-date{color:#b9d7f5;font-size:12px;font-weight:700}
+.result-teams{min-width:0;font-weight:800;overflow-wrap:anywhere}
+.result-score{font-size:19px;font-weight:900;white-space:nowrap;color:#fff}
+.result-meta{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-top:3px}
+.result-link{font-size:12px;font-weight:700;white-space:nowrap}
+.standings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.standing-card{display:flex;flex-direction:column;gap:7px;padding:17px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(140deg,rgba(13,57,104,.85),rgba(4,23,48,.75));text-decoration:none;color:var(--white)}
+.standing-card strong{font-size:16px}
+.standing-card span{font-size:12px;color:var(--muted)}
+.standing-card b{color:#9ed4ff;font-size:13px}
 .error{color:#ffd0d0;background:#55212a;padding:13px;border-radius:12px}
 .competition-links{display:flex;gap:12px;flex-wrap:wrap}
 .competition-links a{
@@ -159,6 +171,10 @@ footer{
   .section-head{align-items:flex-start;flex-direction:column}
   .fixture{grid-template-columns:78px 1fr;gap:7px}
   .fixture .score{grid-column:2}
+  .result-item{grid-template-columns:72px minmax(0,1fr);gap:7px}
+  .result-score{grid-column:2;grid-row:2;font-size:18px}
+  .result-link{grid-column:2}
+  .standings-grid{grid-template-columns:1fr}
   .competition-links{display:grid}
   footer{padding:16px}
 }
@@ -178,21 +194,12 @@ footer{
 
 <nav aria-label="Hlavní navigace">
   <a href="#home">⌂ Domů</a>
-  <a href="#rozpis">▦ Rozpis</a>
+  <a href="#video">▶ Živý přenos</a>
   <a href="#liveSection">● Živé skóre</a>
-  <a href="#video">▶ Živé vysílání</a>
-  <a href="#souteze">Házená ČSH ↗</a>
+  <a href="#vysledky">Výsledky</a>
+  <a href="#rozpis">▦ Rozpis</a>
+  <a href="#souteze">Tabulky ČSH</a>
 </nav>
-
-<section id="liveSection" class="live-section">
-  <div class="panel live-panel">
-    <div class="live-topline">
-      <span class="live-status">ŽIVÉ SKÓRE</span>
-      <span id="liveUpdated" class="live-updated">Kontroluji veřejný zápis…</span>
-    </div>
-    <div id="liveContent" class="empty">Během utkání se zde zobrazí skóre z veřejného zápisu ČSH.</div>
-  </div>
-</section>
 
 <section id="video">
   <div class="panel video">
@@ -205,6 +212,16 @@ footer{
   </div>
 </section>
 
+<section id="liveSection" class="live-section">
+  <div class="panel live-panel">
+    <div class="live-topline">
+      <span class="live-status">ŽIVÉ SKÓRE</span>
+      <span id="liveUpdated" class="live-updated">Kontroluji veřejný zápis…</span>
+    </div>
+    <div id="liveContent" class="empty">Během utkání se zde zobrazí skóre z veřejného zápisu ČSH.</div>
+  </div>
+</section>
+
 <section id="nejblizsi">
   <div class="section-head">
     <h2>Nejbližší utkání</h2>
@@ -212,6 +229,20 @@ footer{
   </div>
   <div id="nextMatch" class="panel next-card">
     <div class="empty">Načítám aktuální zápasy…</div>
+  </div>
+</section>
+
+<section id="vysledky">
+  <div class="section-head">
+    <h2>Výsledky posledních utkání</h2>
+    <div class="filters" id="resultsFilters">
+      <button class="filter active" data-results-filter="vse">Vše</button>
+      <button class="filter" data-results-filter="mladsi">Mladší žáci</button>
+      <button class="filter" data-results-filter="starsi">Starší žáci</button>
+    </div>
+  </div>
+  <div id="results" class="results-list">
+    <div class="panel empty">Načítám výsledky…</div>
   </div>
 </section>
 
@@ -230,10 +261,21 @@ footer{
 </section>
 
 <section id="souteze">
-  <h2>Soutěže ČSH</h2>
-  <div class="panel competition-links">
-    <a href="https://www.handball.cz/souteze/muzi/olk-mladsi-zaci" target="_blank" rel="noopener">Mladší žáci – Olomoucký kraj ↗</a>
-    <a href="https://www.handball.cz/souteze/starsi-zaci/olk-starsi" target="_blank" rel="noopener">Starší žáci – Olomoucký kraj ↗</a>
+  <div class="section-head">
+    <h2>Tabulky soutěží</h2>
+    <span class="sub">Oficiální pořadí na webu ČSH</span>
+  </div>
+  <div class="standings-grid">
+    <a class="standing-card" href="https://www.handball.cz/souteze/muzi/olk-mladsi-zaci" target="_blank" rel="noopener">
+      <strong>Mladší žáci</strong>
+      <span>Liga Olomouckého kraje</span>
+      <b>Otevřít tabulku na ČSH ↗</b>
+    </a>
+    <a class="standing-card" href="https://www.handball.cz/souteze/muzi/olk-starsi" target="_blank" rel="noopener">
+      <strong>Starší žáci</strong>
+      <span>Liga OLK–ZLK</span>
+      <b>Otevřít tabulku na ČSH ↗</b>
+    </a>
   </div>
 </section>
 
@@ -249,6 +291,7 @@ const LIVE_URL="live.json";
 
 let allMatches=[];
 let activeFilter="vse";
+let activeResultsFilter="vse";
 
 function get(obj,keys){
   for(const key of keys){
@@ -485,6 +528,32 @@ function render(){
     :'<div class="panel empty">Pro tuto kategorii nejsou žádná další utkání.</div>';
 }
 
+function renderResults(){
+  const completed=allMatches
+    .filter(m=>m.score && String(m.score).trim()!=="")
+    .filter(m=>activeResultsFilter==="vse" || m.category===activeResultsFilter)
+    .sort((a,b)=>(b.date.getTime()||0)-(a.date.getTime()||0))
+    .slice(0,10);
+
+  const target=document.getElementById("results");
+  target.innerHTML=completed.length
+    ?completed.map(m=>`
+      <article class="result-item">
+        <div class="result-date">${escapeHTML(dateLabel(m))}</div>
+        <div class="result-teams">
+          ${escapeHTML(m.home)} – ${escapeHTML(m.away)}
+          <span class="result-meta">${categoryName(m)}</span>
+        </div>
+        <div class="result-score">${escapeHTML(m.score)}</div>
+        ${m.detail
+          ?`<a class="result-link" href="${safeURL(m.detail)}" target="_blank" rel="noopener">Detail ↗</a>`
+          :""
+        }
+      </article>
+    `).join("")
+    :'<div class="panel empty">Pro tuto kategorii zatím nejsou dostupné výsledky.</div>';
+}
+
 async function loadLive(){
   const updated=document.getElementById("liveUpdated");
   const content=document.getElementById("liveContent");
@@ -560,6 +629,7 @@ async function loadMatches(){
     }
 
     render();
+    renderResults();
 
     updated.textContent="Aktualizováno: "+
       new Intl.DateTimeFormat("cs-CZ",{
@@ -581,16 +651,23 @@ async function loadMatches(){
   }
 }
 
-document.querySelectorAll(".filter").forEach(button=>{
+document.querySelectorAll("#rozpis .filter").forEach(button=>{
   button.addEventListener("click",()=>{
-
     activeFilter=button.dataset.filter;
-
-    document.querySelectorAll(".filter").forEach(b=>
+    document.querySelectorAll("#rozpis .filter").forEach(b=>
       b.classList.toggle("active",b===button)
     );
-
     render();
+  });
+});
+
+document.querySelectorAll("#resultsFilters .filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    activeResultsFilter=button.dataset.resultsFilter;
+    document.querySelectorAll("#resultsFilters .filter").forEach(b=>
+      b.classList.toggle("active",b===button)
+    );
+    renderResults();
   });
 });
 
