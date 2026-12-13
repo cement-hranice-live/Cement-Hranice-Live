@@ -728,11 +728,11 @@ function render(){
 }
 
 function resultOutcome(m){
-  const score=String(m.score||"").match(/^\\s*(\\d+)\\s*[:–-]\\s*(\\d+)\\s*$/);
+  const score=String(m.score||"").match(/^\s*(\d+)\s*[:–-]\s*(\d+)\s*$/);
   if(!score) return "draw";
   const home=Number(score[1]);
   const away=Number(score[2]);
-  const cementHome=/cement\\s*hranice/i.test(m.home);
+  const cementHome=/cement\s*hranice/i.test(m.home);
   const cementScore=cementHome?home:away;
   const opponentScore=cementHome?away:home;
   return cementScore>opponentScore?"win":cementScore<opponentScore?"loss":"draw";
