@@ -102,14 +102,23 @@ process.stdout.write(JSON.stringify(matches));
 # Ověřená loga z oficiálních webů klubů. Ostatní kluby zůstávají bez loga,
 # dokud se nepodaří dohledat jejich skutečný oficiální znak.
 TEAM_LOGOS = {
-    "hbc olomouc 1966": "https://static.wixstatic.com/media/8102a7_34ef3e00ee42496ea63ad779f9ebbc2f~mv2.png/v1/fit/w_2500%2Ch_1330%2Cal_c/8102a7_34ef3e00ee42496ea63ad779f9ebbc2f~mv2.png",
-    "tj rožnov p.r.": "https://hcroznov.eoscms.cz/webimages/club_logo_filename_20240903_064413.png",
-    "tj rožnov p. r.": "https://hcroznov.eoscms.cz/webimages/club_logo_filename_20240903_064413.png",
-    "tatran litovel": "https://hazena.tatranlitovel.cz/images/design/logo2020.png",
-    "fatra-slavia napajedla": "https://www.tjfsnapajedla.cz/evt_image.php?img=2247",
-    "házená uničov": "https://0bd6f5133b.cbaul-cdnwnd.com/2b523b0d364cfe94c2b88f66e5b7e851/200000564-5bbac5bbaf/hl.JPG?ph=0bd6f5133b",
-    "házená velká bystřice": "https://www.hczubri.cz/wp-content/uploads/external/e9a36e1fbfd3824eda6ecf6e1a0e67d8-96x0-c-default.gif",
-    "tj sokol osek n/b": "https://f8750f5cd1.clvaw-cdnwnd.com/6c7d3b0500d02ceec19cf1a86561b5e1/200000000-277f5277f7/TJ%20Sokol%20Osek%20vektory.jpg?ph=f8750f5cd1",
+    "hbc olomouc 1966": "assets/logos/club-logos-sprite.jpg",
+    "tj rožnov p.r.": "assets/logos/club-logos-sprite.jpg",
+    "tj rožnov p. r.": "assets/logos/club-logos-sprite.jpg",
+    "tatran litovel": "assets/logos/club-logos-sprite.jpg",
+    "fatra-slavia napajedla": "assets/logos/club-logos-sprite.jpg",
+    "házená uničov": "assets/logos/club-logos-sprite.jpg",
+    "házená velká bystřice": "assets/logos/club-logos-sprite.jpg",
+    "tj sokol osek n/b": "assets/logos/club-logos-sprite.jpg",
+    "tj cement hranice": "assets/logos/club-logos-sprite.jpg",
+    "tj slovácká slavia uh.hradiště": "assets/logos/club-logos-sprite.jpg",
+    "tj slovácká slavia uh. hradiště": "assets/logos/club-logos-sprite.jpg",
+    "tj slovácká slavia uherské hradiště": "assets/logos/club-logos-sprite.jpg",
+    "hk valaši vsetín": "assets/logos/club-logos-sprite.jpg",
+    "tj sokol centrum haná": "assets/logos/club-logos-sprite.jpg",
+    "sk aktiv olomouc": "assets/logos/club-logos-sprite.jpg",
+    "horka n.m. / aktiv olomouc": "assets/logos/club-logos-sprite.jpg",
+    "sk žeravice": "assets/logos/club-logos-sprite.jpg",
 }
 
 def find_team_logo(item, side, team_name):

@@ -424,6 +424,13 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .match-team-away{justify-content:flex-end;text-align:right}
 .team-logo{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#173e68,#07182d);border:1px solid rgba(151,205,255,.45);box-shadow:0 4px 13px rgba(0,0,0,.24);color:#cfeaff;font-size:11px;font-weight:950;letter-spacing:.3px}
 .team-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2px;background:#fff;border-radius:50%}
+.team-logo-sprite{background-image:url('assets/logos/club-logos-sprite.jpg');background-size:200% 600%;background-repeat:no-repeat;background-color:#fff}
+.team-logo-sprite-0{background-position:0% 0%}.team-logo-sprite-1{background-position:100% 0%}
+.team-logo-sprite-2{background-position:0% 20%}.team-logo-sprite-3{background-position:100% 20%}
+.team-logo-sprite-4{background-position:0% 40%}.team-logo-sprite-5{background-position:100% 40%}
+.team-logo-sprite-6{background-position:0% 60%}.team-logo-sprite-7{background-position:100% 60%}
+.team-logo-sprite-8{background-position:0% 80%}.team-logo-sprite-9{background-position:100% 80%}
+.team-logo-sprite-10{background-position:0% 100%}.team-logo-sprite-11{background-position:100% 100%}
 .team-logo-small{flex-basis:30px;width:30px;height:30px;font-size:9px}
 .team-logo-live{flex-basis:48px;width:48px;height:48px;margin-bottom:5px}
 .fixture-match-teams,.result-match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px;text-align:initial}
@@ -674,8 +681,28 @@ function initials(name){
   return (words.length===1?words[0].slice(0,2):words.slice(0,2).map(w=>w[0]).join("")).toLocaleUpperCase("cs-CZ");
 }
 
+function teamLogoSpriteIndex(name){
+  const n=String(name||"").toLocaleLowerCase("cs-CZ");
+  if(n.includes("cement")) return 0;
+  if(n.includes("fatra-slavia")&&n.includes("napajedla")) return 1;
+  if(n.includes("rožnov")||n.includes("roznov")) return 2;
+  if(n.includes("hbc olomouc")) return 3;
+  if(n.includes("slovácká slavia")||n.includes("slovacka slavia")) return 4;
+  if(n.includes("valaši vsetín")||n.includes("valasi vsetin")) return 5;
+  if(n.includes("centrum haná")||n.includes("centrum hana")) return 6;
+  if(n.includes("velká bystřice")||n.includes("velka bystrice")) return 7;
+  if(n.includes("sokol ose")) return 8;
+  if(n.includes("aktiv olomouc")) return 9;
+  if(n.includes("tatran litovel")) return 10;
+  if(n.includes("žeravice")||n.includes("zeravice")) return 11;
+  return -1;
+}
 function teamLogoHTML(name,logo,size="normal"){
-  const src=logo || (/cement\s*hranice/i.test(String(name))?"znak-tj-cement-hranice-1.png":"");
+  const sprite=teamLogoSpriteIndex(name);
+  if(sprite>=0){
+    return '<span class="team-logo team-logo-'+size+' team-logo-sprite team-logo-sprite-'+sprite+'" role="img" aria-label="Logo '+escapeHTML(name||"klub")+'"></span>';
+  }
+  const src=logo || "";
   return '<span class="team-logo team-logo-'+size+'" aria-label="Logo '+escapeHTML(name||"klub")+'">'+
     '<span class="team-logo-fallback">'+escapeHTML(initials(name))+'</span>'+
     (src?'<img src="'+safeURL(src)+'" alt="" loading="lazy" onerror="this.remove()">':"")+
