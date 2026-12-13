@@ -264,52 +264,11 @@ def main():
 
         found = []
 
-        diagnostic_done = False
         for row_index, row in enumerate(rows):
             if "cement" not in row.get_text(
                 " ", strip=True
             ).lower():
                 continue
-
-            if not diagnostic_done:
-                diagnostic_done = True
-                print("\\nDIAGNOSTIKA ČSH – první řádek Cementu")
-                print("ŘÁDEK:", str(row)[:5000])
-                parent = row.parent
-                for level in range(1, 4):
-                    if parent is None:
-                        break
-                    print(f"RODIČ {level} ({parent.name}):", str(parent)[:7000])
-                    parent = parent.parent
-                uuids = re.findall(
-                    r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-                    response.text
-                )
-                print("UUID NA STRÁNCE:", uuids[:40])
-                print("KONTEXT PRVNÍCH UUID:")
-                for uid in list(dict.fromkeys(uuids))[:12]:
-                    pos = response.text.find(uid)
-                    print("UUID KONTEXT:", uid, response.text[max(0, pos-500):pos+700])
-                print("SCRIPT SOURCES:", [tag.get("src") for tag in soup.find_all("script") if tag.get("src")])
-                for tag in soup.find_all("script", src=True):
-                    src = tag.get("src", "")
-                    js_response = session.get(urljoin(BASE, src), timeout=30)
-                    js_text = js_response.text
-                    print("BUNDLE URL:", src, "SIZE:", len(js_text))
-                    for token in ["matches__row", "clickable-row", "detail/zapas", "detail/match", "matchId", "match_id", "sortedMatches", "getCompetitionMatch", "competitionMatch", "/api/public/competition", "match-detail"]:
-                        positions = [m.start() for m in re.finditer(re.escape(token), js_text, re.I)]
-                        if positions:
-                            print("BUNDLE TOKEN", token, "COUNT", len(positions))
-                            for pos in positions[:3]:
-                                print("BUNDLE CONTEXT:", js_text[max(0,pos-220):pos+380])
-                for token in ["__NUXT__", "matchId", "match_id", "matches", "zapas", "utkani", "competitionMatches", "matchUuid"]:
-                    positions = [m.start() for m in re.finditer(re.escape(token), response.text, re.I)]
-                    print("TOKEN", token, "COUNT", len(positions))
-                    for pos in positions[:4]:
-                        print("TOKEN CONTEXT:", response.text[max(0,pos-250):pos+500])
-                print("ODKAZY V OKOLÍ:")
-                for link in row.parent.find_all("a", href=True)[:80]:
-                    print("LINK:", link.get("href"), link.get_text(" ", strip=True)[:120])
 
             try:
                 match = get_match(row, category, url)
