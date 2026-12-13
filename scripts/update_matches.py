@@ -293,31 +293,11 @@ def main():
             "html.parser"
         )
 
-        # Dočasná diagnostika: dohledání datové struktury klikacích řádků ČSH.
-        if category == "Mladší žáci":
-            payload_pos = response.text.find("window.__NUXT__=")
-            if payload_pos >= 0:
-                print("NUXT PAYLOAD TAIL:", response.text[-22000:])
-            for token in ["matchStart", "homeTeamName", "matchEntities", "competitionPart", "venue"]:
-                positions = [m.start() for m in re.finditer(re.escape(token), response.text, re.I)]
-                print("PAYLOAD TOKEN:", token, positions[-8:])
-                for pos in positions[-3:]:
-                    print("PAYLOAD TOKEN CONTEXT:", response.text[max(0,pos-450):pos+950])
-            for script_tag in soup.find_all("script", src=True):
-                js_url = urljoin(BASE, script_tag.get("src", ""))
-                js_response = session.get(js_url, timeout=30)
-                js_text = js_response.text
-                for token in ["matches__row", "clickable-row", "match.id", "matchId", "detail-zapas", "detail/zapas", "competitionMatch", "match.uuid", "match._id"]:
-                    positions = [m.start() for m in re.finditer(re.escape(token), js_text, re.I)]
-                    if positions:
-                        print("JS FILE:", js_url, "TOKEN:", token, "COUNT:", len(positions))
-                        for pos in positions[:3]:
-                            print("JS CONTEXT:", js_text[max(0,pos-350):pos+650])
-
+        print("Před načtením ID utkání:", category)
         nuxt_matches = extract_nuxt_match_records(response.text)
-        if category == "Mladší žáci":
-            print("NUXT MATCH RECORDS:", len(nuxt_matches))
-            print("NUXT MATCH SAMPLE:", json.dumps(nuxt_matches[:4], ensure_ascii=False)[:5000])
+        print("Po načtení ID utkání:", len(nuxt_matches))
+        if nuxt_matches:
+            print("Ukázka dat ČSH:", json.dumps(nuxt_matches[:2], ensure_ascii=False)[:1800])
 
         rows = soup.select("tr.matches__row")
 
