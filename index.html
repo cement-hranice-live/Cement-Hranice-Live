@@ -367,19 +367,19 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 #vysledky .result-player svg.player-win .player-figure{animation:cement-win-bounce 1.45s ease-in-out infinite}
 #vysledky .result-player svg.player-win .player-arm-left{transform-origin:20px 21px;animation:cement-win-left 1.45s ease-in-out infinite}
 #vysledky .result-player svg.player-win .player-arm-right{transform-origin:20px 21px;animation:cement-win-right 1.45s ease-in-out infinite}
-#vysledky .result-player svg.player-loss .player-figure{animation:cement-sad-walk 1.8s ease-in-out infinite}
-#vysledky .result-player svg.player-loss .player-head{transform-origin:20px 17px;animation:cement-sad-head 1.8s ease-in-out infinite}
-#vysledky .result-player svg.player-loss .player-arm-left{transform-origin:20px 21px;animation:cement-sad-arm-left 1.8s ease-in-out infinite}
-#vysledky .result-player svg.player-loss .player-arm-right{transform-origin:20px 21px;animation:cement-sad-arm-right 1.8s ease-in-out infinite}
-#vysledky .result-player svg.player-loss .player-leg-left{transform-origin:20px 30px;animation:cement-walk-left 1.8s ease-in-out infinite}
-#vysledky .result-player svg.player-loss .player-leg-right{transform-origin:20px 30px;animation:cement-walk-right 1.8s ease-in-out infinite}
+#vysledky .result-player svg.player-loss .player-figure{animation:cement-sad-walk 2.1s ease-in-out infinite}
+#vysledky .result-player svg.player-loss .player-head{transform-origin:24px 14px;animation:cement-sad-head 2.1s ease-in-out infinite}
+#vysledky .result-player svg.player-loss .player-arm-left{transform-origin:19px 17px;animation:cement-sad-arm-left 2.1s ease-in-out infinite}
+#vysledky .result-player svg.player-loss .player-arm-right{transform-origin:28px 17px;animation:cement-sad-arm-right 2.1s ease-in-out infinite}
+#vysledky .result-player svg.player-loss .player-leg-left{transform-origin:20px 34px;animation:cement-walk-left 2.1s ease-in-out infinite}
+#vysledky .result-player svg.player-loss .player-leg-right{transform-origin:28px 34px;animation:cement-walk-right 2.1s ease-in-out infinite}
 @keyframes cement-win-bounce{0%,100%{transform:translateY(0)}45%,65%{transform:translateY(-3px)}}
 @keyframes cement-win-left{0%,15%,100%{transform:rotate(0)}45%,75%{transform:rotate(102deg)}}
 @keyframes cement-win-right{0%,15%,100%{transform:rotate(0)}45%,75%{transform:rotate(-102deg)}}
-@keyframes cement-sad-walk{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
-@keyframes cement-sad-head{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg) translateY(2px)}}
-@keyframes cement-sad-arm-left{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(15deg)}}
-@keyframes cement-sad-arm-right{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-15deg)}}
+@keyframes cement-sad-walk{0%,100%{transform:translateX(0) translateY(0)}50%{transform:translateX(-5px) translateY(1px)}}
+@keyframes cement-sad-head{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg) translateY(2px)}}
+@keyframes cement-sad-arm-left{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes cement-sad-arm-right{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-13deg)}}
 @keyframes cement-walk-left{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
 @keyframes cement-walk-right{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
 #vysledky .result-player svg.player-draw{animation:none}
@@ -767,6 +767,18 @@ function resultOutcome(m){
 }
 
 function resultPlayerSVG(outcome){
+  if(outcome==="loss"){
+    return '<svg class="player-loss" viewBox="0 0 52 56" aria-hidden="true" focusable="false">'+
+      '<g class="player-figure">'+
+        '<g class="player-head"><path d="M17 7.5c0-4 2.8-6.5 6.3-6.5s6.2 2.8 6.2 6.6c0 3.2-1.6 5.5-4.1 6.8l-1.2 2.2-5.3-1.8 1.1-2.1c-1.9-1.2-3-3-3-5.2Z" fill="currentColor" stroke="none"/></g>'+
+        '<path class="player-body" d="M20 14.5Q24 13.5 28 16L31 29Q27 33 18 31L17 20Z" fill="currentColor" stroke="none"/>'+
+        '<path d="M18 29Q24 32 30 28L32 35Q25 38 17 35Z" fill="currentColor" stroke="none"/>'+
+        '<g class="player-arm player-arm-left"><path d="M19 17L14 23L13 31" stroke-width="4.3"/><path d="M13 31L14 34" stroke-width="3.3"/></g>'+
+        '<g class="player-arm player-arm-right"><path d="M28 17L33 23L35 29" stroke-width="4.3"/><path d="M35 29L34 32" stroke-width="3.3"/></g>'+
+        '<g class="player-leg player-leg-left"><path d="M20 34L16 41L12 48" stroke-width="4.6"/><path d="M12 48L7 49" stroke-width="3.8"/></g>'+
+        '<g class="player-leg player-leg-right"><path d="M28 34L31 40L34 46" stroke-width="4.6"/><path d="M34 46L39 47" stroke-width="3.8"/></g>'+
+      '</g></svg>';
+  }
   return '<svg class="player-'+outcome+'" viewBox="0 0 44 48" aria-hidden="true" focusable="false">'+
     '<g class="player-figure">'+
       '<g class="player-head"><circle cx="20" cy="8.5" r="6.1"/></g>'+
@@ -776,7 +788,6 @@ function resultPlayerSVG(outcome){
       '<g class="player-arm player-arm-right"><path d="M24.7 17.4L29.4 22.7L32.1 27.4" stroke-width="4.1"/><circle cx="32.1" cy="27.4" r="2" fill="currentColor" stroke="none"/></g>'+
       '<g class="player-leg player-leg-left"><path d="M16.1 32.8L13.1 39.2L11.8 44" stroke-width="4.4"/><path d="M11.8 44L7.7 44.2" stroke-width="3.4"/></g>'+
       '<g class="player-leg player-leg-right"><path d="M24.5 32.8L27.2 39.1L29.2 43.8" stroke-width="4.4"/><path d="M29.2 43.8L33.2 44" stroke-width="3.4"/></g>'+
-      '<circle cx="35.5" cy="8.5" r="4.5"/><path d="M32.5 5.5L38.5 11.5M38.5 5.5L32.5 11.5" stroke-width="1.1"/>'+
     '</g></svg>';
 }
 
