@@ -27,7 +27,7 @@ def main():
 
     candidates = []
     for match in load_matches():
-        if "/detail/zapas/" not in match.get("url", ""):
+        if not re.search(r"/(?:zapas/detail|detail/zapas)/[0-9a-fA-F-]{36}(?:$|[?#])", match.get("url", "")):
             continue
         if not match.get("time") or match["time"] == "00:00":
             continue
