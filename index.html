@@ -393,6 +393,7 @@ function normalize(item){
     category:/star|older|starsi|starší/.test(category)
       ?"starsi":"mladsi",
     detail:String(detail||""),
+    hasMatchDetail:/\/detail\/zapas\/[0-9a-f-]{36}(?:$|[?#])/i.test(String(detail||"")),
     score:score || (
       homeScore!=="" && awayScore!==""
         ?homeScore+" : "+awayScore
@@ -468,7 +469,7 @@ function matchHTML(m){
             href="${safeURL(m.detail)}"
             target="_blank"
             rel="noopener">
-            Detail utkání na Handball.cz ↗
+            ${m.hasMatchDetail ? "Detail utkání na Handball.cz ↗" : "Rozpis soutěže na Handball.cz ↗"}
          </a>`
       :""
     }
@@ -524,7 +525,7 @@ function render(){
           ?`<a href="${safeURL(m.detail)}"
                 target="_blank"
                 rel="noopener">
-                Detail ↗
+                ${m.hasMatchDetail ? "Detail ↗" : "Rozpis soutěže ↗"}
              </a>`
           :""
         }
