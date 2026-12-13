@@ -109,6 +109,7 @@ TEAM_LOGOS = {
     "fatra-slavia napajedla": "https://www.tjfsnapajedla.cz/evt_image.php?img=2247",
     "házená uničov": "https://0bd6f5133b.cbaul-cdnwnd.com/2b523b0d364cfe94c2b88f66e5b7e851/200000564-5bbac5bbaf/hl.JPG?ph=0bd6f5133b",
     "házená velká bystřice": "https://www.hczubri.cz/wp-content/uploads/external/e9a36e1fbfd3824eda6ecf6e1a0e67d8-96x0-c-default.gif",
+    "tj sokol osek n/b": "https://f8750f5cd1.clvaw-cdnwnd.com/6c7d3b0500d02ceec19cf1a86561b5e1/200000000-277f5277f7/TJ%20Sokol%20Osek%20vektory.jpg?ph=f8750f5cd1",
 }
 
 def find_team_logo(item, side, team_name):
