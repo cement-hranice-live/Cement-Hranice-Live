@@ -255,6 +255,27 @@ def main():
         print(f"Nalezeno: {len(found)}")
         all_matches.extend(found)
 
+    # Inspect one public match detail to identify whether the page exposes
+    # an official running clock/status, without estimating time ourselves.
+    sample_detail = next(
+        (m for m in reversed(all_matches) if m.get("score") and "/detail/zapas/" in m.get("url", "")),
+        None
+    )
+    if sample_detail:
+        detail_response = session.get(sample_detail["url"], timeout=40)
+        detail_response.raise_for_status()
+        detail_soup = BeautifulSoup(unescape(detail_response.text), "html.parser")
+        detail_text = re.sub(r"\\s+", " ", detail_soup.get_text(" ", strip=True))
+        print("DETAIL SAMPLE:", sample_detail["url"])
+        print("DETAIL PAGE TITLE:", detail_soup.title.get_text(strip=True) if detail_soup.title else "")
+        print("DETAIL PAGE TEXT:", detail_text[:5000])
+        for token in ("matchTime", "currentTime", "timekeeping", "competitionMatchStateId",
+                      "isLive", "live", "clock", "matchStart", "matchEnd"):
+            positions = [m.start() for m in re.finditer(token, detail_response.text, re.IGNORECASE)]
+            if positions:
+                p = positions[0]
+                print("DETAIL FIELD:", token, detail_response.text[max(0,p-180):p+260])
+
     unique = {}
 
     for match in all_matches:
