@@ -1,541 +1,248 @@
-
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071a33">
-<title>TJ Cement Hranice – ŽIVĚ</title>
-
+<meta name="theme-color" content="#061a35">
+<meta name="description" content="CEMENT HRANICE – ŽIVĚ. Přímé přenosy a výsledky mládežnické házené TJ Cement Hranice.">
+<title>CEMENT HRANICE – ŽIVĚ</title>
 <style>
-:root {
-  --navy:#071a33;
-  --panel:#102f52;
-  --blue:#1976d2;
-  --red:#d52b35;
-  --green:#16A34A;
-  --orange:#E87922;
-  --white:#f7f9fc;
-  --muted:#a9bad0;
-  --line:rgba(255,255,255,.12);
+:root{
+  --navy:#061a35;--navy2:#09264a;--panel:#0d2e58;--blue:#147de0;
+  --cyan:#36a9ff;--green:#20c66b;--white:#f7fbff;--muted:#a9c2df;
+  --line:rgba(132,190,255,.22);--shadow:0 16px 38px rgba(0,0,0,.24)
 }
-
 *{box-sizing:border-box}
-
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  background:radial-gradient(circle at 50% 0%,#153d67,#081d37 55%,#041225);
-  min-height:100vh;
-  line-height:1.5
+  margin:0;color:var(--white);font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(ellipse at 50% -12%,#14539a 0,#0a2b54 34%,#061a35 72%);
+  min-height:100vh;line-height:1.5
 }
-
-a{color:#8fc7ff}
-
-.wrap{
-  width:min(980px,calc(100% - 24px));
-  margin:auto;
-  padding:18px 0 40px
-}
-
+a{color:#9ed4ff}
+.wrap{width:min(1120px,calc(100% - 28px));margin:auto;padding:18px 0 34px}
 header{
-  display:flex;
-  align-items:center;
-  gap:22px;
-  padding:20px 24px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:linear-gradient(120deg,#12365b,#071a33);
-  min-height:130px
+  position:relative;display:flex;align-items:center;gap:22px;overflow:hidden;
+  padding:22px 26px;min-height:164px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(112deg,rgba(8,53,105,.98),rgba(4,23,51,.98) 66%,rgba(12,65,123,.9));
+  box-shadow:var(--shadow)
 }
-
+header:after{
+  content:"";position:absolute;width:330px;height:330px;right:-110px;top:-190px;
+  border:34px solid rgba(47,150,255,.12);transform:rotate(35deg);pointer-events:none
+}
 .logo{
-  width:100px;
-  height:100px;
-  flex:0 0 100px;
-  object-fit:contain;
-  background:white;
-  border-radius:15px;
-  padding:5px
+  width:112px;height:112px;flex:0 0 112px;object-fit:contain;background:#fff;
+  border-radius:17px;padding:5px;position:relative;z-index:1
 }
-
-.header-text{
-  flex:1;
-  min-width:0;
-  padding-left:3px
+.header-text{position:relative;z-index:1;min-width:0}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.08;letter-spacing:.5px;margin:0 0 8px;font-weight:900}
+.tagline{font-size:clamp(15px,2.4vw,20px);color:#c7e4ff;margin:3px 0;font-style:italic}
+.tagline strong{color:#fff}
+.sub{color:var(--muted);font-size:13px;margin:0}
+nav{
+  display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap;
+  margin-top:14px;padding:9px;border:1px solid var(--line);border-radius:15px;
+  background:rgba(3,22,48,.88);box-shadow:0 8px 24px rgba(0,0,0,.16)
 }
-
-h1{
-  font-size:clamp(25px,5vw,36px);
-  margin:0 0 5px;
-  line-height:1.15;
-  letter-spacing:.3px
+nav a{
+  text-decoration:none;color:#eaf5ff;font-weight:700;padding:9px 15px;border-radius:10px;
+  font-size:14px;transition:background .15s
 }
-
-.sub{
-  color:var(--muted);
-  margin:0;
-  font-size:14px
-}
-
-section{margin-top:22px}
-
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:10px
-}
-
-h2{
-  font-size:19px;
-  margin:0
-}
-
+nav a:hover,nav a:focus{background:#14569a;outline:none}
+section{margin-top:24px;scroll-margin-top:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+h2{font-size:20px;margin:0}
 .panel{
-  background:linear-gradient(145deg,#102f52,#091f38);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:17px
+  background:linear-gradient(145deg,rgba(15,54,99,.98),rgba(6,29,59,.98));
+  border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:17px
 }
-
-.next-card{border-top:4px solid var(--red)}
-
-.tags{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-bottom:12px
-}
-
-.tag{
-  background:#24496d;
-  color:#dcecff;
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold
-}
-
-.category-mladsi{
-  border-color:var(--green)!important
-}
-
-.category-starsi{
-  border-color:var(--orange)!important
-}
-
-.tag.category-mladsi,
-.category-text-mladsi{
-  background:var(--green);
-  color:white
-}
-
-.tag.category-starsi,
-.category-text-starsi{
-  background:var(--orange);
-  color:white
-}
-
-.teams{
-  display:grid;
-  grid-template-columns:1fr auto 1fr;
-  gap:10px;
-  align-items:center
-}
-
-.team{
-  font-size:clamp(17px,3vw,22px);
-  font-weight:bold;
-  overflow-wrap:anywhere
-}
-
-.team:last-child{text-align:right}
-
-.vs{
-  color:#9ab0c9;
-  font-weight:bold
-}
-
-.match-time{
-  color:var(--muted);
-  margin-top:12px;
-  font-size:14px
-}
-
-.detail{
-  display:inline-block;
-  margin-top:12px;
-  text-decoration:none;
-  font-weight:bold
-}
-
-.live-section{
-  margin-top:14px
-}
-
+.live-section{margin-top:22px}
 .live-panel{
-  border-top:3px solid var(--green);
-  padding:10px 13px
+  padding:13px 18px 12px;border:1px solid #1689f3;border-top:4px solid var(--green);
+  background:linear-gradient(105deg,#0b3670,#061b3d 50%,#0b3670);
+  box-shadow:0 0 0 1px rgba(31,142,255,.13),0 12px 30px rgba(0,0,0,.22)
 }
-
-.live-topline{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:8px
-}
-
+.live-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .live-status{
-  display:inline-block;
-  background:rgba(22,163,74,.18);
-  color:#9ce7b0;
-  border:1px solid rgba(22,163,74,.45);
-  padding:3px 8px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:.4px
+  display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#2cdb78,#119b4b);
+  color:#fff;padding:5px 13px;border-radius:22px;font-size:12px;font-weight:900;letter-spacing:.5px;
+  box-shadow:0 4px 12px rgba(13,174,84,.2)
 }
-
-.live-updated{
-  color:var(--muted);
-  font-size:10px
-}
-
+.live-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.live-updated{font-size:11px;color:#b8d4f1}
 .live-scoreboard{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-  align-items:center;
-  gap:10px;
-  text-align:center
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr) minmax(0,1fr);
+  align-items:stretch;gap:0;text-align:center;border:1px solid rgba(93,173,255,.26);
+  border-radius:12px;overflow:hidden
 }
-
 .live-side{
-  min-width:0;
-  font-size:clamp(12px,3vw,15px);
-  font-weight:700;
-  overflow-wrap:anywhere
+  min-width:0;display:flex;align-items:center;justify-content:center;padding:11px 9px;
+  font-size:clamp(13px,2.4vw,19px);font-weight:800;overflow-wrap:anywhere
 }
-
 .live-score{
-  font-size:clamp(25px,6vw,32px);
-  line-height:1;
-  font-weight:800;
-  letter-spacing:1px;
-  white-space:nowrap
+  display:flex;align-items:center;justify-content:center;padding:8px 10px;
+  background:linear-gradient(180deg,#12549d,#0b3672);font-size:clamp(29px,5.5vw,42px);
+  line-height:1;font-weight:900;letter-spacing:1px;white-space:nowrap;
+  border-left:1px solid var(--line);border-right:1px solid var(--line)
 }
-
-.live-clock{
-  text-align:center;
-  color:#d5e5f7;
-  font-size:11px;
-  margin-top:7px
-}
-
-.live-note{
-  color:var(--muted);
-  font-size:10px;
-  text-align:center;
-  margin-top:5px
-}
-
-.live-status{
-  display:inline-block;
-  background:rgba(22,163,74,.18);
-  color:#9ce7b0;
-  border:1px solid rgba(22,163,74,.45);
-  padding:4px 10px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:12px
-}
-
-.live-score{
-  font-size:clamp(34px,8vw,48px);
-  font-weight:800;
-  text-align:center;
-  letter-spacing:1px;
-  margin:12px 0 2px
-}
-
-.live-clock{
-  text-align:center;
-  color:#d5e5f7;
-  font-weight:bold;
-  margin-top:5px
-}
-
-.live-note{
-  color:var(--muted);
-  font-size:12px;
-  text-align:center;
-  margin-top:10px
-}
-
-.video{
-  padding:0;
-  overflow:hidden;
-  margin-top:14px
-}
-
+.live-clock{text-align:center;color:#d9ecff;font-weight:700;font-size:12px;margin-top:8px}
+.live-note{text-align:center;color:#a9c2df;font-size:10px;margin-top:3px}
+.live-note a{font-weight:700;text-decoration:none}
+.video{padding:0;overflow:hidden;margin-top:14px}
 .video-title{
-  padding:13px 15px;
-  font-weight:bold;
-  border-bottom:1px solid var(--line)
+  padding:13px 17px;font-size:15px;font-weight:900;letter-spacing:.3px;
+  background:linear-gradient(90deg,#0b3e79,#09264a);border-bottom:1px solid var(--line)
 }
-
-.video-frame{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;
-  background:#020812
-}
-
-.video-frame iframe{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0
-}
-
-.video-note{
-  padding:10px 14px;
-  color:var(--muted);
-  font-size:12px
-}
-
-.filters{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap
-}
-
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#020812}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-note{padding:10px 14px;color:var(--muted);font-size:12px}
+.next-card{border-top:3px solid #258ee9}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tag{background:#24496d;color:#e5f3ff;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.category-mladsi{border-color:var(--green)!important}
+.category-starsi{border-color:#e87922!important}
+.tag.category-mladsi,.category-text-mladsi{background:#159d57;color:white}
+.tag.category-starsi,.category-text-starsi{background:#c66a19;color:white}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.team{font-size:clamp(17px,3vw,22px);font-weight:800;overflow-wrap:anywhere}
+.team:last-child{text-align:right}
+.vs{color:#a8c6e7;font-weight:900}
+.match-time{color:var(--muted);margin-top:12px;font-size:14px}
+.detail{display:inline-block;margin-top:12px;text-decoration:none;font-weight:bold}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
 .filter{
-  border:1px solid var(--line);
-  background:#0b2441;
-  color:white;
-  padding:8px 12px;
-  border-radius:22px;
-  font-weight:bold;
-  cursor:pointer
+  border:1px solid var(--line);background:#0b2441;color:white;padding:8px 12px;
+  border-radius:22px;font-weight:bold;cursor:pointer
 }
-
 .filter.active{background:var(--blue)}
-
-.filter[data-filter="mladsi"].active{
-  background:var(--green)
-}
-
-.filter[data-filter="starsi"].active{
-  background:var(--orange)
-}
-
-.list{
-  display:grid;
-  gap:9px
-}
-
+.filter[data-filter="mladsi"].active{background:#159d57}
+.filter[data-filter="starsi"].active{background:#c66a19}
+.list{display:grid;gap:9px}
 .fixture{
-  display:grid;
-  grid-template-columns:105px 1fr auto;
-  align-items:center;
-  gap:10px;
-  padding:13px;
-  border:1px solid var(--line);
-  border-left:4px solid #24496d;
-  border-radius:13px;
-  background:rgba(5,22,42,.5)
+  display:grid;grid-template-columns:112px 1fr auto;align-items:center;gap:10px;
+  padding:13px;border:1px solid var(--line);border-left:4px solid #277bc5;
+  border-radius:13px;background:rgba(5,22,42,.58)
 }
-
-.fixture-date{
-  color:#a9c8e8;
-  font-size:13px;
-  font-weight:bold
+.fixture-date{color:#b9d7f5;font-size:13px;font-weight:700}
+.fixture-teams{font-weight:800;overflow-wrap:anywhere}
+.fixture-category{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:800}
+.score{font-weight:800;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:18px}
+.error{color:#ffd0d0;background:#55212a;padding:13px;border-radius:12px}
+.competition-links{display:flex;gap:12px;flex-wrap:wrap}
+.competition-links a{
+  display:block;flex:1 1 230px;padding:15px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(4,23,48,.5);text-decoration:none;font-weight:700
 }
-
-.fixture-teams{
-  font-weight:bold;
-  overflow-wrap:anywhere
-}
-
-.fixture-category{
-  display:inline-block;
-  margin-top:4px;
-  padding:2px 7px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:bold
-}
-
-.score{
-  font-weight:bold;
-  white-space:nowrap
-}
-
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:18px
-}
-
-.error{
-  color:#ffd0d0;
-  background:#55212a;
-  padding:13px;
-  border-radius:12px
-}
-
 footer{
-  text-align:center;
-  color:#8197b1;
-  font-size:12px;
-  padding-top:25px
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-top:28px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(105deg,#0b3974,#061b38);color:#d5eaff
 }
-
-@media(max-width:600px){
-  header{
-    padding:15px;
-    gap:14px;
-    min-height:100px
-  }
-
-  .logo{
-    width:76px;
-    height:76px;
-    flex:0 0 76px;
-    border-radius:12px
-  }
-
-  .header-text{
-    padding-left:0
-  }
-
-  h1{
-    font-size:clamp(21px,5.5vw,28px)
-  }
-
-  .sub{
-    font-size:12px
-  }
-
-  .fixture{
-    grid-template-columns:75px 1fr;
-    gap:7px
-  }
-
+.footer-title{font-weight:900;font-size:17px;letter-spacing:.3px}
+.footer-note{font-style:italic;color:#b8d4f1}
+@media(max-width:640px){
+  .wrap{width:min(100% - 18px,1120px);padding-top:9px}
+  header{padding:15px;gap:13px;min-height:112px;border-radius:15px}
+  .logo{width:75px;height:75px;flex:0 0 75px;border-radius:12px}
+  h1{font-size:clamp(20px,5.6vw,29px)}
+  .tagline{font-size:14px}
+  .sub{font-size:11px}
+  nav{justify-content:center;gap:3px;padding:6px}
+  nav a{padding:8px 10px;font-size:12px}
+  section{margin-top:19px}
+  .live-panel{padding:10px}
+  .live-scoreboard{grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr)}
+  .live-side{font-size:12px;padding:8px 5px}
+  .live-score{font-size:27px;padding:7px 4px}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .fixture{grid-template-columns:78px 1fr;gap:7px}
   .fixture .score{grid-column:2}
-
-  .section-head{
-    align-items:flex-start;
-    flex-direction:column
-  }
+  .competition-links{display:grid}
+  footer{padding:16px}
 }
 </style>
 </head>
-
 <body>
-<main class="wrap">
-
+<main class="wrap" id="home">
 <header>
-  <img class="logo"
-       src="znak-tj-cement-hranice-1.png"
-       alt="TJ Cement Hranice"
-       onerror="this.style.display='none'">
-
+  <img class="logo" src="znak-tj-cement-hranice-1.png" alt="Znak TJ Cement Hranice" onerror="this.style.display='none'">
   <div class="header-text">
-    <h1>TJ Cement Hranice</h1>
-    <p class="sub">ŽIVĚ · Zápasy mladších a starších žáků na jednom místě.</p>
+    <h1>CEMENT HRANICE – ŽIVĚ</h1>
+    <p class="tagline">Spojuje nás <strong>Cement</strong></p>
+    <p class="tagline">Kdo vyhraje, <strong>Cement!</strong></p>
+    <p class="sub">Mládežnická házená · přímé přenosy a výsledky</p>
   </div>
 </header>
 
-
-
-<section>
-  <div class="section-head">
-    <h2>Nejbližší utkání</h2>
-    <span id="updated" class="sub">Načítám rozpis…</span>
-  </div>
-
-  <div id="nextMatch" class="panel next-card">
-    <div class="empty">Načítám aktuální zápasy…</div>
-  </div>
+<nav aria-label="Hlavní navigace">
+  <a href="#home">⌂ Domů</a>
+  <a href="#rozpis">▦ Rozpis</a>
+  <a href="#liveSection">● Živé skóre</a>
+  <a href="#video">▶ Živé vysílání</a>
+  <a href="#souteze">Házená ČSH ↗</a>
+</nav>
 
 <section id="liveSection" class="live-section">
   <div class="panel live-panel">
     <div class="live-topline">
       <span class="live-status">ŽIVÉ SKÓRE</span>
-      <span id="liveUpdated" class="live-updated">Kontroluji zápis…</span>
+      <span id="liveUpdated" class="live-updated">Kontroluji veřejný zápis…</span>
     </div>
     <div id="liveContent" class="empty">Během utkání se zde zobrazí skóre z veřejného zápisu ČSH.</div>
   </div>
 </section>
 
+<section id="video">
   <div class="panel video">
     <div class="video-title">PŘÍMÝ PŘENOS – CEMENT HRANICE</div>
-
     <div class="video-frame">
-      <iframe
-        src="https://auth.dcast.tv/embed/fddfa14e1c19452a08d8b777f69fa212"
-        title="Cement Hranice živě"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+      <iframe src="https://auth.dcast.tv/embed/fddfa14e1c19452a08d8b777f69fa212"
+        title="Cement Hranice živě" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
     </div>
-
-    <div class="video-note">
-      Pokud právě nevysíláme, může být přehrávač nedostupný.
-    </div>
+    <div class="video-note">Pokud právě nevysíláme, může být přehrávač nedostupný.</div>
   </div>
 </section>
 
-<section>
+<section id="nejblizsi">
+  <div class="section-head">
+    <h2>Nejbližší utkání</h2>
+    <span id="updated" class="sub">Načítám rozpis…</span>
+  </div>
+  <div id="nextMatch" class="panel next-card">
+    <div class="empty">Načítám aktuální zápasy…</div>
+  </div>
+</section>
+
+<section id="rozpis">
   <div class="section-head">
     <h2>Další utkání Cementu</h2>
-
     <div class="filters">
       <button class="filter active" data-filter="vse">Vše</button>
       <button class="filter" data-filter="mladsi">Mladší žáci</button>
       <button class="filter" data-filter="starsi">Starší žáci</button>
     </div>
   </div>
-
   <div id="schedule" class="list">
     <div class="empty">Načítám rozpis…</div>
   </div>
 </section>
 
-<section>
-  <h2>Soutěže</h2>
-
-  <div class="panel">
-    <p>
-      <a href="https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
-         target="_blank" rel="noopener">
-        Olomoucký kraj – mladší žáci
-      </a>
-    </p>
-
-    <p>
-      <a href="https://www.handball.cz/souteze/starsi-zaci/olk-starsi"
-         target="_blank" rel="noopener">
-        Olomoucký kraj – starší žáci
-      </a>
-    </p>
+<section id="souteze">
+  <h2>Soutěže ČSH</h2>
+  <div class="panel competition-links">
+    <a href="https://www.handball.cz/souteze/muzi/olk-mladsi-zaci" target="_blank" rel="noopener">Mladší žáci – Olomoucký kraj ↗</a>
+    <a href="https://www.handball.cz/souteze/starsi-zaci/olk-starsi" target="_blank" rel="noopener">Starší žáci – Olomoucký kraj ↗</a>
   </div>
 </section>
 
-<footer>
-  © TJ Cement Hranice · CEMENT HRANICE – ŽIVĚ
+<footer id="projekt">
+  <div class="footer-title">CEMENT HRANICE – ŽIVĚ</div>
+  <div class="footer-note">Děkujeme za sledování!</div>
+  <div class="sub">TJ Cement Hranice · Mládežnická házená</div>
 </footer>
-
 </main>
-
 <script>
 const DATA_URL="matches.json";
 const LIVE_URL="live.json";
@@ -802,10 +509,10 @@ async function loadLive(){
         '</div>'+
         '<div class="live-clock">'+
           (m.lastEventTime
-            ?"Poslední událost: "+escapeHTML(m.lastEventTime)
+            ?"Poslední zaznamenaná událost: "+escapeHTML(m.lastEventTime)
             :"Zatím bez zaznamenaných událostí")+
         '</div>'+
-        '<div class="live-note">Čas poslední události, nikoli běžící časomíra · '+
+        '<div class="live-note">Veřejný zápis ČSH · čas události není běžící časomíra · '+
           '<a href="'+safeURL(m.detailUrl)+'" target="_blank" rel="noopener">Úplný zápis ↗</a>'+
         '</div>';
     }
@@ -893,6 +600,5 @@ loadLive();
 setInterval(loadMatches,5*60*1000);
 setInterval(loadLive,30*1000);
 </script>
-
 </body>
 </html>
