@@ -158,19 +158,29 @@ def get_match(row, category, source_url, match_id=None):
     if score == "0:0" and match_date >= date.today():
         score = ""
 
-    detail = (
-        f"{source_url.rstrip('/')}/detail/zapas/{match_id}"
-        if match_id else source_url
-    )
+    # Detail utkání smíme převzít pouze z odkazu přímo uvnitř
+    # konkrétního řádku. Nepřiřazujeme ID podle pořadí řádků:
+    # pořadí hydratovaných ID se může lišit od pořadí tabulky.
+    detail = source_url
 
-    if not match_id:
-        for link in row.find_all("a", href=True):
-            href = link["href"]
-            if any(word in href.lower() for word in (
-                "utkani", "zapas", "zápas", "match"
-            )):
-                detail = urljoin(BASE, href)
-                break
+    for link in row.find_all("a", href=True):
+        href = link["href"]
+        if re.search(r"/detail/zapas/[0-9a-fA-F-]{36}(?:$|[?#])", href):
+            detail = urljoin(BASE, href)
+            break
+
+    if detail == source_url:
+        # Některé verze tabulky mají ID přímo v atributech řádku.
+        row_attrs = " ".join(str(value) for value in row.attrs.values())
+        row_match = re.search(
+            r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+            row_attrs
+        )
+        if row_match:
+            detail = (
+                f"{source_url.rstrip('/')}/detail/zapas/{row_match.group(1)}"
+            )
 
     return {
         "category": category,
@@ -210,18 +220,6 @@ def main():
 
         found = []
 
-        # Match IDs are embedded in the public Nuxt page data in the same
-        # order as the rendered match rows. Fail safely if the structure changes.
-        match_ids = re.findall(
-            r'id:"([0-9a-fA-F-]{36})",competitionCode',
-            response.text
-        )
-        if len(match_ids) != len(rows):
-            raise RuntimeError(
-                f"Nesouhlasí počet řádků a ID utkání pro {category}: "
-                f"{len(rows)} řádků, {len(match_ids)} ID."
-            )
-
         for row_index, row in enumerate(rows):
             if "cement" not in row.get_text(
                 " ", strip=True
@@ -229,7 +227,7 @@ def main():
                 continue
 
             try:
-                match = get_match(row, category, url, match_ids[row_index])
+                match = get_match(row, category, url)
 
                 if match:
                     found.append(match)
