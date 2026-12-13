@@ -172,8 +172,75 @@ h2{
   font-weight:bold
 }
 
+.live-section{
+  margin-top:14px
+}
+
 .live-panel{
-  border-top:4px solid var(--green)
+  border-top:3px solid var(--green);
+  padding:10px 13px
+}
+
+.live-topline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px
+}
+
+.live-status{
+  display:inline-block;
+  background:rgba(22,163,74,.18);
+  color:#9ce7b0;
+  border:1px solid rgba(22,163,74,.45);
+  padding:3px 8px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.4px
+}
+
+.live-updated{
+  color:var(--muted);
+  font-size:10px
+}
+
+.live-scoreboard{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:10px;
+  text-align:center
+}
+
+.live-side{
+  min-width:0;
+  font-size:clamp(12px,3vw,15px);
+  font-weight:700;
+  overflow-wrap:anywhere
+}
+
+.live-score{
+  font-size:clamp(25px,6vw,32px);
+  line-height:1;
+  font-weight:800;
+  letter-spacing:1px;
+  white-space:nowrap
+}
+
+.live-clock{
+  text-align:center;
+  color:#d5e5f7;
+  font-size:11px;
+  margin-top:7px
+}
+
+.live-note{
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+  margin-top:5px
 }
 
 .live-status{
@@ -387,15 +454,7 @@ footer{
   </div>
 </header>
 
-<section id="liveSection">
-  <div class="section-head">
-    <h2>Živé skóre</h2>
-    <span id="liveUpdated" class="sub">Kontroluji veřejný zápis…</span>
-  </div>
-  <div class="panel live-panel">
-    <div id="liveContent" class="empty">Během utkání se zde zobrazí skóre z veřejného zápisu ČSH.</div>
-  </div>
-</section>
+
 
 <section>
   <div class="section-head">
@@ -406,6 +465,16 @@ footer{
   <div id="nextMatch" class="panel next-card">
     <div class="empty">Načítám aktuální zápasy…</div>
   </div>
+
+<section id="liveSection" class="live-section">
+  <div class="panel live-panel">
+    <div class="live-topline">
+      <span class="live-status">ŽIVÉ SKÓRE</span>
+      <span id="liveUpdated" class="live-updated">Kontroluji zápis…</span>
+    </div>
+    <div id="liveContent" class="empty">Během utkání se zde zobrazí skóre z veřejného zápisu ČSH.</div>
+  </div>
+</section>
 
   <div class="panel video">
     <div class="video-title">PŘÍMÝ PŘENOS – CEMENT HRANICE</div>
@@ -726,21 +795,18 @@ async function loadLive(){
     }else{
       const m=data.match;
       content.innerHTML=
-        '<div class="live-status">VEŘEJNÝ ZÁPIS ČSH</div>'+
-        '<div class="teams">'+
-          '<div class="team">'+escapeHTML(m.home||"")+'</div>'+
-          '<div class="vs">–</div>'+
-          '<div class="team">'+escapeHTML(m.away||"")+'</div>'+
+        '<div class="live-scoreboard">'+
+          '<div class="live-side">'+escapeHTML(m.home||"")+'</div>'+
+          '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
+          '<div class="live-side">'+escapeHTML(m.away||"")+'</div>'+
         '</div>'+
-        '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
         '<div class="live-clock">'+
           (m.lastEventTime
-            ?"Čas poslední události: "+escapeHTML(m.lastEventTime)
+            ?"Poslední událost: "+escapeHTML(m.lastEventTime)
             :"Zatím bez zaznamenaných událostí")+
         '</div>'+
-        '<div class="live-note">Zobrazený čas je poslední zaznamenaná událost, nikoli běžící časomíra.</div>'+
-        '<div style="text-align:center;margin-top:12px">'+
-          '<a href="'+safeURL(m.detailUrl)+'" target="_blank" rel="noopener">Otevřít úplný zápis utkání ↗</a>'+
+        '<div class="live-note">Čas poslední události, nikoli běžící časomíra · '+
+          '<a href="'+safeURL(m.detailUrl)+'" target="_blank" rel="noopener">Úplný zápis ↗</a>'+
         '</div>';
     }
 
