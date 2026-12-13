@@ -107,6 +107,7 @@ TEAM_LOGOS = {
     "tj rožnov p. r.": "https://hcroznov.eoscms.cz/webimages/club_logo_filename_20240903_064413.png",
     "tatran litovel": "https://hazena.tatranlitovel.cz/images/design/logo2020.png",
     "fatra-slavia napajedla": "https://www.tjfsnapajedla.cz/evt_image.php?img=2247",
+    "házená velká bystřice": "https://www.hczubri.cz/wp-content/uploads/external/e9a36e1fbfd3824eda6ecf6e1a0e67d8-96x0-c-default.gif",
 }
 
 def find_team_logo(item, side, team_name):
