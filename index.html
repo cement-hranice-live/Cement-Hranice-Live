@@ -431,6 +431,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .team-logo-sprite-6{background-position:0% 60%}.team-logo-sprite-7{background-position:100% 60%}
 .team-logo-sprite-8{background-position:0% 80%}.team-logo-sprite-9{background-position:100% 80%}
 .team-logo-sprite-10{background-position:0% 100%}.team-logo-sprite-11{background-position:100% 100%}
+.team-logo-unicov img{object-fit:cover!important;object-position:left center!important}
 .team-logo-small{flex-basis:30px;width:30px;height:30px;font-size:9px}
 .team-logo-live{flex-basis:48px;width:48px;height:48px;margin-bottom:5px}
 .fixture-match-teams,.result-match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px;text-align:initial}
@@ -703,7 +704,7 @@ function teamLogoHTML(name,logo,size="normal"){
     return '<span class="team-logo team-logo-'+size+' team-logo-sprite team-logo-sprite-'+sprite+'" role="img" aria-label="Logo '+escapeHTML(name||"klub")+'"></span>';
   }
   const src=logo || "";
-  return '<span class="team-logo team-logo-'+size+'" aria-label="Logo '+escapeHTML(name||"klub")+'">'+
+  return '<span class="team-logo team-logo-'+size+(String(name||"").toLocaleLowerCase("cs-CZ").includes("uničov")?" team-logo-unicov":"")+'" aria-label="Logo '+escapeHTML(name||"klub")+'">'+
     '<span class="team-logo-fallback">'+escapeHTML(initials(name))+'</span>'+
     (src?'<img src="'+safeURL(src)+'" alt="" loading="lazy" onerror="this.remove()">':"")+
   '</span>';
