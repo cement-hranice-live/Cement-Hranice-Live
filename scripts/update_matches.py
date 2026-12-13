@@ -5,6 +5,7 @@
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
 from datetime import datetime, date, timedelta
 from urllib.parse import urljoin
@@ -61,6 +62,38 @@ def parse_date(text):
         result = date(year - 1, int(month), int(day))
 
     return result
+
+
+def extract_nuxt_matches(html):
+    """Vrátí oficiální seznam utkání ze serializovaných dat stránky ČSH."""
+    payload = re.search(
+        r"window\\.__NUXT__\\s*=\\s*(.*?)</script>",
+        html,
+        re.DOTALL
+    )
+    if not payload:
+        return []
+
+    expression = payload.group(1).strip().rstrip(";")
+    node_code = r"""
+const fs = require('fs');
+const vm = require('vm');
+const source = fs.readFileSync(0, 'utf8');
+const page = vm.runInNewContext('(' + source + ')', {}, {timeout:8000});
+const matches = page && page.data && page.data[0] && page.data[0].matches;
+if (!Array.isArray(matches)) throw new Error('Pole data[0].matches nebylo nalezeno');
+process.stdout.write(JSON.stringify(matches));
+"""
+    result = subprocess.run(
+        ["node", "-e", node_code],
+        input=expression,
+        text=True,
+        capture_output=True,
+        timeout=12
+    )
+    if result.returncode != 0:
+        raise RuntimeError("ČSH Nuxt data: " + result.stderr[:1000])
+    return json.loads(result.stdout)
 
 
 def get_match(row, category, source_url, match_id=None):
@@ -254,36 +287,39 @@ def main():
             "html.parser"
         )
 
-        if category == "Mladší žáci":
-            import subprocess
-            payload_match = re.search(r"window\.__NUXT__\s*=\s*(.*?)</script>", response.text, re.DOTALL)
-            print("NUXT REGEX FOUND:", bool(payload_match))
-            if payload_match:
-                expression = payload_match.group(1).strip().rstrip(";")
-                print("NUXT EXPR START:", expression[:350])
-                node_code = r"""
-const fs = require('fs');
-const vm = require('vm');
-const src = fs.readFileSync(0, 'utf8');
-try {
- const data = vm.runInNewContext('(' + src + ')', {}, {timeout:8000});
- const hits = [];
- function walk(v,p,d) {
-  if (!v || typeof v !== 'object' || d > 18) return;
-  if (Array.isArray(v)) { v.forEach((x,i)=>walk(x,p.concat(i),d+1)); return; }
-  const vals = Object.values(v);
-  const joined = vals.filter(x=>typeof x==='string').join(' | ');
-  if (/TJ Cement Hranice|SK Žeravice/.test(joined)) hits.push({path:p,keys:Object.keys(v),sample:v});
-  for (const [k,x] of Object.entries(v)) walk(x,p.concat(k),d+1);
- }
- walk(data,[],0);
- process.stdout.write(JSON.stringify({topKeys:Object.keys(data||{}),hits:hits.slice(0,12)}));
-} catch(e) { process.stdout.write('ERROR:' + e.stack); process.exitCode=2; }
-"""
-                result = subprocess.run(["node","-e",node_code],input=expression,text=True,capture_output=True,timeout=12)
-                print("NUXT NODE RETURN:", result.returncode)
-                print("NUXT NODE OUTPUT:", result.stdout[:10000])
-                print("NUXT NODE ERROR:", result.stderr[:2000])
+        nuxt_matches = extract_nuxt_matches(response.text)
+        cement_records = [
+            item for item in nuxt_matches
+            if "cement" in (
+                str(item.get("homeTeamName", "")) + " " +
+                str(item.get("guestTeamName", ""))
+            ).lower()
+        ]
+        print("NUXT MATCH COUNT:", len(nuxt_matches))
+        print("CEMENT MATCH COUNT:", len(cement_records))
+        if cement_records:
+            sample = cement_records[0]
+            print("NUXT MATCH SAMPLE:", json.dumps(sample, ensure_ascii=False))
+            match_id = sample.get("id", "")
+            candidates = [
+                url.rstrip("/") + f"/detail/zapas/{match_id}",
+                url.replace("/souteze/muzi/", "/souteze/starsi-zaci/").rstrip("/") + f"/detail/zapas/{match_id}",
+            ]
+            for candidate in candidates:
+                try:
+                    detail_response = session.get(candidate, timeout=20)
+                    detail_soup = BeautifulSoup(detail_response.text, "html.parser")
+                    print(
+                        "DETAIL TEST:",
+                        detail_response.status_code,
+                        detail_response.url,
+                        "TITLE:",
+                        detail_soup.title.get_text(" ", strip=True) if detail_soup.title else "",
+                        "HAS VENUE:",
+                        str(sample.get("sportFieldName", "")) in detail_response.text
+                    )
+                except Exception as detail_error:
+                    print("DETAIL TEST ERROR:", candidate, detail_error)
 
         rows = soup.select("tr.matches__row")
 
