@@ -233,7 +233,7 @@ def main():
         unique_uuids = list(dict.fromkeys(uuids))
         print("UUIDS IN PAGE:", unique_uuids[:40])
         match_array = re.search(
-            r"matches:\\s*\\[(.*?)\\]\\s*,\\s*currentCompetitionPart",
+            r"matches:\s*\[(.*?)\]\s*,\s*currentCompetitionPart",
             response.text,
             flags=re.DOTALL
         )
