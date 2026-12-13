@@ -646,7 +646,7 @@ async function loadLive(){
     const data=await response.json();
 
     const status=document.getElementById("liveStatus");
-    if(!data.match){
+    if(!data.match || data.status!=="score_available"){
       status.textContent="PŘIPRAVENO";
       status.classList.add("ready");
       content.innerHTML=
@@ -656,7 +656,7 @@ async function loadLive(){
           renderLiveTeam({},"Soupeř")+
         '</div>'+
         renderLivePenalties({home:"TJ Cement Hranice",away:"Soupeř"})+
-        '<div class="live-note">Tabule je připravena. Skóre a čas se začnou měnit po zpřístupnění údajů z veřejného zápisu ČSH.</div>';
+        '<div class="live-note">'+(data.match?'ČSH zatím nezveřejňuje průběh utkání. Živé skóre se zobrazí po zahájení zápasu a zpřístupnění prvních údajů.':'Tabule je připravena. Skóre a čas se začnou měnit po zpřístupnění údajů z veřejného zápisu ČSH.')+'</div>';
     }else{
       status.textContent="ŽIVÉ SKÓRE";
       status.classList.remove("ready");
