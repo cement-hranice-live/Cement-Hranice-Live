@@ -1,4 +1,5 @@
 # Spolehlivé získávání individuálních odkazů na utkání z řádků ČSH.
+# Zpracování podporuje oba veřejné tvary detailních URL používané ČSH.
 
 import json
 import re
