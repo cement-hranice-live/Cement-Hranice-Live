@@ -99,20 +99,25 @@ process.stdout.write(JSON.stringify(matches));
 
 
 def display_venue(value):
-    """Zkrátí pouze oficiální název sportoviště; nic neodhaduje."""
-    value = re.sub(r"\s+", " ", str(value or "")).strip(" ,.")
+    """Zkrátí oficiální název sportoviště na lokalitu, pokud ji lze určit."""
+    value = re.sub(r"\\s+", " ", str(value or "")).strip(" ,.")
     if not value:
         return ""
     if "," in value:
         return value.split(",")[-1].strip(" ,.")
     value = re.sub(
-        r"^(?:městská\s+)?sportovní\s+hala\s+|^(?:městská\s+)?hala\s+|^hala\s+",
+        r"^(?:městská\\s+)?sportovní\\s+hala\\s+|^(?:městská\\s+)?hala\\s+|^hala\\s+",
         "",
         value,
         flags=re.IGNORECASE
     ).strip()
+    if re.search(r"\\bv\\s+Litovli$", value, re.IGNORECASE):
+        return "Litovel"
+    if value.lower().startswith("dhk zora "):
+        return value[len("DHK Zora "):].strip()
+    if value.lower().startswith("sokolka "):
+        return value[len("Sokolka "):].strip()
     return value
-
 
 def get_match(row, category, source_url, match_id=None):
     cells = [
