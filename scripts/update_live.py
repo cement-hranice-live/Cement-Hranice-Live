@@ -73,7 +73,7 @@ def main():
 
         result = {
             "updatedAt": now.isoformat(),
-            "status": "score_available" if score else "waiting",
+            "status": "score_available" if (event_times or (score and score != "0:0")) else "waiting",
             "match": {
                 "category": match.get("category", ""),
                 "date": match.get("date", ""),
