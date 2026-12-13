@@ -1,6 +1,7 @@
 import json
 import re
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import requests
@@ -19,24 +20,21 @@ def load_matches():
 
 
 def main():
-    now = datetime.now().astimezone()
+    prague = ZoneInfo("Europe/Prague")
+    now = datetime.now(prague)
     session = requests.Session()
     session.headers.update(HEADERS)
 
     candidates = []
     for match in load_matches():
-        if not match.get("url", "").endswith(tuple(
-            f"/detail/zapas/{part}" for part in re.findall(
-                r"[0-9a-fA-F-]{36}", match.get("url", "")
-            )
-        )):
+        if "/detail/zapas/" not in match.get("url", ""):
             continue
         if not match.get("time") or match["time"] == "00:00":
             continue
         try:
             kickoff = datetime.fromisoformat(
                 match["date"] + "T" + match["time"]
-            ).astimezone()
+            ).replace(tzinfo=prague)
         except ValueError:
             continue
         if now - timedelta(minutes=150) <= kickoff <= now + timedelta(minutes=15):
@@ -56,9 +54,9 @@ def main():
         title = ""
         title_match = re.search(r"<title[^>]*>(.*?)</title>", response.text, re.I | re.S)
         if title_match:
-            title = re.sub(r"\\s+", " ", title_match.group(1)).strip()
+            title = re.sub(r"\s+", " ", title_match.group(1)).strip()
 
-        score_match = re.search(r"\\b(\\d{1,2})\\s*:\\s*(\\d{1,2})\\b", title)
+        score_match = re.search(r"\b(\d{1,2})\s*:\s*(\d{1,2})\b", title)
         score = (
             f"{score_match.group(1)}:{score_match.group(2)}"
             if score_match else match.get("score", "")
