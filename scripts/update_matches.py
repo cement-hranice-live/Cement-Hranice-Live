@@ -101,8 +101,8 @@ process.stdout.write(JSON.stringify(matches));
 def find_team_logo(item, side, team_name):
     """Najde URL loga, pokud je obsažena ve veřejných datech ČSH."""
     side_keys = {
-        "home": ("homelogo", "home_logo", "hometeamlogo", "hometeamimage"),
-        "away": ("awaylogo", "away_logo", "guestteamlogo", "guestteamimage")
+        "home": ("homelogo", "home_logo", "hometeamlogo", "hometeamimage", "hometeamlogourl", "hometeamimageurl"),
+        "away": ("awaylogo", "away_logo", "guestteamlogo", "guestteamimage", "guestteamlogourl", "guestteamimageurl")
     }[side]
     name_keys = {"name", "teamname", "clubname", "shortname", "hometeamname", "guestteamname"}
     logo_keys = re.compile(r"(logo|crest|emblem|badge|team.?image|club.?image)", re.I)
@@ -135,7 +135,7 @@ def find_team_logo(item, side, team_name):
                 for key, value in node.items()
                 if str(key).casefold() in name_keys and isinstance(value, (str, int))
             ]
-            if wanted and wanted in names:
+            if wanted and wanted in names and len(names) == 1:
                 for key, value in node.items():
                     if logo_keys.search(str(key)):
                         found = valid(value)
