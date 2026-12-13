@@ -134,6 +134,7 @@ h2{font-size:20px;margin:0}
 .team:last-child{text-align:right}
 .vs{color:#a8c6e7;font-weight:900}
 .match-time{color:var(--muted);margin-top:12px;font-size:14px}
+.match-venue,.fixture-venue,.live-venue{color:#9fc4e8;font-size:12px;font-weight:700;margin-top:5px}
 .detail{display:inline-block;margin-top:12px;text-decoration:none;font-weight:bold}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filter{
@@ -385,6 +386,10 @@ function normalize(item){
     "score","result","vysledek","výsledek"
   ]);
 
+  const venue=get(item,[
+    "venue","place","location","misto","místo"
+  ]);
+
   const homeScore=get(item,[
     "home_score","score_home","score1"
   ]);
@@ -420,6 +425,7 @@ function normalize(item){
     category:/star|older|starsi|starší/.test(category)
       ?"starsi":"mladsi",
     detail:String(detail||""),
+    venue:String(venue||""),
     hasMatchDetail:/\/detail\/zapas\/[0-9a-f-]{36}(?:$|[?#])/i.test(String(detail||"")),
     score:score || (
       homeScore!=="" && awayScore!==""
@@ -490,6 +496,7 @@ function matchHTML(m){
     <div class="match-time">
       ${escapeHTML(timeLabel(m))}
     </div>
+    ${m.venue?'<div class="match-venue">Místo: '+escapeHTML(m.venue)+'</div>':""}
 
   `;
 }
@@ -533,6 +540,7 @@ function render(){
           <span class="fixture-category category-text-${m.category}">
             ${categoryName(m)}
           </span>
+          ${m.venue?'<div class="fixture-venue">Místo: '+escapeHTML(m.venue)+'</div>':""}
         </div>
 
         <div class="score">
@@ -662,6 +670,7 @@ async function loadLive(){
           renderLiveTeam(m,m.away)+
         '</div>'+
         renderLivePenalties(m)+
+        (m.venue?'<div class="live-venue">Místo: '+escapeHTML(m.venue)+'</div>':'')+
         '<div class="live-note">Veřejný zápis ČSH · zobrazený čas závisí na dostupných údajích veřejného zápisu · '+
           '<a href="'+safeURL(m.detailUrl)+'" target="_blank" rel="noopener">Úplný zápis ↗</a>'+
         '</div>';
