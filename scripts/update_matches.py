@@ -98,6 +98,17 @@ process.stdout.write(JSON.stringify(matches));
 
 
 
+
+# Ověřená loga z oficiálních webů klubů. Ostatní kluby zůstávají bez loga,
+# dokud se nepodaří dohledat jejich skutečný oficiální znak.
+TEAM_LOGOS = {
+    "hbc olomouc 1966": "https://static.wixstatic.com/media/8102a7_34ef3e00ee42496ea63ad779f9ebbc2f~mv2.png/v1/fit/w_2500%2Ch_1330%2Cal_c/8102a7_34ef3e00ee42496ea63ad779f9ebbc2f~mv2.png",
+    "tj rožnov p.r.": "https://hcroznov.eoscms.cz/webimages/club_logo_filename_20240903_064413.png",
+    "tj rožnov p. r.": "https://hcroznov.eoscms.cz/webimages/club_logo_filename_20240903_064413.png",
+    "tatran litovel": "https://hazena.tatranlitovel.cz/images/design/logo2020.png",
+    "fatra-slavia napajedla": "https://www.tjfsnapajedla.cz/evt_image.php?img=2247",
+}
+
 def find_team_logo(item, side, team_name):
     """Najde URL loga, pokud je obsažena ve veřejných datech ČSH."""
     side_keys = {
@@ -152,7 +163,11 @@ def find_team_logo(item, side, team_name):
                     return found
         return ""
 
-    return walk(item)
+    found = walk(item)
+    if found:
+        return found
+    normalized_name = re.sub(r"\\s+", " ", str(team_name or "")).strip().casefold()
+    return TEAM_LOGOS.get(normalized_name, "")
 
 
 def display_venue(value):
