@@ -254,6 +254,21 @@ def main():
             "html.parser"
         )
 
+        # Dočasná diagnostika: dohledání datové struktury klikacích řádků ČSH.
+        if category == "Mladší žáci":
+            team_pos = response.text.lower().find("sk žeravice")
+            print("NUXT MATCH CONTEXT:", response.text[max(0, team_pos-1800):team_pos+3500])
+            for script_tag in soup.find_all("script", src=True):
+                js_url = urljoin(BASE, script_tag.get("src", ""))
+                js_response = session.get(js_url, timeout=30)
+                js_text = js_response.text
+                for token in ["matches__row", "clickable-row", "match.id", "matchId", "detail-zapas", "detail/zapas", "competitionMatch", "match.uuid", "match._id"]:
+                    positions = [m.start() for m in re.finditer(re.escape(token), js_text, re.I)]
+                    if positions:
+                        print("JS FILE:", js_url, "TOKEN:", token, "COUNT:", len(positions))
+                        for pos in positions[:3]:
+                            print("JS CONTEXT:", js_text[max(0,pos-350):pos+650])
+
         rows = soup.select("tr.matches__row")
 
         if not rows:
