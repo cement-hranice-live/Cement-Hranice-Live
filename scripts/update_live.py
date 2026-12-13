@@ -80,6 +80,7 @@ def main():
                 "scheduledTime": match.get("time", ""),
                 "home": match.get("home", ""),
                 "away": match.get("away", ""),
+                "venue": match.get("venue", ""),
                 "score": score,
                 "lastEventTime": last_event,
                 "eventsCount": len(event_times),
