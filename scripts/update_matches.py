@@ -232,6 +232,26 @@ def main():
         )
         unique_uuids = list(dict.fromkeys(uuids))
         print("UUIDS IN PAGE:", unique_uuids[:40])
+        match_array = re.search(
+            r"matches:\\s*\\[(.*?)\\]\\s*,\\s*currentCompetitionPart",
+            response.text,
+            flags=re.DOTALL
+        )
+        match_ids = re.findall(
+            r'id:"([0-9a-fA-F-]{36})"',
+            match_array.group(1)
+        ) if match_array else []
+        print("MATCH ROWS / EMBEDDED MATCH IDS:", len(rows), len(match_ids))
+        print("FIRST MATCH IDS:", match_ids[:8])
+        if match_ids:
+            test_detail = (
+                f"{BASE}/souteze/muzi/{url.rsplit('/',1)[-1]}"
+                f"/detail/zapas/{match_ids[0]}"
+            )
+            detail_response = session.get(test_detail, timeout=30)
+            print("TEST DETAIL URL:", test_detail,
+                  "STATUS:", detail_response.status_code,
+                  "FINAL:", detail_response.url)
         for script_tag in soup.find_all("script", src=True):
             print("PAGE SCRIPT SRC:", script_tag.get("src"))
         for match_id in unique_uuids:
