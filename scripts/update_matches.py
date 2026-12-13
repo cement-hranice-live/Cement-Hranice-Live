@@ -1,3 +1,4 @@
+# Spolehlivé získávání individuálních odkazů na utkání z řádků ČSH.
 
 import json
 import re
