@@ -70,14 +70,16 @@ def extract_nuxt_match_records(html):
     V tomto objektu jsou i ID utkání a sportoviště použité klikacími řádky.
     """
     payload_match = re.search(
-        r"window\.__NUXT__=(.*?);</script>",
+        r"window\.__NUXT__=(.*?)</script>",
         html,
         re.DOTALL
     )
     if not payload_match:
+        print("Nuxt payload: nenalezen")
         return []
 
-    expression = payload_match.group(1).strip()
+    expression = payload_match.group(1).strip().rstrip(";")
+    print("Nuxt payload: nalezen, délka", len(expression))
     node_program = r"""
 const fs = require('fs');
 const vm = require('vm');
