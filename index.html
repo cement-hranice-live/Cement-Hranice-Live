@@ -71,6 +71,8 @@ h2{font-size:20px;margin:0}
   box-shadow:0 5px 16px rgba(13,174,84,.32)
 }
 .live-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.live-status.ready{background:linear-gradient(180deg,#397eb8,#24527e);box-shadow:none}
+.live-status.ready:before{background:#b8d4f1;box-shadow:none}
 .live-updated{font-size:11px;color:#b8d4f1}
 .live-scoreboard{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.55fr) minmax(0,1fr);
@@ -216,10 +218,10 @@ footer{
 <section id="liveSection" class="live-section">
   <div class="panel live-panel">
     <div class="live-topline">
-      <span class="live-status">ŽIVÉ SKÓRE</span>
+      <span id="liveStatus" class="live-status ready">PŘIPRAVENO</span>
       <span id="liveUpdated" class="live-updated">Kontroluji veřejný zápis…</span>
     </div>
-    <div id="liveContent" class="empty">Během utkání se zde zobrazí skóre z veřejného zápisu ČSH.</div>
+    <div id="liveContent"></div>
   </div>
 </section>
 
@@ -588,9 +590,22 @@ async function loadLive(){
     if(!response.ok) throw new Error("Živý zápis není dostupný.");
     const data=await response.json();
 
+    const status=document.getElementById("liveStatus");
     if(!data.match){
-      content.innerHTML='<div class="empty">Nyní není k dispozici žádný průběžný zápis utkání.</div>';
+      status.textContent="PŘIPRAVENO";
+      status.classList.add("ready");
+      content.innerHTML=
+        '<div class="live-scoreboard">'+
+          '<div class="live-side">TJ Cement Hranice</div>'+
+          '<div class="live-score">0 : 0</div>'+
+          '<div class="live-side">Soupeř</div>'+
+        '</div>'+
+        '<div class="live-clock">ČAS 00:00 · ČEKÁ NA ZAHÁJENÍ</div>'+
+        renderLiveExtras({})+
+        '<div class="live-note">Tabule je připravena. Skóre a čas se začnou měnit po zpřístupnění údajů z veřejného zápisu ČSH.</div>';
     }else{
+      status.textContent="ŽIVÉ SKÓRE";
+      status.classList.remove("ready");
       const m=data.match;
       content.innerHTML=
         '<div class="live-scoreboard">'+
