@@ -310,8 +310,20 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 
 @media (prefers-reduced-motion:reduce){.logo{animation:none;transform:none;will-change:auto}}
 
-/* 3D KLUBOVÉ LOGO – transparentní kovový znak */
-.logo{background:transparent!important;border:0!important;border-radius:50%!important;padding:0!important;object-fit:contain;box-shadow:0 16px 38px rgba(0,0,0,.42),0 0 28px rgba(49,157,255,.28)!important}
+/* PLASTICKÉ KLUBOVÉ LOGO – jemný reliéf bez 3D otáčení */
+.logo{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  object-fit:contain;
+  animation:none!important;
+  transform:none!important;
+  transform-style:flat!important;
+  will-change:auto!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.32));
+}
 </style>
 </head>
 <body>
