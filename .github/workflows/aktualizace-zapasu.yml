@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: aktualizace-zapasu
+  cancel-in-progress: false
+
 jobs:
   aktualizace:
     runs-on: ubuntu-latest
