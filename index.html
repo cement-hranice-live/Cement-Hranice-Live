@@ -426,7 +426,7 @@ function normalize(item){
       ?"starsi":"mladsi",
     detail:String(detail||""),
     venue:String(venue||""),
-    hasMatchDetail:/\/detail\/zapas\/[0-9a-f-]{36}(?:$|[?#])/i.test(String(detail||"")),
+    hasMatchDetail:/\/(?:zapas\/detail|detail\/zapas)\/[0-9a-f-]{36}(?:$|[?#])/i.test(String(detail||"")),
     score:score || (
       homeScore!=="" && awayScore!==""
         ?homeScore+" : "+awayScore
