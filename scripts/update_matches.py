@@ -256,11 +256,14 @@ def main():
 
         # Dočasná diagnostika: dohledání datové struktury klikacích řádků ČSH.
         if category == "Mladší žáci":
-            for team_name in ["TJ Cement Hranice", "SK Žeravice"]:
-                positions = [m.start() for m in re.finditer(re.escape(team_name), response.text, re.I)]
-                print("TEAM OCCURRENCES:", team_name, positions[-12:])
-                for pos in positions[-4:]:
-                    print("TEAM DATA CONTEXT:", response.text[max(0,pos-700):pos+1200])
+            payload_pos = response.text.find("window.__NUXT__=")
+            if payload_pos >= 0:
+                print("NUXT PAYLOAD TAIL:", response.text[-22000:])
+            for token in ["matchStart", "homeTeamName", "matchEntities", "competitionPart", "venue"]:
+                positions = [m.start() for m in re.finditer(re.escape(token), response.text, re.I)]
+                print("PAYLOAD TOKEN:", token, positions[-8:])
+                for pos in positions[-3:]:
+                    print("PAYLOAD TOKEN CONTEXT:", response.text[max(0,pos-450):pos+950])
             for script_tag in soup.find_all("script", src=True):
                 js_url = urljoin(BASE, script_tag.get("src", ""))
                 js_response = session.get(js_url, timeout=30)
