@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T11:02:46.612285+00:00",
+  "updatedAt": "2026-12-13T11:04:13.410797+00:00",
   "status": "success",
   "matches": [
     {
@@ -9,8 +9,8 @@
       "home": "HBC Olomouc 1966",
       "away": "TJ Cement Hranice",
       "score": "40:28",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Rožnov p. R",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/4a5ced2d-3661-4f39-8e4a-71b4749fc2c5"
     },
     {
       "category": "Starší žáci",
@@ -19,8 +19,8 @@
       "home": "TJ Rožnov p.R.",
       "away": "TJ Cement Hranice",
       "score": "32:22",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Rožnov p. R",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/07b07dc5-303b-425f-82b1-4e4973cb2793"
     },
     {
       "category": "Mladší žáci",
@@ -29,8 +29,8 @@
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
       "score": "17:28",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Kostelec na Hané",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/60d09c63-3637-4643-ac90-317f0d68b0b8"
     },
     {
       "category": "Mladší žáci",
@@ -39,8 +39,8 @@
       "home": "TJ Sokol Centrum Haná",
       "away": "TJ Cement Hranice",
       "score": "23:28",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Kostelec na Hané",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/5f7a9d8e-0d90-412c-8764-3d9d61a1565d"
     },
     {
       "category": "Starší žáci",
@@ -49,8 +49,8 @@
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
       "score": "38:23",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hala ZŠ Vítězná v Litovli",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/650966cb-8fd1-4801-8e18-aff4696962b7"
     },
     {
       "category": "Starší žáci",
@@ -59,8 +59,8 @@
       "home": "TJ Cement Hranice",
       "away": "SK Aktiv Olomouc",
       "score": "32:42",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hala ZŠ Vítězná v Litovli",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/b556489b-87a2-4899-952f-903945aaa195"
     },
     {
       "category": "Mladší žáci",
@@ -69,8 +69,8 @@
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
       "score": "25:30",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Velká Bystřice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/2d65f429-f035-4a97-8066-10bd4d3785c4"
     },
     {
       "category": "Mladší žáci",
@@ -79,8 +79,8 @@
       "home": "TJ Cement Hranice",
       "away": "Tatran Litovel",
       "score": "30:22",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Velká Bystřice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/3fa85dae-7724-4124-8975-17782573b369"
     },
     {
       "category": "Starší žáci",
@@ -89,8 +89,8 @@
       "home": "TJ Cement Hranice",
       "away": "Házená Velká Bystřice",
       "score": "20:37",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/de3f5f6c-04b9-4795-9106-e74f75e7e94c"
     },
     {
       "category": "Starší žáci",
@@ -99,8 +99,8 @@
       "home": "TJ Cement Hranice",
       "away": "HK Valaši Vsetín",
       "score": "53:22",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/f5b19196-9ae6-4c12-bd58-42b40e9f7589"
     },
     {
       "category": "Mladší žáci",
@@ -109,8 +109,8 @@
       "home": "TJ Cement Hranice",
       "away": "Házená Uničov",
       "score": "29:33",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/aec38a01-51c9-4c37-ac5d-321a30e1d5eb"
     },
     {
       "category": "Mladší žáci",
@@ -119,8 +119,8 @@
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
       "score": "34:18",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/cbb7f537-0ef4-478e-b14f-be43206d011a"
     },
     {
       "category": "Mladší žáci",
@@ -129,8 +129,8 @@
       "home": "TJ Cement Hranice",
       "away": "Horka n.M. / Aktiv Olomouc",
       "score": "42:9",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/72fd722c-32fe-4458-a6e1-4f0c964bb918"
     },
     {
       "category": "Starší žáci",
@@ -139,8 +139,8 @@
       "home": "TJ Sokol Centrum Haná",
       "away": "TJ Cement Hranice",
       "score": "35:23",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Městská sportovní hala Lipník",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/bebc38ae-997a-40c8-a26e-2f9677ab53d8"
     },
     {
       "category": "Starší žáci",
@@ -149,8 +149,8 @@
       "home": "TJ Sokol Osek n/B",
       "away": "TJ Cement Hranice",
       "score": "17:25",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Městská sportovní hala Lipník",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/c3fc9ce7-f50b-4b38-99fa-bac067e0b07f"
     },
     {
       "category": "Starší žáci",
@@ -159,8 +159,8 @@
       "home": "TJ Cement Hranice",
       "away": "Fatra-Slavia Napajedla",
       "score": "28:33",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/f50082a0-423c-4096-ae30-c4dd8e179971"
     },
     {
       "category": "Starší žáci",
@@ -169,8 +169,8 @@
       "home": "TJ Cement Hranice",
       "away": "SK Žeravice",
       "score": "28:38",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/9abdf45d-72af-436a-aa82-5663852e5027"
     },
     {
       "category": "Mladší žáci",
@@ -179,8 +179,8 @@
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
       "score": "21:30",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Žeravice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/40e710e5-16db-4f48-a9df-adccf0317065"
     },
     {
       "category": "Mladší žáci",
@@ -189,8 +189,8 @@
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
       "score": "31:29",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Žeravice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/0dfc1cb7-db0c-4cf8-ac3f-25835c91dc40"
     },
     {
       "category": "Starší žáci",
@@ -199,8 +199,8 @@
       "home": "TJ Slovácká Slavia Uh.Hradiště",
       "away": "TJ Cement Hranice",
       "score": "32:35",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Sportovní hala Spytihněv",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/6e08e213-b50a-46d7-ae64-e141d80e39a5"
     },
     {
       "category": "Mladší žáci",
@@ -209,8 +209,8 @@
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hala ZŠ Vítězná v Litovli",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/69a5cbaa-dd95-4fc4-a123-db6f826226b7"
     },
     {
       "category": "Mladší žáci",
@@ -219,8 +219,8 @@
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hala ZŠ Vítězná v Litovli",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/c8d5e9cb-09cf-4481-87d6-52806fd7e8d3"
     },
     {
       "category": "Starší žáci",
@@ -229,8 +229,8 @@
       "home": "TJ Rožnov p.R.",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "hala Žeravice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/35f116ce-6fa2-4baa-905e-06dfb8301397"
     },
     {
       "category": "Starší žáci",
@@ -239,8 +239,8 @@
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "hala Žeravice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/888f3abe-0e36-454f-bda6-51d87701a96e"
     },
     {
       "category": "Starší žáci",
@@ -249,8 +249,8 @@
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/89805a32-bf9c-49a0-bb0f-d3584cb9659e"
     },
     {
       "category": "Starší žáci",
@@ -259,8 +259,8 @@
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/dfeea9a3-59b5-489a-b877-6dda5b263b19"
     },
     {
       "category": "Mladší žáci",
@@ -269,8 +269,8 @@
       "home": "Házená Uničov",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Uničov",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/ba6753ba-2d13-4008-aa22-8c3a045c8035"
     },
     {
       "category": "Mladší žáci",
@@ -279,8 +279,8 @@
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala Uničov",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/47123922-d368-451b-956a-98fbc775e9d6"
     },
     {
       "category": "Starší žáci",
@@ -289,8 +289,8 @@
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hala ZŠ Vítězná v Litovli",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/f7aae934-a3b5-4196-9379-a43f7c4ed348"
     },
     {
       "category": "Starší žáci",
@@ -299,8 +299,8 @@
       "home": "TJ Cement Hranice",
       "away": "Fatra-Slavia Napajedla",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hala ZŠ Vítězná v Litovli",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/d02fa13b-56a1-4202-a6f0-eb48b10021cf"
     },
     {
       "category": "Mladší žáci",
@@ -309,8 +309,8 @@
       "home": "TJ Cement Hranice",
       "away": "Horka n.M. / Aktiv Olomouc",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4bcb940e-5140-47df-8e49-932de1489221"
     },
     {
       "category": "Starší žáci",
@@ -319,8 +319,8 @@
       "home": "TJ Cement Hranice",
       "away": "SK Aktiv Olomouc",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/aa49efcb-4f18-47e6-abe5-4220b2354e37"
     },
     {
       "category": "Starší žáci",
@@ -329,8 +329,8 @@
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Osek n/B",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/7ef2752b-0bde-4721-b64f-ba1ad06a7a40"
     },
     {
       "category": "Mladší žáci",
@@ -339,8 +339,8 @@
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/8791bb47-5445-4fd0-86c7-25a63f7f50bc"
     },
     {
       "category": "Mladší žáci",
@@ -349,8 +349,8 @@
       "home": "TJ Cement Hranice",
       "away": "SK Žeravice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/8c24c887-2b88-4a60-9fee-561a9585bbe3"
     },
     {
       "category": "Mladší žáci",
@@ -359,8 +359,8 @@
       "home": "TJ Cement Hranice",
       "away": "Tatran Litovel",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/3f83b1d4-25cc-4147-9db4-bfb341d9f7d7"
     },
     {
       "category": "Mladší žáci",
@@ -369,8 +369,8 @@
       "home": "TJ Cement Hranice",
       "away": "Házená Velká Bystřice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Hranice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/f3cb4925-2dad-47dd-b102-bcd400999739"
     },
     {
       "category": "Starší žáci",
@@ -379,8 +379,8 @@
       "home": "TJ Slovácká Slavia Uh.Hradiště",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "hala Uherské Hradiště",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/42b34046-d883-4121-8659-21004db7f925"
     },
     {
       "category": "Mladší žáci",
@@ -389,8 +389,8 @@
       "home": "HBC Olomouc 1966",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala DHK Zora Olomouc",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4faa243b-bd19-4456-aeba-84a83f9c790f"
     },
     {
       "category": "Mladší žáci",
@@ -399,8 +399,8 @@
       "home": "Házená Uničov",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "hala DHK Zora Olomouc",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4dd29e3b-8b8d-486a-af5f-cf5d6a23a6ad"
     },
     {
       "category": "Starší žáci",
@@ -409,8 +409,8 @@
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "hala Velká Bystřice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/811ad160-5201-4631-9550-8f0facf2b71a"
     },
     {
       "category": "Starší žáci",
@@ -419,8 +419,8 @@
       "home": "TJ Cement Hranice",
       "away": "HK Valaši Vsetín",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-starsi"
+      "venue": "hala Velká Bystřice",
+      "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/15eb394b-d875-41c1-a552-cafb65b4f78e"
     },
     {
       "category": "Mladší žáci",
@@ -429,8 +429,8 @@
       "home": "Horka n.M. / Aktiv Olomouc",
       "away": "TJ Cement Hranice",
       "score": "",
-      "venue": "",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci"
+      "venue": "Sokolka Horka nad Moravou",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/139daa25-925d-4b54-a594-44509754e6d6"
     }
   ]
 }
