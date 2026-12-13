@@ -80,9 +80,20 @@ h2{font-size:20px;margin:0}
   border-radius:15px;overflow:hidden;min-height:94px;background:rgba(2,17,39,.45)
 }
 .live-side{
-  min-width:0;display:flex;align-items:center;justify-content:center;padding:16px 12px;
-  font-size:clamp(15px,2.8vw,22px);font-weight:900;overflow-wrap:anywhere;text-shadow:0 2px 8px rgba(0,0,0,.35)
+  min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12px 8px;font-size:clamp(15px,2.8vw,22px);font-weight:900;
+  overflow-wrap:anywhere;text-shadow:0 2px 8px rgba(0,0,0,.35)
 }
+.live-team-name{display:block;overflow-wrap:anywhere}
+.live-timeouts{display:flex;justify-content:center;gap:7px;margin-top:8px}
+.live-timeout-dot{width:9px;height:9px;border-radius:50%;background:#35516f;border:1px solid #8eabc9}
+.live-timeout-dot.used{background:#35e783;border-color:#35e783;box-shadow:0 0 7px rgba(53,231,131,.55)}
+.live-penalties{display:grid;gap:4px;width:100%;margin-top:7px}
+.live-penalty{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;font-size:11px;line-height:1.3;color:#d9ecff;text-shadow:none}
+.live-penalty-clock{font-weight:900;color:#ffd36b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.live-penalty-player{overflow-wrap:anywhere}
+.live-scoreboard .live-side:first-child{border-right:1px solid rgba(117,190,255,.18)}
+.live-scoreboard .live-side:last-child{border-left:1px solid rgba(117,190,255,.18)}
 .live-score{
   display:flex;align-items:center;justify-content:center;padding:10px 12px;
   background:linear-gradient(180deg,#1979d2,#0b3672);font-size:clamp(38px,6.4vw,56px);
@@ -91,13 +102,7 @@ h2{font-size:20px;margin:0}
   text-shadow:0 3px 12px rgba(0,0,0,.35)
 }
 .live-clock{text-align:center;color:#e5f3ff;font-weight:800;font-size:13px;margin-top:11px}
-.live-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.live-extra{padding:11px 13px;border:1px solid rgba(117,190,255,.3);border-radius:12px;background:rgba(2,17,39,.48);text-align:left}
-.live-extra h3{margin:0 0 7px;font-size:12px;letter-spacing:.5px;color:#b9dcff}
-.live-extra-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(132,190,255,.13);font-size:12px}
-.live-extra-empty{color:#9db9d8;font-size:12px}
-.live-extra-time{font-weight:900;color:#fff;white-space:nowrap}
-@media(max-width:520px){.live-extras{grid-template-columns:1fr}}
+
 
 .live-note{text-align:center;color:#b8d4f1;font-size:11px;margin-top:5px}
 .live-note a{font-weight:700;text-decoration:none}
@@ -178,7 +183,9 @@ footer{
   section{margin-top:19px}
   .live-panel{padding:13px 10px}
   .live-scoreboard{grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);min-height:76px}
-  .live-side{font-size:12px;padding:10px 5px}
+  .live-side{font-size:12px;padding:8px 4px}
+  .live-timeout-dot{width:8px;height:8px}
+  .live-penalty{font-size:10px}
   .live-score{font-size:30px;padding:7px 4px}
   .live-status{font-size:12px;padding:7px 12px}
   .live-updated{font-size:10px}
@@ -550,32 +557,49 @@ function renderResults(){
     :'<div class="panel empty">Pro tuto kategorii zatím nejsou dostupné výsledky.</div>';
 }
 
-function renderLiveExtras(m){
-  const penalties=Array.isArray(m.penalties)?m.penalties:[];
+const penaltyStarts=new Map();
+
+function teamMatches(value,team){
+  return String(value||"").trim().toLocaleLowerCase("cs-CZ")===
+    String(team||"").trim().toLocaleLowerCase("cs-CZ");
+}
+
+function renderLiveTeam(m,team){
   const timeouts=Array.isArray(m.timeouts)?m.timeouts:[];
-  const penaltyRows=penalties.length
-    ?penalties.map(p=>{
-      const team=escapeHTML(p.team||"");
-      const player=escapeHTML(p.player||p.number||"");
-      const time=escapeHTML(p.time||"");
-      const duration=escapeHTML(p.duration||p.minutes||"2 min");
-      const label=[team,player?("hráč "+player):""].filter(Boolean).join(" · ")||"Vyloučení";
-      return '<div class="live-extra-row"><span>'+label+'</span><span class="live-extra-time">'+
-        [duration,time].filter(Boolean).join(" · ")+'</span></div>';
-    }).join("")
-    :'<div class="live-extra-empty">Zatím bez zaznamenaného trestu</div>';
-  const timeoutRows=timeouts.length
-    ?timeouts.map(t=>{
-      const team=escapeHTML(t.team||"");
-      const time=escapeHTML(t.time||"");
-      return '<div class="live-extra-row"><span>'+ (team||"Oddechový čas")+
-        '</span><span class="live-extra-time">'+time+'</span></div>';
-    }).join("")
-    :'<div class="live-extra-empty">Zatím bez oddechového času</div>';
-  return '<div class="live-extras">'+
-    '<div class="live-extra"><h3>VYLOUČENÍ / TRESTY</h3>'+penaltyRows+'</div>'+
-    '<div class="live-extra"><h3>ODDECHOVÉ ČASY</h3>'+timeoutRows+'</div>'+
-    '</div>';
+  const penalties=Array.isArray(m.penalties)?m.penalties:[];
+  const used=timeouts.filter(t=>teamMatches(t.team,team)).length;
+  const dots=[0,1,2].map(i=>
+    '<span class="live-timeout-dot'+(i<used?' used':'')+'"></span>'
+  ).join("");
+  const teamPenalties=penalties.filter(p=>teamMatches(p.team,team));
+  const rows=teamPenalties.map((p,index)=>{
+    const player=p.player||p.number||"Vyloučení";
+    const key=String(p.id||[p.team,player,p.startedAt||p.startTimestamp||p.time||index].join("|"));
+    let started=Number(p.startedAt||p.startTimestamp||0);
+    if(started && started<1000000000000) started*=1000;
+    if(!started || !Number.isFinite(started)) {
+      if(!penaltyStarts.has(key)) penaltyStarts.set(key,Date.now());
+      started=penaltyStarts.get(key);
+    }
+    const duration=Math.max(1,Number(p.durationSeconds||p.duration||p.minutes*60||120));
+    return '<div class="live-penalty"><span class="live-penalty-player">'+
+      escapeHTML(player)+'</span><span class="live-penalty-clock" data-start="'+started+
+      '" data-duration="'+duration+'">02:00</span></div>';
+  }).join("");
+  return '<div class="live-side"><span class="live-team-name">'+escapeHTML(team||"")+
+    '</span><div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+dots+
+    '</div>'+(rows?'<div class="live-penalties">'+rows+'</div>':'')+'</div>';
+}
+
+function updatePenaltyClocks(){
+  document.querySelectorAll(".live-penalty-clock").forEach(el=>{
+    const start=Number(el.dataset.start);
+    const duration=Number(el.dataset.duration)||120;
+    const remaining=Math.max(0,duration-Math.floor((Date.now()-start)/1000));
+    const minutes=Math.floor(remaining/60);
+    const seconds=remaining%60;
+    el.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+  });
 }
 
 async function loadLive(){
@@ -596,12 +620,11 @@ async function loadLive(){
       status.classList.add("ready");
       content.innerHTML=
         '<div class="live-scoreboard">'+
-          '<div class="live-side">TJ Cement Hranice</div>'+
+          renderLiveTeam({},"TJ Cement Hranice")+
           '<div class="live-score">0 : 0</div>'+
-          '<div class="live-side">Soupeř</div>'+
+          renderLiveTeam({},"Soupeř")+
         '</div>'+
         '<div class="live-clock">ČAS 00:00 · ČEKÁ NA ZAHÁJENÍ</div>'+
-        renderLiveExtras({})+
         '<div class="live-note">Tabule je připravena. Skóre a čas se začnou měnit po zpřístupnění údajů z veřejného zápisu ČSH.</div>';
     }else{
       status.textContent="ŽIVÉ SKÓRE";
@@ -609,11 +632,10 @@ async function loadLive(){
       const m=data.match;
       content.innerHTML=
         '<div class="live-scoreboard">'+
-          '<div class="live-side">'+escapeHTML(m.home||"")+'</div>'+
+          renderLiveTeam(m,m.home)+
           '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
-          '<div class="live-side">'+escapeHTML(m.away||"")+'</div>'+
+          renderLiveTeam(m,m.away)+
         '</div>'+
-        renderLiveExtras(m)+
         '<div class="live-clock">'+
           (m.lastEventTime
             ?"Poslední zaznamenaná událost: "+escapeHTML(m.lastEventTime)
@@ -711,6 +733,7 @@ document.querySelectorAll("#resultsFilters .filter").forEach(button=>{
 
 loadMatches();
 loadLive();
+setInterval(updatePenaltyClocks,1000);
 
 setInterval(loadMatches,5*60*1000);
 setInterval(loadLive,30*1000);
