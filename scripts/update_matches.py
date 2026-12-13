@@ -286,6 +286,10 @@ def main():
                     response.text
                 )
                 print("UUID NA STRÁNCE:", uuids[:40])
+                print("KONTEXT PRVNÍCH UUID:")
+                for uid in list(dict.fromkeys(uuids))[:12]:
+                    pos = response.text.find(uid)
+                    print("UUID KONTEXT:", uid, response.text[max(0, pos-500):pos+700])
                 print("ODKAZY V OKOLÍ:")
                 for link in row.parent.find_all("a", href=True)[:80]:
                     print("LINK:", link.get("href"), link.get_text(" ", strip=True)[:120])
