@@ -99,13 +99,13 @@ process.stdout.write(JSON.stringify(matches));
 
 def display_venue(value):
     """Zkrátí pouze oficiální název sportoviště; nic neodhaduje."""
-    value = re.sub(r"\\s+", " ", str(value or "")).strip(" ,.")
+    value = re.sub(r"\s+", " ", str(value or "")).strip(" ,.")
     if not value:
         return ""
     if "," in value:
         return value.split(",")[-1].strip(" ,.")
     value = re.sub(
-        r"^(?:městská\\s+)?sportovní\\s+hala\\s+|^(?:městská\\s+)?hala\\s+|^hala\\s+",
+        r"^(?:městská\s+)?sportovní\s+hala\s+|^(?:městská\s+)?hala\s+|^hala\s+",
         "",
         value,
         flags=re.IGNORECASE
@@ -309,10 +309,10 @@ def main():
 
         for item in nuxt_matches:
             home = re.sub(
-                r"\\s+", " ", str(item.get("homeTeamName", "")).strip()
+                r"\s+", " ", str(item.get("homeTeamName", "")).strip()
             )
             away = re.sub(
-                r"\\s+", " ", str(item.get("guestTeamName", "")).strip()
+                r"\s+", " ", str(item.get("guestTeamName", "")).strip()
             )
 
             if "cement" not in (home + " " + away).lower():
