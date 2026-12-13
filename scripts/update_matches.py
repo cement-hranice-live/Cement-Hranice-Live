@@ -158,29 +158,48 @@ def get_match(row, category, source_url, match_id=None):
     if score == "0:0" and match_date >= date.today():
         score = ""
 
-    # Detail utkání smíme převzít pouze z odkazu přímo uvnitř
-    # konkrétního řádku. Nepřiřazujeme ID podle pořadí řádků:
-    # pořadí hydratovaných ID se může lišit od pořadí tabulky.
+    # Detail utkání smíme převzít pouze z dat uvnitř konkrétního řádku.
+    # Prohledáme i vnořené prvky, protože web může ukládat odkaz/ID
+    # do data atributu nebo onclick místo běžného <a href>.
+    # Nikdy nepřiřazujeme ID podle pořadí zápasů v tabulce.
     detail = source_url
+    uuid_pattern = (
+        r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+        r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12})"
+    )
 
-    for link in row.find_all("a", href=True):
-        href = link["href"]
-        if re.search(r"/detail/zapas/[0-9a-fA-F-]{36}(?:$|[?#])", href):
-            detail = urljoin(BASE, href)
+    row_elements = [row] + row.find_all(True)
+
+    for element in row_elements:
+        for attr_name, attr_value in element.attrs.items():
+            values = attr_value if isinstance(attr_value, list) else [attr_value]
+
+            for value in values:
+                value = str(value)
+
+                # Přímý odkaz na detail zápasu má nejvyšší prioritu.
+                detail_match = re.search(
+                    r"(/detail/zapas/" + uuid_pattern + r"(?:$|[?#]))",
+                    value
+                )
+                if detail_match:
+                    detail = urljoin(BASE, detail_match.group(1))
+                    break
+
+                # ID v datovém atributu přijmeme jen tehdy, když název
+                # atributu jasně odkazuje na utkání/zápas.
+                if re.search(r"(match|zapas|utkani)", attr_name, re.IGNORECASE):
+                    id_match = re.fullmatch(uuid_pattern, value.strip())
+                    if id_match:
+                        detail = (
+                            f"{source_url.rstrip('/')}/detail/zapas/{id_match.group(1)}"
+                        )
+                        break
+
+            if detail != source_url:
+                break
+        if detail != source_url:
             break
-
-    if detail == source_url:
-        # Některé verze tabulky mají ID přímo v atributech řádku.
-        row_attrs = " ".join(str(value) for value in row.attrs.values())
-        row_match = re.search(
-            r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
-            r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
-            row_attrs
-        )
-        if row_match:
-            detail = (
-                f"{source_url.rstrip('/')}/detail/zapas/{row_match.group(1)}"
-            )
 
     return {
         "category": category,
