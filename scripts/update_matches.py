@@ -67,7 +67,7 @@ def parse_date(text):
 def extract_nuxt_matches(html):
     """Vrátí oficiální seznam utkání ze serializovaných dat stránky ČSH."""
     payload = re.search(
-        r"window\\.__NUXT__\\s*=\\s*(.*?)</script>",
+        r"window\.__NUXT__\s*=\s*(.*?)</script>",
         html,
         re.DOTALL
     )
