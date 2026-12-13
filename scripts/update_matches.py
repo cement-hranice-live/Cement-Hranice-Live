@@ -280,7 +280,7 @@ try {
  process.stdout.write(JSON.stringify({topKeys:Object.keys(data||{}),hits:hits.slice(0,12)}));
 } catch(e) { process.stdout.write('ERROR:' + e.stack); process.exitCode=2; }
 """
-            result = subprocess.run(["node","-e",node_code],input=expression,text=True,capture_output=True,timeout=12)
+                result = subprocess.run(["node","-e",node_code],input=expression,text=True,capture_output=True,timeout=12)
                 print("NUXT NODE RETURN:", result.returncode)
                 print("NUXT NODE OUTPUT:", result.stdout[:10000])
                 print("NUXT NODE ERROR:", result.stderr[:2000])
