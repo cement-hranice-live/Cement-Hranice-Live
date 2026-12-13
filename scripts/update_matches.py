@@ -290,6 +290,12 @@ def main():
                 for uid in list(dict.fromkeys(uuids))[:12]:
                     pos = response.text.find(uid)
                     print("UUID KONTEXT:", uid, response.text[max(0, pos-500):pos+700])
+                print("SCRIPT SOURCES:", [tag.get("src") for tag in soup.find_all("script") if tag.get("src")])
+                for token in ["__NUXT__", "matchId", "match_id", "matches", "zapas", "utkani", "competitionMatches", "matchUuid"]:
+                    positions = [m.start() for m in re.finditer(re.escape(token), response.text, re.I)]
+                    print("TOKEN", token, "COUNT", len(positions))
+                    for pos in positions[:4]:
+                        print("TOKEN CONTEXT:", response.text[max(0,pos-250):pos+500])
                 print("ODKAZY V OKOLÍ:")
                 for link in row.parent.find_all("a", href=True)[:80]:
                     print("LINK:", link.get("href"), link.get_text(" ", strip=True)[:120])
