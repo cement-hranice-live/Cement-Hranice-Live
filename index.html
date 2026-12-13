@@ -98,11 +98,13 @@ h2{font-size:20px;margin:0}
 .live-penalty-player{overflow-wrap:anywhere}
 .live-timeouts{align-items:center}
 .live-timeout-icon{font-size:15px;line-height:1;margin-right:2px;color:#d9eaff}
-.live-penalties-area{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.live-penalty-group{min-width:0;padding:8px 10px;border:1px solid rgba(255,70,83,.75);border-radius:10px;background:rgba(3,20,43,.62);text-align:center}
-.live-penalty-heading{font-size:11px;font-weight:900;letter-spacing:.35px;color:#ffd9dd;margin-bottom:5px}
-.live-penalty-group .live-penalties{margin-top:0}
-.live-penalty-empty{color:#9fb9d5;font-size:12px}
+.live-penalties-area{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px;padding:6px 7px;border:1px solid rgba(255,70,83,.7);border-radius:9px;background:rgba(3,20,43,.42)}
+.live-penalties-title{grid-column:1/-1;text-align:center;font-size:10px;font-weight:900;letter-spacing:.7px;color:#ffd9dd;line-height:1.15}
+.live-penalty-group{min-width:0;padding:3px 4px;border-radius:6px;background:rgba(3,20,43,.3);text-align:center}
+.live-penalty-group .live-penalties{margin-top:0;gap:3px}
+.live-penalty{gap:4px;font-size:9px;line-height:1.15;padding:2px 4px;border-radius:4px}
+.live-penalty-empty{color:#9fb9d5;font-size:9px}
+@media(max-width:640px){.live-penalties-area{gap:4px;margin-top:5px;padding:4px}.live-penalties-title{font-size:9px}.live-penalty{font-size:8px;padding:2px 3px}.live-penalty-empty{font-size:8px}}
 .live-scoreboard .live-side:first-child{border-right:1px solid rgba(117,190,255,.18)}
 .live-scoreboard .live-side:last-child{border-left:1px solid rgba(117,190,255,.18)}
 .live-clock{text-align:center;color:#e5f3ff;font-weight:800;font-size:13px;margin-top:11px}
@@ -603,11 +605,11 @@ function renderLivePenalties(m){
         escapeHTML(player)+'</span><span class="live-penalty-clock" data-start="'+started+
         '" data-duration="'+duration+'">02:00</span></div>';
     }).join("");
-    return '<div class="live-penalty-group"><div class="live-penalty-heading">'+
-      escapeHTML(team)+'</div><div class="live-penalties">'+
-      (rows||'<div class="live-penalty-empty">Bez trestu</div>')+'</div></div>';
+    return '<div class="live-penalty-group"><div class="live-penalties">'+
+      (rows||'<div class="live-penalty-empty">—</div>')+'</div></div>';
   }
-  return '<div class="live-penalties-area" aria-label="Tresty hráčů">'+group(home)+group(away)+'</div>';
+  return '<div class="live-penalties-area" aria-label="Vyloučení hráčů">'+
+    '<div class="live-penalties-title">VYLOUČENÍ</div>'+group(home)+group(away)+'</div>';
 }
 
 function updatePenaltyClocks(){
