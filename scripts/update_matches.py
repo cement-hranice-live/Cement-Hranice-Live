@@ -264,11 +264,31 @@ def main():
 
         found = []
 
+        diagnostic_done = False
         for row_index, row in enumerate(rows):
             if "cement" not in row.get_text(
                 " ", strip=True
             ).lower():
                 continue
+
+            if not diagnostic_done:
+                diagnostic_done = True
+                print("\\nDIAGNOSTIKA ČSH – první řádek Cementu")
+                print("ŘÁDEK:", str(row)[:5000])
+                parent = row.parent
+                for level in range(1, 4):
+                    if parent is None:
+                        break
+                    print(f"RODIČ {level} ({parent.name}):", str(parent)[:7000])
+                    parent = parent.parent
+                uuids = re.findall(
+                    r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                    response.text
+                )
+                print("UUID NA STRÁNCE:", uuids[:40])
+                print("ODKAZY V OKOLÍ:")
+                for link in row.parent.find_all("a", href=True)[:80]:
+                    print("LINK:", link.get("href"), link.get_text(" ", strip=True)[:120])
 
             try:
                 match = get_match(row, category, url)
