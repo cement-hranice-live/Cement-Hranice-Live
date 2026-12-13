@@ -60,7 +60,7 @@ def parse_date(text):
     return result
 
 
-def get_match(row, category, source_url):
+def get_match(row, category, source_url, match_id=None):
     cells = [
         cell.get_text(" ", strip=True)
         for cell in row.find_all("td")
@@ -158,16 +158,19 @@ def get_match(row, category, source_url):
     if score == "0:0" and match_date >= date.today():
         score = ""
 
-    detail = source_url
+    detail = (
+        f"{source_url.rstrip('/')}/detail/zapas/{match_id}"
+        if match_id else source_url
+    )
 
-    for link in row.find_all("a", href=True):
-        href = link["href"]
-
-        if any(word in href.lower() for word in (
-            "utkani", "zapas", "zápas", "match"
-        )):
-            detail = urljoin(BASE, href)
-            break
+    if not match_id:
+        for link in row.find_all("a", href=True):
+            href = link["href"]
+            if any(word in href.lower() for word in (
+                "utkani", "zapas", "zápas", "match"
+            )):
+                detail = urljoin(BASE, href)
+                break
 
     return {
         "category": category,
@@ -207,76 +210,26 @@ def main():
 
         found = []
 
-        # Diagnostic output for public match identifiers and detail links.
-        diagnostic_rows = [
-            row for row in rows
-            if "cement" in row.get_text(" ", strip=True).lower()
-        ][:4]
-        for diagnostic_row in diagnostic_rows:
-            print("DIAGNOSTIC ROW:", diagnostic_row.get_text(" ", strip=True))
-            print("ROW ATTRS:", diagnostic_row.attrs)
-            for element in diagnostic_row.find_all(True):
-                attrs = {
-                    key: value for key, value in element.attrs.items()
-                    if key == "href" or key == "onclick" or key == "id"
-                    or key == "class" or key.startswith("data-")
-                }
-                if attrs:
-                    print("ELEMENT ATTRS:", attrs)
-            print("ROW HTML:", str(diagnostic_row)[:7000])
-
-        uuids = re.findall(
-            r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
-            r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-            response.text
-        )
-        unique_uuids = list(dict.fromkeys(uuids))
-        print("UUIDS IN PAGE:", unique_uuids[:40])
+        # Match IDs are embedded in the public Nuxt page data in the same
+        # order as the rendered match rows. Fail safely if the structure changes.
         match_ids = re.findall(
             r'id:"([0-9a-fA-F-]{36})",competitionCode',
             response.text
         )
-        print("MATCH ROWS / EMBEDDED MATCH IDS:", len(rows), len(match_ids))
-        print("FIRST MATCH IDS:", match_ids[:8])
-        if match_ids:
-            test_detail = (
-                f"{BASE}/souteze/muzi/{url.rsplit('/',1)[-1]}"
-                f"/detail/zapas/{match_ids[0]}"
+        if len(match_ids) != len(rows):
+            raise RuntimeError(
+                f"Nesouhlasí počet řádků a ID utkání pro {category}: "
+                f"{len(rows)} řádků, {len(match_ids)} ID."
             )
-            detail_response = session.get(test_detail, timeout=30)
-            print("TEST DETAIL URL:", test_detail,
-                  "STATUS:", detail_response.status_code,
-                  "FINAL:", detail_response.url)
-        for script_tag in soup.find_all("script", src=True):
-            print("PAGE SCRIPT SRC:", script_tag.get("src"))
-        for match_id in unique_uuids:
-            if match_id in ("b556489b-87a2-4899-952f-903945aaa195",
-                            "07b07dc5-303b-425f-82b1-4e4973cb2793"):
-                position = response.text.find(match_id)
-                print("KNOWN MATCH UUID CONTEXT:",
-                      response.text[max(0, position-900):position+900])
 
-        for script_tag in soup.find_all("script", src=True):
-            src = script_tag.get("src", "")
-            if "pages/souteze" in src:
-                js_response = session.get(urljoin(BASE, src), timeout=30)
-                js_text = js_response.text
-                print("MATCH PAGE JS LENGTH:", len(js_text))
-                for token in ("getMatchDetailLink", "detail/zapas", "zapas/detail",
-                              "matchId", "match_id", "match.id", "match_uuid"):
-                    pos = js_text.lower().find(token.lower())
-                    if pos >= 0:
-                        print("JS TOKEN CONTEXT", token,
-                              js_text[max(0,pos-350):pos+650])
-
-        for row in rows:
+        for row_index, row in enumerate(rows):
             if "cement" not in row.get_text(
                 " ", strip=True
             ).lower():
                 continue
 
             try:
-                match = get_match(row, category, url)
+                match = get_match(row, category, url, match_ids[row_index])
 
                 if match:
                     found.append(match)
