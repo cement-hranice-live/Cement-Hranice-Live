@@ -49,11 +49,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp matches.json /tmp/cement-matches.json
+          cp live.json /tmp/cement-live.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/cement-matches.json matches.json
+          cp /tmp/cement-live.json live.json
           git add matches.json live.json
           if git diff --cached --quiet; then
             echo "Žádné změny."
           else
             git commit -m "Automatická aktualizace zápasů"
-            git pull --rebase origin main
-            git push
+            git push origin HEAD:main
           fi
