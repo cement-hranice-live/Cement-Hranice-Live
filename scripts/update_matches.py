@@ -98,6 +98,63 @@ process.stdout.write(JSON.stringify(matches));
 
 
 
+def find_team_logo(item, side, team_name):
+    """Najde URL loga, pokud je obsažena ve veřejných datech ČSH."""
+    side_keys = {
+        "home": ("homelogo", "home_logo", "hometeamlogo", "hometeamimage"),
+        "away": ("awaylogo", "away_logo", "guestteamlogo", "guestteamimage")
+    }[side]
+    name_keys = {"name", "teamname", "clubname", "shortname", "hometeamname", "guestteamname"}
+    logo_keys = re.compile(r"(logo|crest|emblem|badge|team.?image|club.?image)", re.I)
+    wanted = re.sub(r"\\s+", " ", str(team_name or "")).strip().casefold()
+
+    def valid(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if logo_keys.search(str(key)):
+                    found = valid(child)
+                    if found:
+                        return found
+        elif isinstance(value, str):
+            value = value.strip()
+            if value.startswith(("https://", "http://", "/")) and not re.search(
+                r"default-team-picture|placeholder|no-image", value, re.I
+            ):
+                return urljoin(BASE, value)
+        return ""
+
+    def walk(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if str(key).casefold() in side_keys:
+                    found = valid(value)
+                    if found:
+                        return found
+            names = [
+                str(value).strip().casefold()
+                for key, value in node.items()
+                if str(key).casefold() in name_keys and isinstance(value, (str, int))
+            ]
+            if wanted and wanted in names:
+                for key, value in node.items():
+                    if logo_keys.search(str(key)):
+                        found = valid(value)
+                        if found:
+                            return found
+            for value in node.values():
+                found = walk(value)
+                if found:
+                    return found
+        elif isinstance(node, list):
+            for value in node:
+                found = walk(value)
+                if found:
+                    return found
+        return ""
+
+    return walk(item)
+
+
 def display_venue(value):
     """Zkrátí oficiální název sportoviště na lokalitu, pokud ji lze určit."""
     value = re.sub(r"\s+", " ", str(value or "")).strip(" ,.")
@@ -365,6 +422,8 @@ def main():
                 "time": match_time,
                 "home": home,
                 "away": away,
+                "homeLogo": find_team_logo(item, "home", home),
+                "awayLogo": find_team_logo(item, "away", away),
                 "score": score,
                 "venue": venue,
                 "url": detail_url
