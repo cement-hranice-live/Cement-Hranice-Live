@@ -107,7 +107,7 @@ TEAM_LOGOS = {
     "tj rožnov p. r.": "assets/logos/club-logos-sprite.jpg",
     "tatran litovel": "assets/logos/club-logos-sprite.jpg",
     "fatra-slavia napajedla": "assets/logos/club-logos-sprite.jpg",
-    "házená uničov": "assets/logos/club-logos-sprite.jpg",
+    "házená uničov": "https://0bd6f5133b.cbaul-cdnwnd.com/2b523b0d364cfe94c2b88f66e5b7e851/200000564-5bbac5bbaf/hl.JPG?ph=0bd6f5133b",
     "házená velká bystřice": "assets/logos/club-logos-sprite.jpg",
     "tj sokol osek n/b": "assets/logos/club-logos-sprite.jpg",
     "tj cement hranice": "assets/logos/club-logos-sprite.jpg",
