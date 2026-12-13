@@ -54,5 +54,6 @@ jobs:
             echo "Žádné změny."
           else
             git commit -m "Automatická aktualizace zápasů"
+            git pull --rebase origin main
             git push
           fi
