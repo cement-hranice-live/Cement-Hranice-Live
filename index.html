@@ -172,6 +172,44 @@ h2{
   font-weight:bold
 }
 
+.live-panel{
+  border-top:4px solid var(--green)
+}
+
+.live-status{
+  display:inline-block;
+  background:rgba(22,163,74,.18);
+  color:#9ce7b0;
+  border:1px solid rgba(22,163,74,.45);
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px
+}
+
+.live-score{
+  font-size:clamp(34px,8vw,48px);
+  font-weight:800;
+  text-align:center;
+  letter-spacing:1px;
+  margin:12px 0 2px
+}
+
+.live-clock{
+  text-align:center;
+  color:#d5e5f7;
+  font-weight:bold;
+  margin-top:5px
+}
+
+.live-note{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  margin-top:10px
+}
+
 .video{
   padding:0;
   overflow:hidden;
@@ -349,6 +387,16 @@ footer{
   </div>
 </header>
 
+<section id="liveSection">
+  <div class="section-head">
+    <h2>Živé skóre</h2>
+    <span id="liveUpdated" class="sub">Kontroluji veřejný zápis…</span>
+  </div>
+  <div class="panel live-panel">
+    <div id="liveContent" class="empty">Během utkání se zde zobrazí skóre z veřejného zápisu ČSH.</div>
+  </div>
+</section>
+
 <section>
   <div class="section-head">
     <h2>Nejbližší utkání</h2>
@@ -421,6 +469,7 @@ footer{
 
 <script>
 const DATA_URL="matches.json";
+const LIVE_URL="live.json";
 
 let allMatches=[];
 let activeFilter="vse";
@@ -660,6 +709,50 @@ function render(){
     :'<div class="panel empty">Pro tuto kategorii nejsou žádná další utkání.</div>';
 }
 
+async function loadLive(){
+  const updated=document.getElementById("liveUpdated");
+  const content=document.getElementById("liveContent");
+
+  try{
+    const response=await fetch(
+      LIVE_URL+"?v="+Date.now(),
+      {cache:"no-store"}
+    );
+    if(!response.ok) throw new Error("Živý zápis není dostupný.");
+    const data=await response.json();
+
+    if(!data.match){
+      content.innerHTML='<div class="empty">Nyní není k dispozici žádný průběžný zápis utkání.</div>';
+    }else{
+      const m=data.match;
+      content.innerHTML=
+        '<div class="live-status">VEŘEJNÝ ZÁPIS ČSH</div>'+
+        '<div class="teams">'+
+          '<div class="team">'+escapeHTML(m.home||"")+'</div>'+
+          '<div class="vs">–</div>'+
+          '<div class="team">'+escapeHTML(m.away||"")+'</div>'+
+        '</div>'+
+        '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
+        '<div class="live-clock">'+
+          (m.lastEventTime
+            ?"Čas poslední události: "+escapeHTML(m.lastEventTime)
+            :"Zatím bez zaznamenaných událostí")+
+        '</div>'+
+        '<div class="live-note">Zobrazený čas je poslední zaznamenaná událost, nikoli běžící časomíra.</div>'+
+        '<div style="text-align:center;margin-top:12px">'+
+          '<a href="'+safeURL(m.detailUrl)+'" target="_blank" rel="noopener">Otevřít úplný zápis utkání ↗</a>'+
+        '</div>';
+    }
+
+    updated.textContent="Kontrola: "+new Intl.DateTimeFormat("cs-CZ",{
+      hour:"2-digit",minute:"2-digit"
+    }).format(new Date(data.updatedAt||Date.now()));
+  }catch(error){
+    content.innerHTML='<div class="empty">Veřejný zápis ČSH se nepodařilo načíst.</div>';
+    updated.textContent="Stav se nepodařilo ověřit";
+  }
+}
+
 async function loadMatches(){
   const updated=document.getElementById("updated");
 
@@ -729,8 +822,10 @@ document.querySelectorAll(".filter").forEach(button=>{
 });
 
 loadMatches();
+loadLive();
 
 setInterval(loadMatches,5*60*1000);
+setInterval(loadLive,30*1000);
 </script>
 
 </body>
