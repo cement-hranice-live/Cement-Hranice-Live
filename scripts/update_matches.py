@@ -201,7 +201,7 @@ def get_match(row, category, source_url, match_id=None):
 
                 # Přímý odkaz na detail zápasu má nejvyšší prioritu.
                 detail_match = re.search(
-                    r"(/detail/zapas/" + uuid_pattern + r"(?:$|[?#]))",
+                    r"(/(?:zapas/detail|detail/zapas)/" + uuid_pattern + r"(?:$|[?#]))",
                     value
                 )
                 if detail_match:
@@ -214,7 +214,7 @@ def get_match(row, category, source_url, match_id=None):
                     id_match = re.fullmatch(uuid_pattern, value.strip())
                     if id_match:
                         detail = (
-                            f"{source_url.rstrip('/')}/detail/zapas/{id_match.group(1)}"
+                            f"{BASE}/zapas/detail/{id_match.group(1)}"
                         )
                         break
 
