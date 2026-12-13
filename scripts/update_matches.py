@@ -293,15 +293,15 @@ def main():
                 print("SCRIPT SOURCES:", [tag.get("src") for tag in soup.find_all("script") if tag.get("src")])
                 for tag in soup.find_all("script", src=True):
                     src = tag.get("src", "")
-                    if "/pages/souteze/" in src:
-                        js_response = session.get(urljoin(BASE, src), timeout=30)
-                        js_text = js_response.text
-                        print("PAGE BUNDLE URL:", src, "SIZE:", len(js_text))
-                        for token in ["detail/zapas", "detail/match", "zapas", "match", "/api/", "getMatches", "matchDetail"]:
-                            positions = [m.start() for m in re.finditer(re.escape(token), js_text, re.I)]
+                    js_response = session.get(urljoin(BASE, src), timeout=30)
+                    js_text = js_response.text
+                    print("BUNDLE URL:", src, "SIZE:", len(js_text))
+                    for token in ["matches__row", "clickable-row", "detail/zapas", "detail/match", "matchId", "match_id", "sortedMatches", "getCompetitionMatch", "competitionMatch", "/api/public/competition", "match-detail"]:
+                        positions = [m.start() for m in re.finditer(re.escape(token), js_text, re.I)]
+                        if positions:
                             print("BUNDLE TOKEN", token, "COUNT", len(positions))
-                            for pos in positions[:6]:
-                                print("BUNDLE CONTEXT:", js_text[max(0,pos-180):pos+300])
+                            for pos in positions[:3]:
+                                print("BUNDLE CONTEXT:", js_text[max(0,pos-220):pos+380])
                 for token in ["__NUXT__", "matchId", "match_id", "matches", "zapas", "utkani", "competitionMatches", "matchUuid"]:
                     positions = [m.start() for m in re.finditer(re.escape(token), response.text, re.I)]
                     print("TOKEN", token, "COUNT", len(positions))
