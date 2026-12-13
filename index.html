@@ -17,7 +17,8 @@ a{color:#8ed0ff}
 header{position:relative;display:flex;align-items:center;gap:26px;min-height:230px;padding:34px 38px;overflow:hidden;border:1px solid rgba(125,190,255,.25);border-radius:26px;background:linear-gradient(112deg,rgba(12,48,88,.98),rgba(5,22,44,.98) 62%,rgba(9,53,94,.96));box-shadow:var(--shadow)}
 header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(19,132,226,.12)),radial-gradient(circle at 85% 50%,rgba(34,150,255,.23),transparent 34%);pointer-events:none}
 header:after{content:"";position:absolute;width:420px;height:420px;right:-115px;top:-210px;border:1px solid rgba(130,205,255,.22);border-radius:50%;box-shadow:0 0 0 28px rgba(130,205,255,.035),0 0 0 58px rgba(130,205,255,.025),0 0 0 90px rgba(130,205,255,.018);pointer-events:none}
-.logo{position:relative;z-index:1;width:126px;height:126px;flex:0 0 126px;object-fit:contain;background:#fff;border-radius:22px;padding:7px;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.logo{position:relative;z-index:1;width:126px;height:126px;flex:0 0 126px;object-fit:contain;background:#fff;border-radius:22px;padding:7px;box-shadow:0 16px 38px rgba(0,0,0,.38),0 0 24px rgba(49,157,255,.22);transform-style:preserve-3d;backface-visibility:visible;animation:cementLogoOrbit 5.2s ease-in-out infinite;will-change:transform;}
+@keyframes cementLogoOrbit{0%{transform:perspective(620px) rotateX(-15deg) rotateY(-27deg) rotateZ(-5deg)}25%{transform:perspective(620px) rotateX(22deg) rotateY(18deg) rotateZ(8deg)}50%{transform:perspective(620px) rotateX(-19deg) rotateY(32deg) rotateZ(-7deg)}75%{transform:perspective(620px) rotateX(17deg) rotateY(-24deg) rotateZ(6deg)}100%{transform:perspective(620px) rotateX(-15deg) rotateY(-27deg) rotateZ(-5deg)}}
 .header-text{position:relative;z-index:1;min-width:0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:#b9dcff;font-size:11px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
 .eyebrow:before{content:"";width:22px;height:2px;background:var(--lime)}
@@ -307,6 +308,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 }
 @media(prefers-reduced-motion:reduce){.logo{animation:none}.fixture,.result-item,.standing-card{transition:none}}
 
+@media (prefers-reduced-motion:reduce){.logo{animation:none;transform:none;will-change:auto}}
 </style>
 </head>
 <body>
