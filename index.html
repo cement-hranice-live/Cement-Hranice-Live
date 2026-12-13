@@ -23,7 +23,7 @@ a{color:#9ed4ff}
 .wrap{width:min(1120px,calc(100% - 28px));margin:auto;padding:18px 0 34px}
 header{
   position:relative;display:flex;align-items:center;gap:22px;overflow:hidden;
-  padding:22px 26px;min-height:164px;border:1px solid var(--line);border-radius:20px;
+  padding:22px 26px;min-height:198px;border:1px solid var(--line);border-radius:20px;
   background:linear-gradient(112deg,rgba(8,53,105,.98),rgba(4,23,51,.98) 66%,rgba(12,65,123,.9));
   box-shadow:var(--shadow)
 }
@@ -158,8 +158,8 @@ footer{
 .footer-note{font-style:italic;color:#b8d4f1}
 @media(max-width:640px){
   .wrap{width:min(100% - 18px,1120px);padding-top:9px}
-  header{padding:15px;gap:13px;min-height:112px;border-radius:15px}
-  .logo{width:75px;height:75px;flex:0 0 75px;border-radius:12px}
+  header{padding:15px;gap:13px;min-height:132px;border-radius:15px}
+  .logo{width:104px;height:104px;flex:0 0 104px;border-radius:16px}
   h1{font-size:clamp(20px,5.6vw,29px)}
   .tagline{font-size:14px}
   .sub{font-size:11px}
@@ -226,20 +226,6 @@ footer{
   </div>
 </section>
 
-<section id="vysledky">
-  <div class="section-head">
-    <h2>Výsledky posledních utkání</h2>
-    <div class="filters" id="resultsFilters">
-      <button class="filter active" data-results-filter="vse">Vše</button>
-      <button class="filter" data-results-filter="mladsi">Mladší žáci</button>
-      <button class="filter" data-results-filter="starsi">Starší žáci</button>
-    </div>
-  </div>
-  <div id="results" class="results-list">
-    <div class="panel empty">Načítám výsledky…</div>
-  </div>
-</section>
-
 <section id="nejblizsi">
   <div class="section-head">
     <h2>Nejbližší utkání</h2>
@@ -249,7 +235,6 @@ footer{
     <div class="empty">Načítám aktuální zápasy…</div>
   </div>
 </section>
-
 <section id="rozpis">
   <div class="section-head">
     <h2>Další utkání Cementu</h2>
@@ -263,7 +248,6 @@ footer{
     <div class="empty">Načítám rozpis…</div>
   </div>
 </section>
-
 <section id="souteze">
   <div class="section-head">
     <h2>Tabulky soutěží</h2>
@@ -282,6 +266,24 @@ footer{
     </a>
   </div>
 </section>
+<section id="vysledky">
+  <div class="section-head">
+    <h2>Výsledky posledních utkání</h2>
+    <div class="filters" id="resultsFilters">
+      <button class="filter active" data-results-filter="vse">Vše</button>
+      <button class="filter" data-results-filter="mladsi">Mladší žáci</button>
+      <button class="filter" data-results-filter="starsi">Starší žáci</button>
+    </div>
+  </div>
+  <div id="results" class="results-list">
+    <div class="panel empty">Načítám výsledky…</div>
+  </div>
+</section>
+
+
+
+
+
 
 <footer id="projekt">
   <div class="footer-title">TJ Cement Hranice</div>
