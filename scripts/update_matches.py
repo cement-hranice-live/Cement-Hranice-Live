@@ -254,6 +254,126 @@ def main():
             "html.parser"
         )
 
+        if category == "Mladší žáci":
+            import subprocess
+            payload_match = re.search(r"window\\.__NUXT__=(.*?)</script>", response.text, re.DOTALL)
+            print("NUXT REGEX FOUND:", bool(payload_match))
+            if payload_match:
+                expression = payload_match.group(1).strip().rstrip(";")
+                print("NUXT EXPR START:", expression[:350])
+                node_code = r"""
+const fs = require('fs');
+const vm = require('vm');
+const src = fs.readFileSync(0, 'utf8');
+try {
+ const data = vm.runInNewContext('(' + src + ')', {}, {timeout:8000});
+ const hits = [];
+ function walk(v,p,d) {
+  if (!v || typeof v !== 'object' || d > 18) return;
+  if (Array.isArray(v)) { v.forEach((x,i)=>walk(x,p+'['+i+']',d+1)); return; }
+  const values = Object.values(v);
+  const text = values.filter(x=>typeof x==='string').join(' | ');
+  if (/TJ Cement Hranice|SK Žeravice/.test(text)) hits.push({path:p,keys:Object.keys(v),sample:v});
+  for (const [k,x] of Object.entries(v)) walk(x,p+'.'+k,d+1);
+ }
+ walk(data,'
+
+        if not rows:
+            rows = [
+                row for row in soup.find_all("tr")
+                if "cement" in row.get_text(" ", strip=True).lower()
+            ]
+
+        found = []
+
+        for row_index, row in enumerate(rows):
+            if "cement" not in row.get_text(
+                " ", strip=True
+            ).lower():
+                continue
+
+            try:
+                match = get_match(row, category, url)
+
+                if match:
+                    found.append(match)
+
+                    print(
+                        match["date"],
+                        match["time"],
+                        match["home"],
+                        "-",
+                        match["away"],
+                        match["score"],
+                        "Místo:", match.get("venue") or "neuvedeno"
+                    )
+
+            except Exception as error:
+                print("Zápas přeskočen:", error)
+
+        if not found:
+            raise RuntimeError(
+                f"Nepodařilo se načíst zápasy: {category}. "
+                "Původní matches.json zůstává zachován."
+            )
+
+        print(f"Nalezeno: {len(found)}")
+        all_matches.extend(found)
+
+    unique = {}
+
+    for match in all_matches:
+        key = (
+            match["category"],
+            match["date"],
+            match["time"],
+            match["home"],
+            match["away"]
+        )
+
+        unique[key] = match
+
+    all_matches = list(unique.values())
+    all_matches.sort(key=lambda m: (m["date"], m["time"]))
+
+    output = {
+        "updatedAt": datetime.now().astimezone().isoformat(),
+        "status": "success",
+        "matches": all_matches
+    }
+
+    output_path = Path(__file__).resolve().parent.parent / "matches.json"
+    temp_path = output_path.with_suffix(".tmp")
+
+    temp_path.write_text(
+        json.dumps(output, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+    temp_path.replace(output_path)
+
+    print("\n------------------------------")
+    print("AKTUALIZACE DOKONČENA")
+    print("Celkem zápasů:", len(all_matches))
+    print("Soubor:", output_path)
+    print("------------------------------")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print("CHYBA AKTUALIZACE:", error)
+        sys.exit(1)
+,0);
+ process.stdout.write(JSON.stringify({topKeys:Object.keys(data||{}),hits:hits.slice(0,15)}));
+} catch(e) { process.stdout.write('ERROR:'+e.stack); process.exitCode=2; }
+"""
+                result = subprocess.run(["node","-e",node_code],input=expression,text=True,capture_output=True,timeout=12)
+                print("NUXT NODE RETURN:", result.returncode)
+                print("NUXT NODE OUTPUT:", result.stdout[:10000])
+                print("NUXT NODE ERROR:", result.stderr[:2000])
+
         rows = soup.select("tr.matches__row")
 
         if not rows:
