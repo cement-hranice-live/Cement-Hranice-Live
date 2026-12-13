@@ -234,9 +234,25 @@ def main():
         print("UUIDS IN PAGE:", unique_uuids[:40])
         for script_tag in soup.find_all("script", src=True):
             print("PAGE SCRIPT SRC:", script_tag.get("src"))
-        for match_id in unique_uuids[:4]:
-            position = response.text.find(match_id)
-            print("UUID CONTEXT:", response.text[max(0, position-500):position+700])
+        for match_id in unique_uuids:
+            if match_id in ("b556489b-87a2-4899-952f-903945aaa195",
+                            "07b07dc5-303b-425f-82b1-4e4973cb2793"):
+                position = response.text.find(match_id)
+                print("KNOWN MATCH UUID CONTEXT:",
+                      response.text[max(0, position-900):position+900])
+
+        for script_tag in soup.find_all("script", src=True):
+            src = script_tag.get("src", "")
+            if "pages/souteze" in src:
+                js_response = session.get(urljoin(BASE, src), timeout=30)
+                js_text = js_response.text
+                print("MATCH PAGE JS LENGTH:", len(js_text))
+                for token in ("detail/zapas", "zapas/detail", "matchId",
+                              "match_id", "match.id", "match_uuid"):
+                    pos = js_text.lower().find(token.lower())
+                    if pos >= 0:
+                        print("JS TOKEN CONTEXT", token,
+                              js_text[max(0,pos-350):pos+650])
 
         for row in rows:
             if "cement" not in row.get_text(
