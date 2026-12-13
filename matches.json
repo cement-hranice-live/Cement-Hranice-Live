@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:25:27.178962+00:00",
+  "updatedAt": "2026-12-13T15:52:51.916020+00:00",
   "status": "success",
   "matches": [
     {
@@ -8,6 +8,8 @@
       "time": "10:30",
       "home": "HBC Olomouc 1966",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "40:28",
       "venue": "Rožnov p. R",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/4a5ced2d-3661-4f39-8e4a-71b4749fc2c5"
@@ -18,6 +20,8 @@
       "time": "12:00",
       "home": "TJ Rožnov p.R.",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "32:22",
       "venue": "Rožnov p. R",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/07b07dc5-303b-425f-82b1-4e4973cb2793"
@@ -28,6 +32,8 @@
       "time": "14:45",
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "17:28",
       "venue": "Kostelec na Hané",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/60d09c63-3637-4643-ac90-317f0d68b0b8"
@@ -38,6 +44,8 @@
       "time": "16:00",
       "home": "TJ Sokol Centrum Haná",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "23:28",
       "venue": "Kostelec na Hané",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/5f7a9d8e-0d90-412c-8764-3d9d61a1565d"
@@ -48,6 +56,8 @@
       "time": "09:00",
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "38:23",
       "venue": "Litovel",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/650966cb-8fd1-4801-8e18-aff4696962b7"
@@ -58,6 +68,8 @@
       "time": "10:30",
       "home": "TJ Cement Hranice",
       "away": "SK Aktiv Olomouc",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "32:42",
       "venue": "Litovel",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/b556489b-87a2-4899-952f-903945aaa195"
@@ -68,6 +80,8 @@
       "time": "09:00",
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "25:30",
       "venue": "Velká Bystřice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/2d65f429-f035-4a97-8066-10bd4d3785c4"
@@ -78,6 +92,8 @@
       "time": "10:15",
       "home": "TJ Cement Hranice",
       "away": "Tatran Litovel",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "30:22",
       "venue": "Velká Bystřice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/3fa85dae-7724-4124-8975-17782573b369"
@@ -88,6 +104,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Házená Velká Bystřice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "20:37",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/de3f5f6c-04b9-4795-9106-e74f75e7e94c"
@@ -98,6 +116,8 @@
       "time": "12:00",
       "home": "TJ Cement Hranice",
       "away": "HK Valaši Vsetín",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "53:22",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/f5b19196-9ae6-4c12-bd58-42b40e9f7589"
@@ -108,6 +128,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Házená Uničov",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "29:33",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/aec38a01-51c9-4c37-ac5d-321a30e1d5eb"
@@ -118,6 +140,8 @@
       "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "34:18",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/cbb7f537-0ef4-478e-b14f-be43206d011a"
@@ -128,6 +152,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Horka n.M. / Aktiv Olomouc",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "42:9",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/72fd722c-32fe-4458-a6e1-4f0c964bb918"
@@ -138,6 +164,8 @@
       "time": "10:30",
       "home": "TJ Sokol Centrum Haná",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "35:23",
       "venue": "Lipník",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/bebc38ae-997a-40c8-a26e-2f9677ab53d8"
@@ -148,6 +176,8 @@
       "time": "12:00",
       "home": "TJ Sokol Osek n/B",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "17:25",
       "venue": "Lipník",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/c3fc9ce7-f50b-4b38-99fa-bac067e0b07f"
@@ -158,6 +188,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Fatra-Slavia Napajedla",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "28:33",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/f50082a0-423c-4096-ae30-c4dd8e179971"
@@ -168,6 +200,8 @@
       "time": "10:30",
       "home": "TJ Cement Hranice",
       "away": "SK Žeravice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "28:38",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/9abdf45d-72af-436a-aa82-5663852e5027"
@@ -178,6 +212,8 @@
       "time": "11:30",
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "21:30",
       "venue": "Žeravice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/40e710e5-16db-4f48-a9df-adccf0317065"
@@ -188,6 +224,8 @@
       "time": "12:45",
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "31:29",
       "venue": "Žeravice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/0dfc1cb7-db0c-4cf8-ac3f-25835c91dc40"
@@ -198,6 +236,8 @@
       "time": "09:30",
       "home": "TJ Slovácká Slavia Uh.Hradiště",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "32:35",
       "venue": "Spytihněv",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/6e08e213-b50a-46d7-ae64-e141d80e39a5"
@@ -208,6 +248,8 @@
       "time": "10:15",
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Litovel",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/69a5cbaa-dd95-4fc4-a123-db6f826226b7"
@@ -218,6 +260,8 @@
       "time": "11:30",
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Litovel",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/c8d5e9cb-09cf-4481-87d6-52806fd7e8d3"
@@ -228,6 +272,8 @@
       "time": "10:30",
       "home": "TJ Rožnov p.R.",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Žeravice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/35f116ce-6fa2-4baa-905e-06dfb8301397"
@@ -238,6 +284,8 @@
       "time": "12:00",
       "home": "SK Žeravice",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Žeravice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/888f3abe-0e36-454f-bda6-51d87701a96e"
@@ -248,6 +296,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/89805a32-bf9c-49a0-bb0f-d3584cb9659e"
@@ -258,6 +308,8 @@
       "time": "12:00",
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/dfeea9a3-59b5-489a-b877-6dda5b263b19"
@@ -268,6 +320,8 @@
       "time": "09:00",
       "home": "Házená Uničov",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Uničov",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/ba6753ba-2d13-4008-aa22-8c3a045c8035"
@@ -278,6 +332,8 @@
       "time": "10:15",
       "home": "TJ Cement Hranice",
       "away": "HBC Olomouc 1966",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Uničov",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/47123922-d368-451b-956a-98fbc775e9d6"
@@ -288,6 +344,8 @@
       "time": "09:00",
       "home": "Tatran Litovel",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Litovel",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/f7aae934-a3b5-4196-9379-a43f7c4ed348"
@@ -298,6 +356,8 @@
       "time": "10:30",
       "home": "TJ Cement Hranice",
       "away": "Fatra-Slavia Napajedla",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Litovel",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/d02fa13b-56a1-4202-a6f0-eb48b10021cf"
@@ -308,6 +368,8 @@
       "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "Horka n.M. / Aktiv Olomouc",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4bcb940e-5140-47df-8e49-932de1489221"
@@ -318,6 +380,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "SK Aktiv Olomouc",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/aa49efcb-4f18-47e6-abe5-4220b2354e37"
@@ -328,6 +392,8 @@
       "time": "12:00",
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Osek n/B",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/7ef2752b-0bde-4721-b64f-ba1ad06a7a40"
@@ -338,6 +404,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "TJ Sokol Centrum Haná",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/8791bb47-5445-4fd0-86c7-25a63f7f50bc"
@@ -348,6 +416,8 @@
       "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "SK Žeravice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/8c24c887-2b88-4a60-9fee-561a9585bbe3"
@@ -358,6 +428,8 @@
       "time": "09:00",
       "home": "TJ Cement Hranice",
       "away": "Tatran Litovel",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/3f83b1d4-25cc-4147-9db4-bfb341d9f7d7"
@@ -368,6 +440,8 @@
       "time": "11:30",
       "home": "TJ Cement Hranice",
       "away": "Házená Velká Bystřice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Hranice",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/f3cb4925-2dad-47dd-b102-bcd400999739"
@@ -378,6 +452,8 @@
       "time": "00:00",
       "home": "TJ Slovácká Slavia Uh.Hradiště",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Uherské Hradiště",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/42b34046-d883-4121-8659-21004db7f925"
@@ -388,6 +464,8 @@
       "time": "00:00",
       "home": "HBC Olomouc 1966",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Olomouc",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4faa243b-bd19-4456-aeba-84a83f9c790f"
@@ -398,6 +476,8 @@
       "time": "00:00",
       "home": "Házená Uničov",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Olomouc",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4dd29e3b-8b8d-486a-af5f-cf5d6a23a6ad"
@@ -408,6 +488,8 @@
       "time": "10:30",
       "home": "Házená Velká Bystřice",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Velká Bystřice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/811ad160-5201-4631-9550-8f0facf2b71a"
@@ -418,6 +500,8 @@
       "time": "12:00",
       "home": "TJ Cement Hranice",
       "away": "HK Valaši Vsetín",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Velká Bystřice",
       "url": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/15eb394b-d875-41c1-a552-cafb65b4f78e"
@@ -428,6 +512,8 @@
       "time": "00:00",
       "home": "Horka n.M. / Aktiv Olomouc",
       "away": "TJ Cement Hranice",
+      "homeLogo": "",
+      "awayLogo": "",
       "score": "",
       "venue": "Horka nad Moravou",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/139daa25-925d-4b54-a594-44509754e6d6"
