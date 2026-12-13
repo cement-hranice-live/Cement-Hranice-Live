@@ -89,6 +89,14 @@ h2{font-size:20px;margin:0}
   text-shadow:0 3px 12px rgba(0,0,0,.35)
 }
 .live-clock{text-align:center;color:#e5f3ff;font-weight:800;font-size:13px;margin-top:11px}
+.live-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.live-extra{padding:11px 13px;border:1px solid rgba(117,190,255,.3);border-radius:12px;background:rgba(2,17,39,.48);text-align:left}
+.live-extra h3{margin:0 0 7px;font-size:12px;letter-spacing:.5px;color:#b9dcff}
+.live-extra-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(132,190,255,.13);font-size:12px}
+.live-extra-empty{color:#9db9d8;font-size:12px}
+.live-extra-time{font-weight:900;color:#fff;white-space:nowrap}
+@media(max-width:520px){.live-extras{grid-template-columns:1fr}}
+
 .live-note{text-align:center;color:#b8d4f1;font-size:11px;margin-top:5px}
 .live-note a{font-weight:700;text-decoration:none}
 .video{padding:0;overflow:hidden;margin-top:14px}
@@ -540,6 +548,34 @@ function renderResults(){
     :'<div class="panel empty">Pro tuto kategorii zatím nejsou dostupné výsledky.</div>';
 }
 
+function renderLiveExtras(m){
+  const penalties=Array.isArray(m.penalties)?m.penalties:[];
+  const timeouts=Array.isArray(m.timeouts)?m.timeouts:[];
+  const penaltyRows=penalties.length
+    ?penalties.map(p=>{
+      const team=escapeHTML(p.team||"");
+      const player=escapeHTML(p.player||p.number||"");
+      const time=escapeHTML(p.time||"");
+      const duration=escapeHTML(p.duration||p.minutes||"2 min");
+      const label=[team,player?("hráč "+player):""].filter(Boolean).join(" · ")||"Vyloučení";
+      return '<div class="live-extra-row"><span>'+label+'</span><span class="live-extra-time">'+
+        [duration,time].filter(Boolean).join(" · ")+'</span></div>';
+    }).join("")
+    :'<div class="live-extra-empty">Zatím bez zaznamenaného trestu</div>';
+  const timeoutRows=timeouts.length
+    ?timeouts.map(t=>{
+      const team=escapeHTML(t.team||"");
+      const time=escapeHTML(t.time||"");
+      return '<div class="live-extra-row"><span>'+ (team||"Oddechový čas")+
+        '</span><span class="live-extra-time">'+time+'</span></div>';
+    }).join("")
+    :'<div class="live-extra-empty">Zatím bez oddechového času</div>';
+  return '<div class="live-extras">'+
+    '<div class="live-extra"><h3>VYLOUČENÍ / TRESTY</h3>'+penaltyRows+'</div>'+
+    '<div class="live-extra"><h3>ODDECHOVÉ ČASY</h3>'+timeoutRows+'</div>'+
+    '</div>';
+}
+
 async function loadLive(){
   const updated=document.getElementById("liveUpdated");
   const content=document.getElementById("liveContent");
@@ -562,6 +598,7 @@ async function loadLive(){
           '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
           '<div class="live-side">'+escapeHTML(m.away||"")+'</div>'+
         '</div>'+
+        renderLiveExtras(m)+
         '<div class="live-clock">'+
           (m.lastEventTime
             ?"Poslední zaznamenaná událost: "+escapeHTML(m.lastEventTime)
