@@ -207,6 +207,31 @@ def main():
 
         found = []
 
+        # Diagnostic output for public match identifiers and detail links.
+        diagnostic_rows = [
+            row for row in rows
+            if "cement" in row.get_text(" ", strip=True).lower()
+        ][:4]
+        for diagnostic_row in diagnostic_rows:
+            print("DIAGNOSTIC ROW:", diagnostic_row.get_text(" ", strip=True))
+            print("ROW ATTRS:", diagnostic_row.attrs)
+            for element in diagnostic_row.find_all(True):
+                attrs = {
+                    key: value for key, value in element.attrs.items()
+                    if key == "href" or key == "onclick" or key == "id"
+                    or key == "class" or key.startswith("data-")
+                }
+                if attrs:
+                    print("ELEMENT ATTRS:", attrs)
+            print("ROW HTML:", str(diagnostic_row)[:7000])
+
+        uuids = re.findall(
+            r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+            response.text
+        )
+        print("UUIDS IN PAGE:", list(dict.fromkeys(uuids))[:40])
+
         for row in rows:
             if "cement" not in row.get_text(
                 " ", strip=True
