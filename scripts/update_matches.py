@@ -70,7 +70,7 @@ def extract_nuxt_match_records(html):
     V tomto objektu jsou i ID utkání a sportoviště použité klikacími řádky.
     """
     payload_match = re.search(
-        r"window\\.__NUXT__=(.*?);</script>",
+        r"window\.__NUXT__=(.*?);</script>",
         html,
         re.DOTALL
     )
@@ -81,7 +81,7 @@ def extract_nuxt_match_records(html):
     node_program = r"""
 const fs = require('fs');
 const vm = require('vm');
-const source = fs.readFileSync(0, 'utf8').replace(/;\\s*$/, '');
+const source = fs.readFileSync(0, 'utf8').replace(/;\s*$/, '');
 const payload = vm.runInNewContext('(' + source + ')', Object.create(null), { timeout: 5000 });
 const found = [];
 function walk(value, path, depth) {
