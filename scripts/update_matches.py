@@ -291,6 +291,17 @@ def main():
                     pos = response.text.find(uid)
                     print("UUID KONTEXT:", uid, response.text[max(0, pos-500):pos+700])
                 print("SCRIPT SOURCES:", [tag.get("src") for tag in soup.find_all("script") if tag.get("src")])
+                for tag in soup.find_all("script", src=True):
+                    src = tag.get("src", "")
+                    if "/pages/souteze/" in src:
+                        js_response = session.get(urljoin(BASE, src), timeout=30)
+                        js_text = js_response.text
+                        print("PAGE BUNDLE URL:", src, "SIZE:", len(js_text))
+                        for token in ["detail/zapas", "detail/match", "zapas", "match", "/api/", "getMatches", "matchDetail"]:
+                            positions = [m.start() for m in re.finditer(re.escape(token), js_text, re.I)]
+                            print("BUNDLE TOKEN", token, "COUNT", len(positions))
+                            for pos in positions[:6]:
+                                print("BUNDLE CONTEXT:", js_text[max(0,pos-180):pos+300])
                 for token in ["__NUXT__", "matchId", "match_id", "matches", "zapas", "utkani", "competitionMatches", "matchUuid"]:
                     positions = [m.start() for m in re.finditer(re.escape(token), response.text, re.I)]
                     print("TOKEN", token, "COUNT", len(positions))
