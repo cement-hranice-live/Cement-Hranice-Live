@@ -222,6 +222,41 @@ footer:after{content:"CEMENT";position:absolute;right:16px;bottom:-35px;font-siz
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* LIVE SCORE: center column follows the score width */
+.live-scoreboard{
+  grid-template-columns:minmax(0,1fr) minmax(5.2em,max-content) minmax(0,1fr);
+}
+.live-center{
+  width:100%;
+  min-width:0;
+  max-width:min(42vw,260px);
+  align-self:stretch;
+}
+.live-score{
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  justify-self:center;
+  padding:6px 12px;
+  font-variant-numeric:tabular-nums;
+}
+.live-period,.live-match-clock{
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media(max-width:640px){
+  .live-scoreboard{
+    grid-template-columns:minmax(0,1fr) minmax(5em,max-content) minmax(0,1fr);
+  }
+  .live-center{max-width:min(40vw,180px);padding:5px 4px}
+  .live-score{font-size:clamp(27px,8vw,36px);padding:5px 9px;letter-spacing:1.5px}
+  .live-period,.live-match-clock{font-size:9px;padding:2px 5px}
+}
+
 </style>
 </head>
 <body>
