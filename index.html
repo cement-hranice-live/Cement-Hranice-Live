@@ -57,37 +57,39 @@ h2{font-size:20px;margin:0}
   background:linear-gradient(145deg,rgba(15,54,99,.98),rgba(6,29,59,.98));
   border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:17px
 }
-.live-section{margin-top:22px}
+.live-section{margin-top:20px}
 .live-panel{
-  padding:13px 18px 12px;border:1px solid #1689f3;border-top:4px solid var(--green);
-  background:linear-gradient(105deg,#0b3670,#061b3d 50%,#0b3670);
-  box-shadow:0 0 0 1px rgba(31,142,255,.13),0 12px 30px rgba(0,0,0,.22)
+  padding:20px 22px 17px;border:2px solid #258fe9;border-top:6px solid var(--green);
+  border-radius:19px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(36,143,238,.25),transparent 65%),linear-gradient(110deg,#0c3975,#061a39 52%,#0c3975);
+  box-shadow:0 0 0 3px rgba(31,142,255,.10),0 17px 38px rgba(0,0,0,.32)
 }
-.live-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.live-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
 .live-status{
-  display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#2cdb78,#119b4b);
-  color:#fff;padding:5px 13px;border-radius:22px;font-size:12px;font-weight:900;letter-spacing:.5px;
-  box-shadow:0 4px 12px rgba(13,174,84,.2)
+  display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#35e783,#07964a);
+  color:#fff;padding:8px 17px;border-radius:24px;font-size:14px;font-weight:900;letter-spacing:.8px;
+  box-shadow:0 5px 16px rgba(13,174,84,.32)
 }
 .live-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
 .live-updated{font-size:11px;color:#b8d4f1}
 .live-scoreboard{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr) minmax(0,1fr);
-  align-items:stretch;gap:0;text-align:center;border:1px solid rgba(93,173,255,.26);
-  border-radius:12px;overflow:hidden
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.55fr) minmax(0,1fr);
+  align-items:stretch;gap:0;text-align:center;border:1px solid rgba(117,190,255,.42);
+  border-radius:15px;overflow:hidden;min-height:94px;background:rgba(2,17,39,.45)
 }
 .live-side{
-  min-width:0;display:flex;align-items:center;justify-content:center;padding:11px 9px;
-  font-size:clamp(13px,2.4vw,19px);font-weight:800;overflow-wrap:anywhere
+  min-width:0;display:flex;align-items:center;justify-content:center;padding:16px 12px;
+  font-size:clamp(15px,2.8vw,22px);font-weight:900;overflow-wrap:anywhere;text-shadow:0 2px 8px rgba(0,0,0,.35)
 }
 .live-score{
-  display:flex;align-items:center;justify-content:center;padding:8px 10px;
-  background:linear-gradient(180deg,#12549d,#0b3672);font-size:clamp(29px,5.5vw,42px);
-  line-height:1;font-weight:900;letter-spacing:1px;white-space:nowrap;
-  border-left:1px solid var(--line);border-right:1px solid var(--line)
+  display:flex;align-items:center;justify-content:center;padding:10px 12px;
+  background:linear-gradient(180deg,#1979d2,#0b3672);font-size:clamp(38px,6.4vw,56px);
+  line-height:1;font-weight:900;letter-spacing:2px;white-space:nowrap;
+  border-left:1px solid rgba(117,190,255,.42);border-right:1px solid rgba(117,190,255,.42);
+  text-shadow:0 3px 12px rgba(0,0,0,.35)
 }
-.live-clock{text-align:center;color:#d9ecff;font-weight:700;font-size:12px;margin-top:8px}
-.live-note{text-align:center;color:#a9c2df;font-size:10px;margin-top:3px}
+.live-clock{text-align:center;color:#e5f3ff;font-weight:800;font-size:13px;margin-top:11px}
+.live-note{text-align:center;color:#b8d4f1;font-size:11px;margin-top:5px}
 .live-note a{font-weight:700;text-decoration:none}
 .video{padding:0;overflow:hidden;margin-top:14px}
 .video-title{
@@ -164,10 +166,12 @@ footer{
   nav{justify-content:center;gap:3px;padding:6px}
   nav a{padding:8px 10px;font-size:12px}
   section{margin-top:19px}
-  .live-panel{padding:10px}
-  .live-scoreboard{grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr)}
-  .live-side{font-size:12px;padding:8px 5px}
-  .live-score{font-size:27px;padding:7px 4px}
+  .live-panel{padding:13px 10px}
+  .live-scoreboard{grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);min-height:76px}
+  .live-side{font-size:12px;padding:10px 5px}
+  .live-score{font-size:30px;padding:7px 4px}
+  .live-status{font-size:12px;padding:7px 12px}
+  .live-updated{font-size:10px}
   .section-head{align-items:flex-start;flex-direction:column}
   .fixture{grid-template-columns:78px 1fr;gap:7px}
   .fixture .score{grid-column:2}
@@ -201,17 +205,6 @@ footer{
   <a href="#souteze">Tabulky ČSH</a>
 </nav>
 
-<section id="video">
-  <div class="panel video">
-    <div class="video-title">PŘÍMÝ PŘENOS – CEMENT HRANICE</div>
-    <div class="video-frame">
-      <iframe src="https://auth.dcast.tv/embed/fddfa14e1c19452a08d8b777f69fa212"
-        title="Cement Hranice živě" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-    </div>
-    <div class="video-note">Pokud právě nevysíláme, může být přehrávač nedostupný.</div>
-  </div>
-</section>
-
 <section id="liveSection" class="live-section">
   <div class="panel live-panel">
     <div class="live-topline">
@@ -222,13 +215,14 @@ footer{
   </div>
 </section>
 
-<section id="nejblizsi">
-  <div class="section-head">
-    <h2>Nejbližší utkání</h2>
-    <span id="updated" class="sub">Načítám rozpis…</span>
-  </div>
-  <div id="nextMatch" class="panel next-card">
-    <div class="empty">Načítám aktuální zápasy…</div>
+<section id="video">
+  <div class="panel video">
+    <div class="video-title">PŘÍMÝ PŘENOS – CEMENT HRANICE</div>
+    <div class="video-frame">
+      <iframe src="https://auth.dcast.tv/embed/fddfa14e1c19452a08d8b777f69fa212"
+        title="Cement Hranice živě" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="video-note">Pokud právě nevysíláme, může být přehrávač nedostupný.</div>
   </div>
 </section>
 
@@ -243,6 +237,16 @@ footer{
   </div>
   <div id="results" class="results-list">
     <div class="panel empty">Načítám výsledky…</div>
+  </div>
+</section>
+
+<section id="nejblizsi">
+  <div class="section-head">
+    <h2>Nejbližší utkání</h2>
+    <span id="updated" class="sub">Načítám rozpis…</span>
+  </div>
+  <div id="nextMatch" class="panel next-card">
+    <div class="empty">Načítám aktuální zápasy…</div>
   </div>
 </section>
 
