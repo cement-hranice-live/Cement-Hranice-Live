@@ -324,6 +324,66 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   box-shadow:none!important;
   filter:drop-shadow(0 1px 1px rgba(255,255,255,.28)) drop-shadow(0 3px 5px rgba(0,0,0,.34));
 }
+
+/* RESULT CARDS: category colors match the age-category labels */
+#vysledky .result-item{
+  grid-template-columns:104px minmax(0,1fr) auto;
+}
+#vysledky .result-item.result-mladsi{
+  border-left-color:#619c1d;
+}
+#vysledky .result-item.result-starsi{
+  border-left-color:#b95c17;
+}
+#vysledky .result-outcome{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+}
+#vysledky .result-player{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:42px;
+  color:#f5f9ff;
+  flex:0 0 38px;
+}
+#vysledky .result-player svg{
+  width:34px;
+  height:38px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#vysledky .result-score{
+  min-width:76px;
+  border:1px solid currentColor;
+  border-radius:9px;
+  padding:7px 10px;
+  text-align:center;
+}
+#vysledky .result-mladsi .result-score{
+  color:#d5ff9b;
+  background:linear-gradient(145deg,rgba(97,156,29,.42),rgba(22,53,24,.82));
+  border-color:rgba(160,220,89,.55);
+}
+#vysledky .result-starsi .result-score{
+  color:#ffd0a1;
+  background:linear-gradient(145deg,rgba(185,92,23,.48),rgba(66,34,19,.86));
+  border-color:rgba(255,155,69,.58);
+}
+@media(max-width:640px){
+  #vysledky .result-item{grid-template-columns:68px minmax(0,1fr);gap:7px}
+  #vysledky .result-outcome{grid-column:2;grid-row:2;justify-self:start;gap:8px}
+  #vysledky .result-score{min-width:68px;font-size:18px;padding:4px 8px}
+  #vysledky .result-player{width:30px;height:34px;flex-basis:30px}
+  #vysledky .result-player svg{width:29px;height:33px}
+}
+
 </style>
 </head>
 <body>
@@ -667,6 +727,33 @@ function render(){
     :'<div class="panel empty">Pro tuto kategorii nejsou žádná další utkání.</div>';
 }
 
+function resultOutcome(m){
+  const score=String(m.score||"").match(/^\\s*(\\d+)\\s*[:–-]\\s*(\\d+)\\s*$/);
+  if(!score) return "draw";
+  const home=Number(score[1]);
+  const away=Number(score[2]);
+  const cementHome=/cement\\s*hranice/i.test(m.home);
+  const cementScore=cementHome?home:away;
+  const opponentScore=cementHome?away:home;
+  return cementScore>opponentScore?"win":cementScore<opponentScore?"loss":"draw";
+}
+
+function resultPlayerSVG(outcome){
+  const mouth=outcome==="win"
+    ?'<path d="M15 13 Q20 19 25 13"/>'
+    :outcome==="loss"
+      ?'<path d="M15 17 Q20 11 25 17"/>'
+      :'<path d="M16 15 H24"/>';
+  return '<svg viewBox="0 0 44 48" aria-hidden="true" focusable="false">'+
+    '<circle cx="20" cy="10" r="7"/>'+
+    '<path d="M17 9h.1M23 9h.1" stroke-width="2.6" stroke-linecap="round"/>'+
+    mouth+
+    '<path d="M20 18v12M20 21l-9 7M20 21l9-8M20 30l-8 12M20 30l9 12"/>'+
+    '<circle cx="34" cy="10" r="5"/>'+
+    '<path d="M31 7l6 6M37 7l-6 6"/>'+
+    '</svg>';
+}
+
 function renderResults(){
   const completed=allMatches
     .filter(m=>m.score && String(m.score).trim()!=="")
@@ -676,16 +763,21 @@ function renderResults(){
 
   const target=document.getElementById("results");
   target.innerHTML=completed.length
-    ?completed.map(m=>`
-      <article class="result-item">
+    ?completed.map(m=>{
+      const outcome=resultOutcome(m);
+      return `
+      <article class="result-item result-${m.category} result-${outcome}">
         <div class="result-date">${escapeHTML(dateLabel(m))}</div>
         <div class="result-teams">
           ${escapeHTML(m.home)} – ${escapeHTML(m.away)}
           <span class="result-meta">${categoryName(m)}</span>
         </div>
-        <div class="result-score">${escapeHTML(m.score)}</div>
+        <div class="result-outcome">
+          <span class="result-player" title="${outcome==="win"?"Výhra Cementu":outcome==="loss"?"Prohra Cementu":"Remíza"}">${resultPlayerSVG(outcome)}</span>
+          <span class="result-score">${escapeHTML(m.score)}</span>
+        </div>
       </article>
-    `).join("")
+    `}).join("")
     :'<div class="panel empty">Pro tuto kategorii zatím nejsou dostupné výsledky.</div>';
 }
 
