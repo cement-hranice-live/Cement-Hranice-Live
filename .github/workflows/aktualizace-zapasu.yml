@@ -2,9 +2,6 @@
 name: Aktualizace zápasů Cement Hranice
 
 on:
-  push:
-    branches:
-      - main
   schedule:
     - cron: "17 */6 * * *"
     - cron: "*/5 6-17 * * 6,0"
