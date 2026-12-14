@@ -80,6 +80,22 @@ jobs:
               stream_list = data.get("streams") if isinstance(data, dict) else None
               stream_count = len(stream_list) if isinstance(stream_list, list) else "-"
               stream_item_keys = ",".join(sorted(stream_list[0].keys())[:40]) if isinstance(stream_list, list) and stream_list and isinstance(stream_list[0], dict) else "-"
+              stream_summary = ""
+              if isinstance(stream_list, list) and stream_list and isinstance(stream_list[0], dict):
+                  first_stream = stream_list[0]
+                  safe_fields = ("id", "title", "status", "isLive", "startedAt", "endedAt", "watchUrl")
+                  safe_values = []
+                  for field in safe_fields:
+                      value = first_stream.get(field)
+                      if value is not None:
+                          safe_values.append(f"{field}={str(value)[:180]}")
+                  recording = first_stream.get("recording")
+                  if isinstance(recording, dict):
+                      recording_keys = ",".join(sorted(recording.keys())[:30])
+                      recording_state = {k: recording.get(k) for k in ("status", "state", "isRecording", "enabled", "available", "processed") if k in recording}
+                      stream_summary = ", stream_summary=[" + "; ".join(safe_values) + f"], recording_keys={recording_keys}, recording_state={json.dumps(recording_state, ensure_ascii=False)}"
+                  else:
+                      stream_summary = ", stream_summary=[" + "; ".join(safe_values) + f"], recording_type={type(recording).__name__}"
               account_totals = ""
               if path == "/me" and isinstance(data, dict):
                   live_total = data.get("totalLiveStreamsCount", "-")
@@ -87,11 +103,12 @@ jobs:
                   account_totals = f", account_live_streams={live_total}, account_videos={video_total}"
               pagination = data.get("pagination", {}) if isinstance(data, dict) else {}
               pagination_keys = ",".join(sorted(pagination.keys())[:20]) if isinstance(pagination, dict) else "-"
+              pagination_total = pagination.get("total", "-") if isinstance(pagination, dict) else "-"
               item_keys = ",".join(sorted(data[0].keys())[:30]) if isinstance(data, list) and data and isinstance(data[0], dict) else "-"
               meta = payload.get("meta", {})
               meta_keys = ",".join(sorted(meta.keys())[:20]) if isinstance(meta, dict) else "-"
               ok = payload.get("success") is not False
-              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}, videos_count={video_count}, video_item_keys={video_item_keys}, streams_count={stream_count}, stream_item_keys={stream_item_keys}, pagination_keys={pagination_keys}, item_keys={item_keys}, meta_keys={meta_keys}{account_totals}")
+              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}, videos_count={video_count}, video_item_keys={video_item_keys}, streams_count={stream_count}, stream_item_keys={stream_item_keys}, pagination_total={pagination_total}, pagination_keys={pagination_keys}, item_keys={item_keys}, meta_keys={meta_keys}{account_totals}{stream_summary}")
               return ok
 
           health_ok = request("/health", auth=False)
