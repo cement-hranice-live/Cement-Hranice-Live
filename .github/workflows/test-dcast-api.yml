@@ -47,25 +47,25 @@ jobs:
                   except Exception:
                       payload = {}
                   detail = payload.get("error", payload.get("message", payload))
-              if isinstance(detail, dict):
-                  code = detail.get("code", detail.get("type", "neuvedeno"))
-                  message = detail.get("message", detail.get("detail", ""))
-                  how_to_fix = detail.get("howToFix", detail.get("hint", ""))
-                  detail_keys = ",".join(sorted(str(k) for k in detail.keys())[:20])
-              else:
-                  code = str(detail)[:120] if detail else "neuvedeno"
-                  message = ""
-                  how_to_fix = ""
-                  detail_keys = "-"
-              print(f"{path}: HTTP {error.code}, code={code}")
-              print(f"  message={str(message)[:300] or 'neuvedeno'}")
-              print(f"  howToFix={str(how_to_fix)[:300] or 'neuvedeno'}")
-              print(f"  request_id={request_id}, content_type={content_type}")
-              print(f"  top_level_keys={','.join(sorted(str(k) for k in payload.keys())[:20]) or '-'}, detail_keys={detail_keys}")
-              if raw:
-                  excerpt = re.sub(r"\\s+", " ", raw)
-                  excerpt = re.sub(r"(?i)(pk_[0-9a-f]{40}|Bearer\\s+\\S+)", "[REDACTED]", excerpt)
-                  print(f"  response_excerpt={excerpt[:500]}")
+                  if isinstance(detail, dict):
+                      code = detail.get("code", detail.get("type", "neuvedeno"))
+                      message = detail.get("message", detail.get("detail", ""))
+                      how_to_fix = detail.get("howToFix", detail.get("hint", ""))
+                      detail_keys = ",".join(sorted(str(k) for k in detail.keys())[:20])
+                  else:
+                      code = str(detail)[:120] if detail else "neuvedeno"
+                      message = ""
+                      how_to_fix = ""
+                      detail_keys = "-"
+                  print(f"{path}: HTTP {error.code}, code={code}")
+                  print(f"  message={str(message)[:300] or 'neuvedeno'}")
+                  print(f"  howToFix={str(how_to_fix)[:300] or 'neuvedeno'}")
+                  print(f"  request_id={request_id}, content_type={content_type}")
+                  print(f"  top_level_keys={','.join(sorted(str(k) for k in payload.keys())[:20]) or '-'}, detail_keys={detail_keys}")
+                  if raw:
+                      excerpt = re.sub(r"\s+", " ", raw)
+                      excerpt = re.sub(r"(?i)(pk_[0-9a-f]{40}|Bearer\s+\S+)", "[REDACTED]", excerpt)
+                      print(f"  response_excerpt={excerpt[:500]}")
                   return False
               except Exception as error:
                   print(f"{path}: chyba spojení ({type(error).__name__})")
