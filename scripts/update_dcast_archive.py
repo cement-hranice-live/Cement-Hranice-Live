@@ -169,16 +169,19 @@ def main():
 
             download = status_data.get("download") or {}
             stream_status = status_data.get("stream") or {}
+            transcode_status = str(stream_status.get("transcodingStatus") or "").lower()
             print("  RECORD STATUS: download.ready=" + str(download.get("ready"))
+                  + " | download.onDemand=" + str(download.get("onDemand"))
                   + " | transcodingStatus=" + str(stream_status.get("transcodingStatus"))
                   + " | downloadFields=" + ",".join(sorted(download.keys()))
                   + " | streamFields=" + ",".join(sorted(stream_status.keys())))
-            if download.get("ready") is not True:
-                print("  ARCHIVE SKIP: download is not ready")
+            if download.get("ready") is not True or download.get("onDemand") is not True:
+                print("  ARCHIVE SKIP: on-demand recording is not ready")
                 continue
-            # A failed or still-running transcode must never be published.
-            if str(stream_status.get("transcodingStatus", "")).lower() != "optimized":
-                print("  ARCHIVE SKIP: recording is not optimized")
+            # DCAST may leave transcodingStatus empty even when the on-demand
+            # recording is ready. Reject only an explicit failed state.
+            if transcode_status == "failed":
+                print("  ARCHIVE SKIP: DCAST reports transcoding failure")
                 continue
 
             date_value = stream.get("endedAt") or stream.get("startedAt") or stream.get("createdAt")
