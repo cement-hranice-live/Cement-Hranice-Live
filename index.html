@@ -1086,22 +1086,11 @@ document.querySelectorAll("#resultsFilters .filter").forEach(button=>{
   });
 });
 
-async function loadLiveStream(){
+function loadLiveStream(){
   const player=document.getElementById("liveVideoPlayer");
   if(!player) return;
-  try{
-    const response=await fetch("live-stream.json?v="+Date.now(),{cache:"no-store"});
-    if(!response.ok) throw new Error("Nastavení přenosu není dostupné.");
-    const config=await response.json();
-    const embed=String(config.embed||"");
-    if(config.active===true && /^https:\/\/auth\.dcast\.tv\/embed\/[a-zA-Z0-9]+$/.test(embed)){
-      player.innerHTML='<iframe src="'+embed+'" title="Cement Hranice živě" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-    }else{
-      player.innerHTML='<div class="live-video-offline"><div class="live-video-offline-mark">●</div><strong>ŽIVÉ VYSÍLÁNÍ MOMENTÁLNĚ NEPROBÍHÁ</strong><span>Další přenos se zobrazí před začátkem utkání.</span></div>';
-    }
-  }catch(error){
-    player.innerHTML='<div class="live-video-offline"><div class="live-video-offline-mark">●</div><strong>ŽIVÉ VYSÍLÁNÍ MOMENTÁLNĚ NEPROBÍHÁ</strong><span>Přehrávač čeká na další přenos.</span></div>';
-  }
+  const embed="https://auth.dcast.tv/embed/fddfa14e1c19452a08d8b777f69fa212";
+  player.innerHTML='<iframe src="'+embed+'" title="TJ Cement Hranice – živě" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; payment; clipboard-write" allowfullscreen webkitallowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="border:0;border-radius:16px;overflow:hidden"></iframe>';
 }
 
 async function loadArchive(){
