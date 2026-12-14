@@ -30,7 +30,7 @@ jobs:
           base = "https://api.dcast.pro/api/v1"
 
           def request(path, auth=True):
-              headers = {"Accept": "application/json"}
+              headers = {"Accept": "application/json", "User-Agent": "Cement-Hranice-Live/1.0"}
               if auth:
                   headers["Authorization"] = "Bearer " + token
               req = urllib.request.Request(base + path, headers=headers)
