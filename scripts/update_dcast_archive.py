@@ -72,6 +72,38 @@ def valid_watch_url(value):
     return bool(re.fullmatch(r"/watch/[A-Za-z0-9]+|/s/[A-Za-z0-9]+", parsed.path))
 
 
+def update_live_stream(streams):
+    """Point the website player at the currently live MLŽ/STŽ stream."""
+    candidates = []
+    for stream in streams:
+        if not isinstance(stream, dict):
+            continue
+        stream_id = str(stream.get("id") or "")
+        title = str(stream.get("title") or "").strip()
+        live = stream.get("isLive") is True or str(stream.get("status", "")).upper() == "LIVE"
+        if not stream_id or stream_id == PERMANENT_STREAM_ID or not live:
+            continue
+        if category_for_title(title) in ("mladsi", "starsi"):
+            candidates.append(stream)
+    candidates.sort(key=lambda item: str(item.get("startedAt") or item.get("createdAt") or ""), reverse=True)
+    if candidates:
+        selected = candidates[0]
+        stream_id = str(selected["id"])
+        config = {
+            "active": True,
+            "streamId": stream_id,
+            "title": str(selected.get("title") or "Živé utkání"),
+            "embed": "https://auth.dcast.tv/embed/" + stream_id,
+        }
+        print("Website live player: ON - " + config["title"])
+    else:
+        config = {"active": False, "embed": ""}
+        print("Website live player: OFF - no live MLŽ/STŽ stream.")
+    with open("live-stream.json", "w", encoding="utf-8") as file:
+        json.dump(config, file, ensure_ascii=False, indent=2)
+        file.write("\\n")
+
+
 def main():
     if not TOKEN:
         raise RuntimeError("GitHub Secret DCAST_API_TOKEN is missing.")
@@ -87,6 +119,7 @@ def main():
     }
     added_or_updated = 0
     scanned = 0
+    live_streams = []
 
     page = 1
     while True:
@@ -95,6 +128,7 @@ def main():
         pagination = data.get("pagination", {})
         if not isinstance(streams, list):
             raise RuntimeError("Unexpected DCAST streams response.")
+        live_streams.extend(streams)
         for stream in streams:
             if not isinstance(stream, dict):
                 continue
@@ -151,6 +185,8 @@ def main():
         if page >= int(total_pages or page) or not streams:
             break
         page += 1
+
+    update_live_stream(live_streams)
 
     # Preserve manually curated items (including the training video).
     manual_items = [
