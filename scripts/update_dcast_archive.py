@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Build the public match archive from completed DCAST stream recordings."""
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+BASE = "https://api.dcast.pro/api/v1"
+TOKEN = os.environ.get("DCAST_API_TOKEN", "")
+USER_AGENT = "Cement-Hranice-Live/1.0"
+ARCHIVE_PATH = "archiv.json"
+MONTHS = (
+    "ledna", "února", "března", "dubna", "května", "června",
+    "července", "srpna", "září", "října", "listopadu", "prosince",
+)
+# The permanent public player is deliberately excluded. Its training video
+# is already kept as a manually curated archive entry.
+PERMANENT_STREAM_ID = "fddfa14e1c19452a08d8b777f69fa212"
+
+
+def api_get(path):
+    headers = {"Accept": "application/json", "User-Agent": USER_AGENT,
+               "Authorization": "Bearer " + TOKEN}
+    request = urllib.request.Request(BASE + path, headers=headers)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("success") is False:
+        raise RuntimeError("DCAST API returned success=false for " + path)
+    return payload.get("data") or {}
+
+
+def parse_date(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed
+    except (TypeError, ValueError):
+        return None
+
+
+def date_label(value):
+    parsed = parse_date(value)
+    if not parsed:
+        return "Záznam utkání"
+    return f"{parsed.day}. {MONTHS[parsed.month - 1]} {parsed.year}"
+
+
+def valid_watch_url(value):
+    if not isinstance(value, str):
+        return False
+    parsed = urllib.parse.urlparse(value)
+    if parsed.scheme != "https" or parsed.query or parsed.fragment:
+        return False
+    if parsed.netloc not in ("dcast.tv", "www.dcast.tv", "auth.dcast.tv"):
+        return False
+    return bool(re.fullmatch(r"/watch/[A-Za-z0-9]+|/s/[A-Za-z0-9]+", parsed.path))
+
+
+def main():
+    if not TOKEN:
+        raise RuntimeError("GitHub Secret DCAST_API_TOKEN is missing.")
+    with open(ARCHIVE_PATH, "r", encoding="utf-8") as file:
+        archive = json.load(file)
+    if not isinstance(archive, list):
+        raise RuntimeError("archiv.json must contain a JSON array.")
+
+    existing_by_id = {
+        str(item.get("streamId")): item
+        for item in archive
+        if isinstance(item, dict) and item.get("streamId")
+    }
+    added_or_updated = 0
+    scanned = 0
+
+    page = 1
+    while True:
+        data = api_get(f"/streams?page={page}&limit=100")
+        streams = data.get("streams", [])
+        pagination = data.get("pagination", {})
+        if not isinstance(streams, list):
+            raise RuntimeError("Unexpected DCAST streams response.")
+        for stream in streams:
+            if not isinstance(stream, dict):
+                continue
+            scanned += 1
+            stream_id = str(stream.get("id") or "")
+            if not stream_id or stream_id == PERMANENT_STREAM_ID:
+                continue
+            if stream.get("isLive") is True or str(stream.get("status", "")).upper() == "LIVE":
+                continue
+            if stream.get("recording") is not True:
+                continue
+
+            title = str(stream.get("title") or "Záznam utkání").strip()
+            watch_url = stream.get("watchUrl")
+            if not valid_watch_url(watch_url):
+                continue
+
+            try:
+                status_data = api_get(
+                    "/streams/" + urllib.parse.quote(stream_id, safe="") + "/record/status"
+                )
+            except urllib.error.HTTPError as error:
+                if error.code in (404, 409):
+                    continue
+                raise
+
+            download = status_data.get("download") or {}
+            stream_status = status_data.get("stream") or {}
+            if download.get("ready") is not True:
+                continue
+            # A failed or still-running transcode must never be published.
+            if str(stream_status.get("transcodingStatus", "")).lower() != "optimized":
+                continue
+
+            date_value = stream.get("endedAt") or stream.get("startedAt") or stream.get("createdAt")
+            parsed = parse_date(date_value)
+            if not parsed:
+                continue
+            entry = {
+                "streamId": stream_id,
+                "title": title,
+                "date": parsed.date().isoformat(),
+                "dateLabel": "Záznam • " + date_label(date_value),
+                "watch": watch_url,
+                "category": "ostatni",
+                "source": "dcast",
+            }
+            previous = existing_by_id.get(stream_id)
+            if previous != entry:
+                existing_by_id[stream_id] = entry
+                added_or_updated += 1
+
+        total_pages = pagination.get("pages", page) if isinstance(pagination, dict) else page
+        if page >= int(total_pages or page) or not streams:
+            break
+        page += 1
+
+    # Preserve manually curated items (including the training video).
+    manual_items = [
+        item for item in archive
+        if isinstance(item, dict) and not item.get("streamId")
+    ]
+    combined = manual_items + list(existing_by_id.values())
+    combined.sort(key=lambda item: str(item.get("date", "")), reverse=True)
+    with open(ARCHIVE_PATH, "w", encoding="utf-8") as file:
+        json.dump(combined, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+
+    print(f"DCAST streams scanned: {scanned}")
+    print(f"Completed recordings in archive: {len(existing_by_id)}")
+    print(f"New or updated entries: {added_or_updated}")
+    print(f"Manual archive entries preserved: {len(manual_items)}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print("Archive update failed:", type(exc).__name__, str(exc)[:300])
+        sys.exit(1)
