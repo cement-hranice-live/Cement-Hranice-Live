@@ -101,7 +101,7 @@ def update_live_stream(streams):
         print("Website live player: OFF - no live MLŽ/STŽ stream.")
     with open("live-stream.json", "w", encoding="utf-8") as file:
         json.dump(config, file, ensure_ascii=False, indent=2)
-        file.write("\\n")
+        file.write("\n")
 
 
 def main():
