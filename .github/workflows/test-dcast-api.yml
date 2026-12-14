@@ -74,11 +74,16 @@ jobs:
               data = payload.get("data")
               count = len(data) if isinstance(data, list) else "-"
               keys = ",".join(sorted(data.keys())[:20]) if isinstance(data, dict) else "-"
+              video_list = data.get("videos") if isinstance(data, dict) else None
+              video_count = len(video_list) if isinstance(video_list, list) else "-"
+              video_item_keys = ",".join(sorted(video_list[0].keys())[:40]) if isinstance(video_list, list) and video_list and isinstance(video_list[0], dict) else "-"
+              pagination = data.get("pagination", {}) if isinstance(data, dict) else {}
+              pagination_keys = ",".join(sorted(pagination.keys())[:20]) if isinstance(pagination, dict) else "-"
               item_keys = ",".join(sorted(data[0].keys())[:30]) if isinstance(data, list) and data and isinstance(data[0], dict) else "-"
               meta = payload.get("meta", {})
               meta_keys = ",".join(sorted(meta.keys())[:20]) if isinstance(meta, dict) else "-"
               ok = payload.get("success") is not False
-              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}, item_keys={item_keys}, meta_keys={meta_keys}")
+              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}, videos_count={video_count}, video_item_keys={video_item_keys}, pagination_keys={pagination_keys}, item_keys={item_keys}, meta_keys={meta_keys}")
               return ok
 
           health_ok = request("/health", auth=False)
