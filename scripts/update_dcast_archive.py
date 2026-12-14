@@ -52,6 +52,15 @@ def date_label(value):
     return f"{parsed.day}. {MONTHS[parsed.month - 1]} {parsed.year}"
 
 
+def category_for_title(title):
+    """Classify a recording from the agreed MLŽ/STŽ title prefix."""
+    if re.match(r"^STŽ(?:\\s|[-–—:])", title, flags=re.IGNORECASE):
+        return "starsi"
+    if re.match(r"^MLŽ(?:\\s|[-–—:])", title, flags=re.IGNORECASE):
+        return "mladsi"
+    return "ostatni"
+
+
 def valid_watch_url(value):
     if not isinstance(value, str):
         return False
@@ -130,7 +139,7 @@ def main():
                 "date": parsed.date().isoformat(),
                 "dateLabel": "Záznam • " + date_label(date_value),
                 "watch": watch_url,
-                "category": "ostatni",
+                "category": category_for_title(title),
                 "source": "dcast",
             }
             previous = existing_by_id.get(stream_id)
