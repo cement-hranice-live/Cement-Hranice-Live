@@ -54,9 +54,9 @@ def date_label(value):
 
 def category_for_title(title):
     """Classify a recording from the agreed MLŽ/STŽ title prefix."""
-    if re.match(r"^STŽ(?:\\s|[-–—:])", title, flags=re.IGNORECASE):
+    if re.match(r"^STŽ(?:\s|[-–—:])", title, flags=re.IGNORECASE):
         return "starsi"
-    if re.match(r"^MLŽ(?:\\s|[-–—:])", title, flags=re.IGNORECASE):
+    if re.match(r"^MLŽ(?:\s|[-–—:])", title, flags=re.IGNORECASE):
         return "mladsi"
     return "ostatni"
 
