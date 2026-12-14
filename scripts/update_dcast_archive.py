@@ -134,16 +134,28 @@ def main():
                 continue
             scanned += 1
             stream_id = str(stream.get("id") or "")
+            title = str(stream.get("title") or "Záznam utkání").strip()
+            print("STREAM DIAGNOSTIC: id=" + (stream_id or "(missing)")
+                  + " | title=" + title[:120]
+                  + " | status=" + str(stream.get("status"))
+                  + " | isLive=" + str(stream.get("isLive"))
+                  + " | recording=" + str(stream.get("recording"))
+                  + " | watchUrl=" + str(stream.get("watchUrl"))
+                  + " | startedAt=" + str(stream.get("startedAt"))
+                  + " | endedAt=" + str(stream.get("endedAt")))
             if not stream_id or stream_id == PERMANENT_STREAM_ID:
+                print("  ARCHIVE SKIP: missing ID or permanent stream")
                 continue
             if stream.get("isLive") is True or str(stream.get("status", "")).upper() == "LIVE":
+                print("  ARCHIVE SKIP: stream is live")
                 continue
             if stream.get("recording") is not True:
+                print("  ARCHIVE SKIP: recording flag is not true")
                 continue
 
-            title = str(stream.get("title") or "Záznam utkání").strip()
             watch_url = stream.get("watchUrl")
             if not valid_watch_url(watch_url):
+                print("  ARCHIVE SKIP: unsupported or missing watchUrl")
                 continue
 
             try:
@@ -157,10 +169,16 @@ def main():
 
             download = status_data.get("download") or {}
             stream_status = status_data.get("stream") or {}
+            print("  RECORD STATUS: download.ready=" + str(download.get("ready"))
+                  + " | transcodingStatus=" + str(stream_status.get("transcodingStatus"))
+                  + " | downloadFields=" + ",".join(sorted(download.keys()))
+                  + " | streamFields=" + ",".join(sorted(stream_status.keys())))
             if download.get("ready") is not True:
+                print("  ARCHIVE SKIP: download is not ready")
                 continue
             # A failed or still-running transcode must never be published.
             if str(stream_status.get("transcodingStatus", "")).lower() != "optimized":
+                print("  ARCHIVE SKIP: recording is not optimized")
                 continue
 
             date_value = stream.get("endedAt") or stream.get("startedAt") or stream.get("createdAt")
