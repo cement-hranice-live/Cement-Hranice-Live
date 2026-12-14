@@ -73,9 +73,12 @@ jobs:
 
               data = payload.get("data")
               count = len(data) if isinstance(data, list) else "-"
-              keys = ",".join(sorted(data.keys())[:12]) if isinstance(data, dict) else "-"
+              keys = ",".join(sorted(data.keys())[:20]) if isinstance(data, dict) else "-"
+              item_keys = ",".join(sorted(data[0].keys())[:30]) if isinstance(data, list) and data and isinstance(data[0], dict) else "-"
+              meta = payload.get("meta", {})
+              meta_keys = ",".join(sorted(meta.keys())[:20]) if isinstance(meta, dict) else "-"
               ok = payload.get("success") is not False
-              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}")
+              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}, item_keys={item_keys}, meta_keys={meta_keys}")
               return ok
 
           health_ok = request("/health", auth=False)
