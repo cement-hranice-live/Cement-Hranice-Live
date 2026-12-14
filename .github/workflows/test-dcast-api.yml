@@ -150,18 +150,36 @@ jobs:
                                       if isinstance(item, dict):
                                           quality_details.append("/".join(str(item.get(k, "-")) for k in ("quality", "height", "ready", "sizeBytes")))
                               nested_keys = {}
+                              nested_state = {}
                               if isinstance(rec_data, dict):
                                   for parent in ("recording", "download", "stream", "source"):
                                       value = rec_data.get(parent)
                                       if isinstance(value, dict):
                                           nested_keys[parent] = ",".join(sorted(value.keys())[:25])
+                                          safe_nested = {}
+                                          for field in ("ready", "onDemand", "completedAt", "sizeBytes", "transcodingStatus"):
+                                              if field in value and not isinstance(value[field], (dict, list)):
+                                                  safe_nested[field] = value[field]
+                                          for field in ("url", "qualitiesUrl", "mkvPath"):
+                                              if field in value:
+                                                  safe_nested[field + "_present"] = bool(value[field])
+                                          nested_state[parent] = safe_nested
+                              quality_readiness = []
+                              if isinstance(quality_rows, list):
+                                  for item in quality_rows[:6]:
+                                      if isinstance(item, dict):
+                                          quality_readiness.append({
+                                              "quality": item.get("quality", item.get("label", "-")),
+                                              "ready": item.get("ready"),
+                                              "downloadUrl_present": bool(item.get("downloadUrl"))
+                                          })
                               safe_state = {}
                               if isinstance(rec_data, dict):
                                   for field in ("status", "state", "isRecording", "recording", "ready", "processingStatus", "assembledOnDemand"):
                                       value = rec_data.get(field)
                                       if value is not None and not isinstance(value, (dict, list)):
                                           safe_state[field] = value
-                              print(f"{endpoint}: HTTP {rec_response.status}, success={rec_payload.get('success') is not False}, data_type={type(rec_data).__name__}, data_keys={rec_keys}, qualities_count={quality_count}, quality_item_keys={quality_item_keys}, quality_details={';'.join(quality_details) or '-'}, nested_keys={json.dumps(nested_keys, ensure_ascii=False)}, state={json.dumps(safe_state, ensure_ascii=False)}")
+                              print(f"{endpoint}: HTTP {rec_response.status}, success={rec_payload.get('success') is not False}, data_type={type(rec_data).__name__}, data_keys={rec_keys}, qualities_count={quality_count}, quality_item_keys={quality_item_keys}, quality_details={';'.join(quality_details) or '-'}, quality_readiness={json.dumps(quality_readiness, ensure_ascii=False)}, nested_keys={json.dumps(nested_keys, ensure_ascii=False)}, nested_state={json.dumps(nested_state, ensure_ascii=False)}, state={json.dumps(safe_state, ensure_ascii=False)}")
                           except urllib.error.HTTPError as error:
                               print(f"{endpoint}: HTTP {error.code} (záznam zatím nemusí být dostupný)")
                           except Exception as error:
