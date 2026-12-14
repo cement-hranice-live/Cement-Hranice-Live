@@ -1,0 +1,67 @@
+name: Test DCAST API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-dcast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ověření DCAST API (bez výpisu tokenu a osobních údajů)
+        env:
+          DCAST_API_TOKEN: ${{ secrets.DCAST_API_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get("DCAST_API_TOKEN", "")
+          if not token:
+              print("CHYBA: GitHub Secret DCAST_API_TOKEN není dostupný.")
+              sys.exit(1)
+
+          base = "https://api.dcast.pro/api/v1"
+
+          def request(path, auth=True):
+              headers = {"Accept": "application/json"}
+              if auth:
+                  headers["Authorization"] = "Bearer " + token
+              req = urllib.request.Request(base + path, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      status = response.status
+                      payload = json.loads(response.read().decode("utf-8"))
+              except urllib.error.HTTPError as error:
+                  try:
+                      payload = json.loads(error.read().decode("utf-8"))
+                  except Exception:
+                      payload = {}
+                  code = (payload.get("error") or {}).get("code", "HTTP_ERROR")
+                  print(f"{path}: HTTP {error.code}, {code}")
+                  return False
+              except Exception as error:
+                  print(f"{path}: chyba spojení ({type(error).__name__})")
+                  return False
+
+              data = payload.get("data")
+              count = len(data) if isinstance(data, list) else "-"
+              keys = ",".join(sorted(data.keys())[:12]) if isinstance(data, dict) else "-"
+              ok = payload.get("success") is not False
+              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}")
+              return ok
+
+          health_ok = request("/health", auth=False)
+          me_ok = request("/me")
+          videos_ok = request("/videos?limit=1")
+          streams_ok = request("/streams?limit=1")
+
+          if not (health_ok and me_ok and videos_ok and streams_ok):
+              sys.exit(1)
+          print("DCAST API: všechna čtyři ověření proběhla úspěšně.")
+          PY
