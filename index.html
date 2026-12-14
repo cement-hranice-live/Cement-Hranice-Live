@@ -1138,7 +1138,7 @@ async function loadArchive(){
       const group=items.filter(item=>archiveCategory(item)===folder.id);
       const rows=group.map(item=>{
         const url=String(item.watch||"");
-        if(!/^https:\/\/auth\.dcast\.tv\/s\/[a-zA-Z0-9]+$/.test(url)) return "";
+        if(!/^https:\/\/(?:dcast\.tv\/watch\/[a-zA-Z0-9]+|auth\.dcast\.tv\/s\/[a-zA-Z0-9]+)$/.test(url)) return "";
         return '<a class="archive-item" href="'+url+'" target="_blank" rel="noopener"><span><strong>'+escapeHTML(archiveTitle(item))+'</strong><small>'+escapeHTML(item.dateLabel||"")+'</small></span><span class="play">PŘEHRÁT ↗</span></a>';
       }).join("");
       return '<details class="archive-folder"><summary>'+folder.title+' <span class="archive-count">'+group.length+' záznamů</span></summary><div class="archive-items">'+(rows||'<div class="empty">Zatím zde nejsou žádné záznamy.</div>')+'</div></details>';
