@@ -446,6 +446,12 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
  .fixture-match-teams .match-team,.result-match-teams .match-team{font-size:11px;gap:4px}
  .fixture-match-teams,.result-match-teams{gap:4px}
 }
+
+.archive-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.archive-card{overflow:hidden;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(24,56,94,.72),rgba(8,19,35,.92));box-shadow:var(--shadow)}
+.archive-card h3{margin:0 0 5px;font-size:17px}.archive-card .sub{display:block;margin-bottom:12px}
+.archive-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#050b14}
+.archive-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -463,6 +469,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 <nav aria-label="Hlavní navigace">
   <a href="#home">⌂ Domů</a>
   <a href="#video">▶ Živý přenos</a>
+  <a href="#archiv">▣ Archiv</a>
   <a href="#liveSection">● Živé skóre</a>
   <a href="#vysledky">Výsledky</a>
   <a href="#rozpis">▦ Rozpis</a>
@@ -488,6 +495,14 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
     </div>
     <div class="video-note">Pokud právě nevysíláme, může být přehrávač nedostupný.</div>
   </div>
+</section>
+
+<section id="archiv">
+  <div class="section-head">
+    <h2>Archiv záznamů</h2>
+    <span class="sub">Odehrané zápasy a další videa</span>
+  </div>
+  <div id="archiveList" class="archive-list"><div class="panel empty">Načítám archiv…</div></div>
 </section>
 
 <section id="nejblizsi">
@@ -1072,7 +1087,25 @@ document.querySelectorAll("#resultsFilters .filter").forEach(button=>{
   });
 });
 
+async function loadArchive(){
+  const target=document.getElementById("archiveList");
+  try{
+    const response=await fetch("archiv.json?v="+Date.now(),{cache:"no-store"});
+    if(!response.ok) throw new Error("Archiv se nepodařilo načíst.");
+    const items=await response.json();
+    if(!Array.isArray(items)) throw new Error("Archiv má neplatný formát.");
+    items.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+    if(!items.length){target.innerHTML='<div class="panel empty">Zatím zde nejsou žádné záznamy.</div>';return;}
+    target.innerHTML=items.map(item=>{
+      const src=String(item.embed||"");
+      if(!/^https:\/\/auth\.dcast\.tv\/embed\/[a-zA-Z0-9]+$/.test(src)) return "";
+      return '<article class="archive-card"><h3>'+escapeHTML(item.title||"Záznam utkání")+'</h3><span class="sub">'+escapeHTML(item.dateLabel||"")+'</span><div class="archive-frame"><iframe src="'+src+'" title="'+escapeHTML(item.title||"Archivní záznam")+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></article>';
+    }).join("")||'<div class="panel empty">Zatím zde nejsou žádné záznamy.</div>';
+  }catch(error){target.innerHTML='<div class="panel empty">Archiv se nepodařilo načíst.</div>';}
+}
+
 loadMatches();
+loadArchive();
 loadLive();
 setInterval(updatePenaltyClocks,1000);
 
