@@ -1129,11 +1129,11 @@ async function loadArchive(){
     items.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
     const archiveCategory=item=>{
       const title=String(item.title||"");
-      if(/^STŽ(?:\\s|[-–—:])/i.test(title)) return "starsi";
-      if(/^MLŽ(?:\\s|[-–—:])/i.test(title)) return "mladsi";
+      if(/^STŽ(?:\s|[-–—:])/i.test(title)) return "starsi";
+      if(/^MLŽ(?:\s|[-–—:])/i.test(title)) return "mladsi";
       return item.category||"ostatni";
     };
-    const archiveTitle=item=>String(item.title||"Záznam utkání").replace(/^(?:STŽ|MLŽ)(?:\\s*[-–—:]\\s*|\\s+)/i,"");
+    const archiveTitle=item=>String(item.title||"Záznam utkání").replace(/^(?:STŽ|MLŽ)(?:\s*[-–—:]\s*|\s+)/i,"");
     target.innerHTML='<div class="archive-folders">'+folders.map(folder=>{
       const group=items.filter(item=>archiveCategory(item)===folder.id);
       const rows=group.map(item=>{
