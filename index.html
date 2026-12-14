@@ -475,7 +475,6 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 <nav aria-label="Hlavní navigace">
   <a href="#home">⌂ Domů</a>
   <a href="#video">▶ Živý přenos</a>
-  <a href="#archiv">▣ Archiv</a>
   <a href="#liveSection">● Živé skóre</a>
   <a href="#vysledky">Výsledky</a>
   <a href="#rozpis">▦ Rozpis</a>
@@ -502,16 +501,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
         <span>Další přenos se zobrazí před začátkem utkání.</span>
       </div>
     </div>
-    <div class="video-note">Záznamy odehraných utkání najdete v archivu.</div>
   </div>
-</section>
-
-<section id="archiv">
-  <div class="section-head">
-    <h2>Archiv záznamů</h2>
-    <span class="sub">Odehrané zápasy a další videa</span>
-  </div>
-  <div id="archiveList" class="archive-list"><div class="panel empty">Načítám archiv…</div></div>
 </section>
 
 <section id="nejblizsi">
@@ -1147,7 +1137,6 @@ async function loadArchive(){
 }
 
 loadMatches();
-loadArchive();
 loadLive();
 loadLiveStream();
 setInterval(updatePenaltyClocks,1000);
