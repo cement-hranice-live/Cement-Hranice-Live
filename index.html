@@ -75,6 +75,10 @@ h2{font-size:clamp(19px,2.5vw,23px);margin:0;font-weight:900;letter-spacing:-.4p
 .video-title{padding:15px 18px;font-size:13px;font-weight:950;letter-spacing:1px;background:linear-gradient(90deg,#0d4c86,#092746);border-bottom:1px solid var(--line)}
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#020812}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.live-video-offline{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:radial-gradient(ellipse at center,rgba(18,75,125,.55),rgba(2,8,18,.98) 72%);color:#eaf5ff}
+.live-video-offline-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(169,196,220,.45);border-radius:50%;color:#91a9c1;font-size:15px;box-shadow:0 0 25px rgba(100,160,210,.12)}
+.live-video-offline strong{font-size:clamp(14px,2.4vw,20px);letter-spacing:1.2px}
+.live-video-offline span{font-size:12px;color:#a9bdd5}
 .video-note{padding:11px 16px;color:var(--muted);font-size:12px}
 .next-card{border-top:3px solid var(--lime)}
 .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
@@ -491,11 +495,14 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 <section id="video">
   <div class="panel video">
     <div class="video-title">PŘÍMÝ PŘENOS – CEMENT HRANICE</div>
-    <div class="video-frame">
-      <iframe src="https://auth.dcast.tv/embed/fddfa14e1c19452a08d8b777f69fa212"
-        title="Cement Hranice živě" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    <div class="video-frame" id="liveVideoPlayer">
+      <div class="live-video-offline">
+        <div class="live-video-offline-mark">●</div>
+        <strong>ŽIVÉ VYSÍLÁNÍ MOMENTÁLNĚ NEPROBÍHÁ</strong>
+        <span>Další přenos se zobrazí před začátkem utkání.</span>
+      </div>
     </div>
-    <div class="video-note">Pokud právě nevysíláme, může být přehrávač nedostupný.</div>
+    <div class="video-note">Záznamy odehraných utkání najdete v archivu.</div>
   </div>
 </section>
 
@@ -1089,6 +1096,24 @@ document.querySelectorAll("#resultsFilters .filter").forEach(button=>{
   });
 });
 
+async function loadLiveStream(){
+  const player=document.getElementById("liveVideoPlayer");
+  if(!player) return;
+  try{
+    const response=await fetch("live-stream.json?v="+Date.now(),{cache:"no-store"});
+    if(!response.ok) throw new Error("Nastavení přenosu není dostupné.");
+    const config=await response.json();
+    const embed=String(config.embed||"");
+    if(config.active===true && /^https:\/\/auth\.dcast\.tv\/embed\/[a-zA-Z0-9]+$/.test(embed)){
+      player.innerHTML='<iframe src="'+embed+'" title="Cement Hranice živě" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    }else{
+      player.innerHTML='<div class="live-video-offline"><div class="live-video-offline-mark">●</div><strong>ŽIVÉ VYSÍLÁNÍ MOMENTÁLNĚ NEPROBÍHÁ</strong><span>Další přenos se zobrazí před začátkem utkání.</span></div>';
+    }
+  }catch(error){
+    player.innerHTML='<div class="live-video-offline"><div class="live-video-offline-mark">●</div><strong>ŽIVÉ VYSÍLÁNÍ MOMENTÁLNĚ NEPROBÍHÁ</strong><span>Přehrávač čeká na další přenos.</span></div>';
+  }
+}
+
 async function loadArchive(){
   const target=document.getElementById("archiveList");
   const folders=[
@@ -1117,10 +1142,12 @@ async function loadArchive(){
 loadMatches();
 loadArchive();
 loadLive();
+loadLiveStream();
 setInterval(updatePenaltyClocks,1000);
 
 setInterval(loadMatches,5*60*1000);
 setInterval(loadLive,30*1000);
+setInterval(loadLiveStream,30*1000);
 </script>
 </body>
 </html>
