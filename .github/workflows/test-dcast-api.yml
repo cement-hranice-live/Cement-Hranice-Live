@@ -17,6 +17,7 @@ jobs:
           python - <<'PY'
           import json
           import os
+          import re
           import sys
           import urllib.error
           import urllib.request
@@ -38,12 +39,29 @@ jobs:
                       status = response.status
                       payload = json.loads(response.read().decode("utf-8"))
               except urllib.error.HTTPError as error:
+                  raw = error.read().decode("utf-8", errors="replace")
+                  request_id = error.headers.get("X-DCAST-Request-Id", "neuvedeno")
+                  content_type = error.headers.get("Content-Type", "neuvedeno")
                   try:
-                      payload = json.loads(error.read().decode("utf-8"))
+                      payload = json.loads(raw)
                   except Exception:
                       payload = {}
-                  code = (payload.get("error") or {}).get("code", "HTTP_ERROR")
-                  print(f"{path}: HTTP {error.code}, {code}")
+                  detail = payload.get("error", {})
+                  if isinstance(detail, dict):
+                      code = detail.get("code", "neuvedeno")
+                      message = detail.get("message", "")
+                      how_to_fix = detail.get("howToFix", "")
+                  else:
+                      code = str(detail)[:120] if detail else "neuvedeno"
+                      message = ""
+                      how_to_fix = ""
+                  print(f"{path}: HTTP {error.code}, code={code}")
+                  print(f"  message={str(message)[:300] or 'neuvedeno'}")
+                  print(f"  howToFix={str(how_to_fix)[:300] or 'neuvedeno'}")
+                  print(f"  request_id={request_id}, content_type={content_type}")
+                  if not payload and raw:
+                      excerpt = re.sub(r"\\s+", " ", raw)
+                      print(f"  response_excerpt={excerpt[:300]}")
                   return False
               except Exception as error:
                   print(f"{path}: chyba spojení ({type(error).__name__})")
