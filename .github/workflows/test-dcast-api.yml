@@ -1,193 +1,64 @@
-name: Test DCAST API
+name: Test DCAST API connection
 
 on:
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   test-dcast:
     runs-on: ubuntu-latest
     steps:
-      - name: Ověření DCAST API (bez výpisu tokenu a osobních údajů)
+      - name: Check DCAST API access
         env:
           DCAST_API_TOKEN: ${{ secrets.DCAST_API_TOKEN }}
         run: |
           python - <<'PY'
           import json
           import os
-          import re
-          import sys
-          import urllib.error
           import urllib.request
+          import urllib.error
 
-          token = os.environ.get("DCAST_API_TOKEN", "")
+          token = os.environ.get("DCAST_API_TOKEN", "").strip()
           if not token:
-              print("CHYBA: GitHub Secret DCAST_API_TOKEN není dostupný.")
-              sys.exit(1)
+              raise SystemExit("DCAST_API_TOKEN secret is missing or empty.")
 
           base = "https://api.dcast.pro/api/v1"
 
-          def request(path, auth=True):
-              headers = {"Accept": "application/json", "User-Agent": "Cement-Hranice-Live/1.0"}
-              if auth:
-                  headers["Authorization"] = "Bearer " + token
-              req = urllib.request.Request(base + path, headers=headers)
+          def get(path):
+              request = urllib.request.Request(
+                  base + path,
+                  headers={
+                      "Authorization": "Bearer " + token,
+                      "Accept": "application/json",
+                  },
+              )
               try:
-                  with urllib.request.urlopen(req, timeout=25) as response:
-                      status = response.status
+                  with urllib.request.urlopen(request, timeout=30) as response:
                       payload = json.loads(response.read().decode("utf-8"))
+                      if response.status != 200:
+                          raise SystemExit("DCAST API returned HTTP " + str(response.status))
+                      return payload
               except urllib.error.HTTPError as error:
-                  raw = error.read().decode("utf-8", errors="replace")
-                  request_id = error.headers.get("X-DCAST-Request-Id", "neuvedeno")
-                  content_type = error.headers.get("Content-Type", "neuvedeno")
-                  try:
-                      payload = json.loads(raw)
-                  except Exception:
-                      payload = {}
-                  detail = payload.get("error", payload.get("message", payload))
-                  if isinstance(detail, dict):
-                      code = detail.get("code", detail.get("type", "neuvedeno"))
-                      message = detail.get("message", detail.get("detail", ""))
-                      how_to_fix = detail.get("howToFix", detail.get("hint", ""))
-                      detail_keys = ",".join(sorted(str(k) for k in detail.keys())[:20])
-                  else:
-                      code = str(detail)[:120] if detail else "neuvedeno"
-                      message = ""
-                      how_to_fix = ""
-                      detail_keys = "-"
-                  print(f"{path}: HTTP {error.code}, code={code}")
-                  print(f"  message={str(message)[:300] or 'neuvedeno'}")
-                  print(f"  howToFix={str(how_to_fix)[:300] or 'neuvedeno'}")
-                  print(f"  request_id={request_id}, content_type={content_type}")
-                  print(f"  top_level_keys={','.join(sorted(str(k) for k in payload.keys())[:20]) or '-'}, detail_keys={detail_keys}")
-                  if raw:
-                      excerpt = re.sub(r"\s+", " ", raw)
-                      excerpt = re.sub(r"(?i)(pk_[0-9a-f]{40}|Bearer\s+\S+)", "[REDACTED]", excerpt)
-                      print(f"  response_excerpt={excerpt[:500]}")
-                  return False
-              except Exception as error:
-                  print(f"{path}: chyba spojení ({type(error).__name__})")
-                  return False
+                  # Never print headers, tokens, or response bodies that may contain private data.
+                  raise SystemExit("DCAST API returned HTTP " + str(error.code))
 
-              data = payload.get("data")
-              count = len(data) if isinstance(data, list) else "-"
-              keys = ",".join(sorted(data.keys())[:20]) if isinstance(data, dict) else "-"
-              video_list = data.get("videos") if isinstance(data, dict) else None
-              video_count = len(video_list) if isinstance(video_list, list) else "-"
-              video_item_keys = ",".join(sorted(video_list[0].keys())[:40]) if isinstance(video_list, list) and video_list and isinstance(video_list[0], dict) else "-"
-              stream_list = data.get("streams") if isinstance(data, dict) else None
-              stream_count = len(stream_list) if isinstance(stream_list, list) else "-"
-              stream_item_keys = ",".join(sorted(stream_list[0].keys())[:40]) if isinstance(stream_list, list) and stream_list and isinstance(stream_list[0], dict) else "-"
-              stream_summary = ""
-              if isinstance(stream_list, list) and stream_list and isinstance(stream_list[0], dict):
-                  first_stream = stream_list[0]
-                  safe_fields = ("id", "title", "status", "isLive", "startedAt", "endedAt", "watchUrl")
-                  safe_values = []
-                  for field in safe_fields:
-                      value = first_stream.get(field)
-                      if value is not None:
-                          safe_values.append(f"{field}={str(value)[:180]}")
-                  recording = first_stream.get("recording")
-                  if isinstance(recording, dict):
-                      recording_keys = ",".join(sorted(recording.keys())[:30])
-                      recording_state = {k: recording.get(k) for k in ("status", "state", "isRecording", "enabled", "available", "processed") if k in recording}
-                      stream_summary = ", stream_summary=[" + "; ".join(safe_values) + f"], recording_keys={recording_keys}, recording_state={json.dumps(recording_state, ensure_ascii=False)}"
-                  else:
-                      stream_summary = ", stream_summary=[" + "; ".join(safe_values) + f"], recording_type={type(recording).__name__}"
-              account_totals = ""
-              if path == "/me" and isinstance(data, dict):
-                  live_total = data.get("totalLiveStreamsCount", "-")
-                  video_total = data.get("totalVideosCount", "-")
-                  account_totals = f", account_live_streams={live_total}, account_videos={video_total}"
-              pagination = data.get("pagination", {}) if isinstance(data, dict) else {}
-              pagination_keys = ",".join(sorted(pagination.keys())[:20]) if isinstance(pagination, dict) else "-"
-              pagination_total = pagination.get("total", "-") if isinstance(pagination, dict) else "-"
-              item_keys = ",".join(sorted(data[0].keys())[:30]) if isinstance(data, list) and data and isinstance(data[0], dict) else "-"
-              meta = payload.get("meta", {})
-              meta_keys = ",".join(sorted(meta.keys())[:20]) if isinstance(meta, dict) else "-"
-              ok = payload.get("success") is not False
-              print(f"{path}: HTTP {status}, success={ok}, data_type={type(data).__name__}, count={count}, keys={keys}, videos_count={video_count}, video_item_keys={video_item_keys}, streams_count={stream_count}, stream_item_keys={stream_item_keys}, pagination_total={pagination_total}, pagination_keys={pagination_keys}, item_keys={item_keys}, meta_keys={meta_keys}{account_totals}{stream_summary}")
-              return ok
+          account = get("/me")
+          if account.get("success") is not True:
+              raise SystemExit("DCAST authentication check did not succeed.")
+          account_data = account.get("data") or {}
+          print("DCAST API authentication: OK")
+          print("Account plan:", account_data.get("plan", "not supplied"))
 
-          health_ok = request("/health", auth=False)
-          me_ok = request("/me")
-          videos_ok = request("/videos?limit=1")
-          streams_ok = request("/streams?limit=10")
+          videos = get("/videos?page=1&limit=1")
+          if videos.get("success") is not True:
+              raise SystemExit("DCAST video-library check did not succeed.")
+          print("DCAST video-library access: OK")
 
-          # Read-only checks for each stream's recording; never print download URLs or stream keys.
-          if streams_ok:
-              headers = {"Accept": "application/json", "User-Agent": "Cement-Hranice-Live/1.0", "Authorization": "Bearer " + token}
-              req = urllib.request.Request(base + "/streams?limit=10", headers=headers)
-              try:
-                  with urllib.request.urlopen(req, timeout=25) as response:
-                      stream_payload = json.loads(response.read().decode("utf-8"))
-                  stream_data = stream_payload.get("data", {})
-                  stream_rows = stream_data.get("streams", []) if isinstance(stream_data, dict) else []
-                  for stream in stream_rows:
-                      if not isinstance(stream, dict) or not stream.get("id"):
-                          continue
-                      stream_id = str(stream["id"])
-                      stream_title = str(stream.get("title", "bez názvu"))[:100]
-                      recording_enabled = stream.get("recording")
-                      print(f"RECORDING CHECK: title={stream_title}, recording={recording_enabled}")
-                      for suffix in ("record/status", "recording/qualities"):
-                          endpoint = f"/streams/{stream_id}/{suffix}"
-                          try:
-                              rec_req = urllib.request.Request(base + endpoint, headers=headers)
-                              with urllib.request.urlopen(rec_req, timeout=25) as rec_response:
-                                  rec_payload = json.loads(rec_response.read().decode("utf-8"))
-                              rec_data = rec_payload.get("data")
-                              rec_keys = ",".join(sorted(rec_data.keys())[:30]) if isinstance(rec_data, dict) else "-"
-                              quality_rows = rec_data.get("qualities") if isinstance(rec_data, dict) else None
-                              quality_count = len(quality_rows) if isinstance(quality_rows, list) else "-"
-                              quality_details = []
-                              quality_item_keys = "-"
-                              if isinstance(quality_rows, list) and quality_rows and isinstance(quality_rows[0], dict):
-                                  quality_item_keys = ",".join(sorted(quality_rows[0].keys())[:30])
-                                  for item in quality_rows[:6]:
-                                      if isinstance(item, dict):
-                                          quality_details.append("/".join(str(item.get(k, "-")) for k in ("quality", "height", "ready", "sizeBytes")))
-                              nested_keys = {}
-                              nested_state = {}
-                              if isinstance(rec_data, dict):
-                                  for parent in ("recording", "download", "stream", "source"):
-                                      value = rec_data.get(parent)
-                                      if isinstance(value, dict):
-                                          nested_keys[parent] = ",".join(sorted(value.keys())[:25])
-                                          safe_nested = {}
-                                          for field in ("ready", "onDemand", "completedAt", "sizeBytes", "transcodingStatus"):
-                                              if field in value and not isinstance(value[field], (dict, list)):
-                                                  safe_nested[field] = value[field]
-                                          for field in ("url", "qualitiesUrl", "mkvPath"):
-                                              if field in value:
-                                                  safe_nested[field + "_present"] = bool(value[field])
-                                          nested_state[parent] = safe_nested
-                              quality_readiness = []
-                              if isinstance(quality_rows, list):
-                                  for item in quality_rows[:6]:
-                                      if isinstance(item, dict):
-                                          quality_readiness.append({
-                                              "quality": item.get("quality", item.get("label", "-")),
-                                              "ready": item.get("ready"),
-                                              "downloadUrl_present": bool(item.get("downloadUrl"))
-                                          })
-                              safe_state = {}
-                              if isinstance(rec_data, dict):
-                                  for field in ("status", "state", "isRecording", "recording", "ready", "processingStatus", "assembledOnDemand"):
-                                      value = rec_data.get(field)
-                                      if value is not None and not isinstance(value, (dict, list)):
-                                          safe_state[field] = value
-                              print(f"{endpoint}: HTTP {rec_response.status}, success={rec_payload.get('success') is not False}, data_type={type(rec_data).__name__}, data_keys={rec_keys}, qualities_count={quality_count}, quality_item_keys={quality_item_keys}, quality_details={';'.join(quality_details) or '-'}, quality_readiness={json.dumps(quality_readiness, ensure_ascii=False)}, nested_keys={json.dumps(nested_keys, ensure_ascii=False)}, nested_state={json.dumps(nested_state, ensure_ascii=False)}, state={json.dumps(safe_state, ensure_ascii=False)}")
-                          except urllib.error.HTTPError as error:
-                              print(f"{endpoint}: HTTP {error.code} (záznam zatím nemusí být dostupný)")
-                          except Exception as error:
-                              print(f"{endpoint}: chyba spojení ({type(error).__name__})")
-              except Exception as error:
-                  print(f"RECORDING CHECK: nelze načíst streamy ({type(error).__name__})")
-
-          if not (health_ok and me_ok and videos_ok and streams_ok):
-              sys.exit(1)
-          print("DCAST API: všechna čtyři ověření proběhla úspěšně.")
+          quota = get("/quota")
+          if quota.get("success") is not True:
+              raise SystemExit("DCAST storage-quota check did not succeed.")
+          quota_data = quota.get("data") or {}
+          quota_data = quota_data.get("quota") or quota_data
+          print("DCAST storage-quota access: OK")
+          print("Storage used bytes:", quota_data.get("usedBytes", quota_data.get("used", "not supplied")))
+          print("Storage limit bytes:", quota_data.get("limitBytes", quota_data.get("limit", "not supplied")))
           PY
