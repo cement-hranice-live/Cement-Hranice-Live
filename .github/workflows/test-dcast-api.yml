@@ -17,39 +17,37 @@ jobs:
           import urllib.request
           import urllib.error
 
-          token = os.environ.get("DCAST_API_TOKEN", "").strip()
-          if not token:
-              raise SystemExit("DCAST_API_TOKEN secret is missing or empty.")
-
           base = "https://api.dcast.pro/api/v1"
 
-          def get(path):
-              request = urllib.request.Request(
-                  base + path,
-                  headers={
-                      "Authorization": "Bearer " + token,
-                      "Accept": "application/json",
-                  },
-              )
+          def get(path, authenticated=False):
+              print("Checking endpoint:", path, flush=True)
+              headers = {"Accept": "application/json"}
+              if authenticated:
+                  token = os.environ.get("DCAST_API_TOKEN", "").strip()
+                  if not token:
+                      raise SystemExit("DCAST_API_TOKEN secret is missing or empty.")
+                  headers["Authorization"] = "Bearer " + token
+              request = urllib.request.Request(base + path, headers=headers)
               try:
                   with urllib.request.urlopen(request, timeout=30) as response:
                       payload = json.loads(response.read().decode("utf-8"))
-                      if response.status != 200:
-                          raise SystemExit("DCAST API returned HTTP " + str(response.status))
+                      print("HTTP status:", response.status, flush=True)
                       return payload
               except urllib.error.HTTPError as error:
-                  # Print only the documented error code/message and request ID; never print secrets.
-                  try:
-                      body = json.loads(error.read().decode("utf-8"))
-                      detail = body.get("error") or {}
-                      print("DCAST API HTTP:", error.code)
-                      print("DCAST error code:", detail.get("code", "not supplied"))
-                      print("DCAST error message:", detail.get("message", "not supplied"))
-                  except Exception:
-                      print("DCAST API HTTP:", error.code)
+                  print("Failed endpoint:", path)
+                  print("DCAST API HTTP:", error.code)
+                  print("Content type:", error.headers.get("Content-Type", "not supplied"))
+                  print("Server:", error.headers.get("Server", "not supplied"))
                   request_id = error.headers.get("X-DCAST-Request-Id")
                   if request_id:
                       print("DCAST request ID:", request_id)
+                  try:
+                      body = json.loads(error.read().decode("utf-8"))
+                      detail = body.get("error") or {}
+                      print("DCAST error code:", detail.get("code", "not supplied"))
+                      print("DCAST error message:", detail.get("message", "not supplied"))
+                  except Exception:
+                      print("Response body was not a documented JSON error.")
                   raise SystemExit("DCAST API request was rejected.")
 
           health = get("/health")
@@ -57,7 +55,7 @@ jobs:
               raise SystemExit("DCAST health check did not succeed.")
           print("DCAST API health: OK")
 
-          account = get("/me")
+          account = get("/me", authenticated=True)
           if account.get("success") is not True:
               raise SystemExit("DCAST authentication check did not succeed.")
           account_data = account.get("data") or {}
@@ -65,17 +63,13 @@ jobs:
           print("Account plan:", account_data.get("plan", "not supplied"))
           print("Key scope:", account_data.get("scope", "not supplied"))
 
-          videos = get("/videos?page=1&limit=1")
+          videos = get("/videos?page=1&limit=1", authenticated=True)
           if videos.get("success") is not True:
               raise SystemExit("DCAST video-library check did not succeed.")
           print("DCAST video-library access: OK")
 
-          quota = get("/quota")
+          quota = get("/quota", authenticated=True)
           if quota.get("success") is not True:
               raise SystemExit("DCAST storage-quota check did not succeed.")
-          quota_data = quota.get("data") or {}
-          quota_data = quota_data.get("quota") or quota_data
           print("DCAST storage-quota access: OK")
-          print("Storage used bytes:", quota_data.get("usedBytes", quota_data.get("used", "not supplied")))
-          print("Storage limit bytes:", quota_data.get("limitBytes", quota_data.get("limit", "not supplied")))
           PY
