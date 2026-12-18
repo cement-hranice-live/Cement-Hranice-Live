@@ -143,8 +143,29 @@ def main():
                   + " | watchUrl=" + str(stream.get("watchUrl"))
                   + " | startedAt=" + str(stream.get("startedAt"))
                   + " | endedAt=" + str(stream.get("endedAt")))
-            if not stream_id or stream_id == PERMANENT_STREAM_ID:
-                print("  ARCHIVE SKIP: missing ID or permanent stream")
+            if not stream_id:
+                print("  ARCHIVE SKIP: missing stream ID")
+                continue
+            if stream_id == PERMANENT_STREAM_ID:
+                # Diagnostic only: inspect whether DCAST exposes a downloadable
+                # recording for the permanent player, but never add it to the
+                # match archive (it may contain the manually curated training video).
+                try:
+                    permanent_status = api_get(
+                        "/streams/" + urllib.parse.quote(stream_id, safe="") + "/record/status"
+                    )
+                    permanent_download = permanent_status.get("download") or {}
+                    permanent_stream_status = permanent_status.get("stream") or {}
+                    print("  PERMANENT STREAM RECORD STATUS: download.ready="
+                          + str(permanent_download.get("ready"))
+                          + " | download.onDemand=" + str(permanent_download.get("onDemand"))
+                          + " | transcodingStatus="
+                          + str(permanent_stream_status.get("transcodingStatus"))
+                          + " | downloadFields=" + ",".join(sorted(permanent_download.keys()))
+                          + " | streamFields=" + ",".join(sorted(permanent_stream_status.keys())))
+                except urllib.error.HTTPError as error:
+                    print("  PERMANENT STREAM RECORD STATUS: HTTP " + str(error.code))
+                print("  ARCHIVE SKIP: permanent player preserved; diagnostic only")
                 continue
             if stream.get("isLive") is True or str(stream.get("status", "")).upper() == "LIVE":
                 print("  ARCHIVE SKIP: stream is live")
