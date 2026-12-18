@@ -878,7 +878,7 @@ function renderResults(){
     .filter(m=>m.score && String(m.score).trim()!=="")
     .filter(m=>activeResultsFilter==="vse" || m.category===activeResultsFilter)
     .sort((a,b)=>(b.date.getTime()||0)-(a.date.getTime()||0))
-    .slice(0,10);
+    ;
 
   const target=document.getElementById("results");
   target.innerHTML=completed.length
