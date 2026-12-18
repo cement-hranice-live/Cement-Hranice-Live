@@ -162,7 +162,8 @@ def main():
                           + " | transcodingStatus="
                           + str(permanent_stream_status.get("transcodingStatus"))
                           + " | downloadFields=" + ",".join(sorted(permanent_download.keys()))
-                          + " | streamFields=" + ",".join(sorted(permanent_stream_status.keys())))
+                          + " | streamFields=" + ",".join(sorted(permanent_stream_status.keys()))
+                          + " | mkvPath=" + repr(permanent_stream_status.get("mkvPath")))
                 except urllib.error.HTTPError as error:
                     print("  PERMANENT STREAM RECORD STATUS: HTTP " + str(error.code))
                 print("  ARCHIVE SKIP: permanent player preserved; diagnostic only")
