@@ -156,9 +156,19 @@ def main():
                     )
                     permanent_download = permanent_status.get("download") or {}
                     permanent_stream_status = permanent_status.get("stream") or {}
+                    recording_id = permanent_download.get("recordingId")
                     print("  PERMANENT STREAM RECORD STATUS: download.ready="
                           + str(permanent_download.get("ready"))
                           + " | download.onDemand=" + str(permanent_download.get("onDemand"))
+                          + " | recordingId=" + str(recording_id)
+                          + " | completedAt=" + str(permanent_download.get("completedAt"))
+                          + " | sizeBytes=" + str(permanent_download.get("sizeBytes"))
+                          + " | downloadUrlHost="
+                          + str(urllib.parse.urlparse(str(permanent_download.get("url") or "")).netloc or "(none)")
+                          + " | downloadUrlPath="
+                          + str(urllib.parse.urlparse(str(permanent_download.get("url") or "")).path or "(none)")
+                          + " | qualitiesUrlHost="
+                          + str(urllib.parse.urlparse(str(permanent_download.get("qualitiesUrl") or "")).netloc or "(none)")
                           + " | transcodingStatus="
                           + str(permanent_stream_status.get("transcodingStatus"))
                           + " | downloadFields=" + ",".join(sorted(permanent_download.keys()))
@@ -239,7 +249,7 @@ def main():
         print("DCAST VIDEO LIBRARY: responseFields=" + ",".join(sorted(video_data.keys())))
         video_lists = [
             (key, value) for key, value in video_data.items()
-            if isinstance(value, list) and value and all(isinstance(item, dict) for item in value)
+            if isinstance(value, list) and all(isinstance(item, dict) for item in value)
         ]
         if not video_lists:
             print("DCAST VIDEO LIBRARY: no video list found on first page")
