@@ -231,6 +231,38 @@ def main():
 
     update_live_stream(live_streams)
 
+    # Diagnostic-only inspection of DCAST's separate video library.
+    # Do not publish or alter archive entries until the API response schema
+    # and playback URLs have been verified.
+    try:
+        video_data = api_get("/videos?page=1&limit=100")
+        print("DCAST VIDEO LIBRARY: responseFields=" + ",".join(sorted(video_data.keys())))
+        video_lists = [
+            (key, value) for key, value in video_data.items()
+            if isinstance(value, list) and value and all(isinstance(item, dict) for item in value)
+        ]
+        if not video_lists:
+            print("DCAST VIDEO LIBRARY: no video list found on first page")
+        for list_name, videos in video_lists:
+            print("DCAST VIDEO LIBRARY: list=" + list_name + " | count=" + str(len(videos)))
+            for video in videos:
+                safe_fields = (
+                    "id", "title", "name", "status", "state", "createdAt",
+                    "updatedAt", "duration", "watchUrl", "playbackUrl", "url",
+                )
+                details = []
+                for field in safe_fields:
+                    value = video.get(field)
+                    if value is not None and not isinstance(value, (dict, list)):
+                        details.append(field + "=" + str(value)[:240])
+                print("  DCAST VIDEO: " + " | ".join(details)
+                      + " | fields=" + ",".join(sorted(video.keys())))
+    except urllib.error.HTTPError as error:
+        print("DCAST VIDEO LIBRARY: HTTP " + str(error.code))
+    except (ValueError, RuntimeError) as error:
+        print("DCAST VIDEO LIBRARY: diagnostic failed: "
+              + type(error).__name__ + " " + str(error)[:200])
+
     # Preserve manually curated items (including the training video).
     manual_items = [
         item for item in archive
