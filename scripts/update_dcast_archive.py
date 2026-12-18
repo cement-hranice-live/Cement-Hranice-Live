@@ -174,6 +174,41 @@ def main():
                           + " | downloadFields=" + ",".join(sorted(permanent_download.keys()))
                           + " | streamFields=" + ",".join(sorted(permanent_stream_status.keys()))
                           + " | mkvPath=" + repr(permanent_stream_status.get("mkvPath")))
+
+                    # Inspect documented stream-card settings and recording qualities.
+                    try:
+                        stream_details = api_get(
+                            "/streams/" + urllib.parse.quote(stream_id, safe="")
+                        )
+                        print("  PERMANENT STREAM SETTINGS: newCardPerBroadcast="
+                              + str(stream_details.get("newCardPerBroadcast"))
+                              + " | responseFields=" + ",".join(sorted(stream_details.keys())))
+                    except urllib.error.HTTPError as error:
+                        print("  PERMANENT STREAM SETTINGS: HTTP " + str(error.code))
+
+                    try:
+                        quality_data = api_get(
+                            "/streams/" + urllib.parse.quote(stream_id, safe="")
+                            + "/recording/qualities"
+                        )
+                        qualities = quality_data.get("qualities", [])
+                        print("  PERMANENT RECORDING QUALITIES: count="
+                              + str(len(qualities) if isinstance(qualities, list) else "unknown")
+                              + " | responseFields=" + ",".join(sorted(quality_data.keys())))
+                        if isinstance(qualities, list):
+                            for quality in qualities:
+                                if not isinstance(quality, dict):
+                                    continue
+                                url = urllib.parse.urlparse(str(quality.get("downloadUrl") or ""))
+                                print("    QUALITY: name=" + str(quality.get("quality"))
+                                      + " | height=" + str(quality.get("height"))
+                                      + " | ready=" + str(quality.get("ready"))
+                                      + " | sizeBytes=" + str(quality.get("sizeBytes"))
+                                      + " | downloadHost=" + (url.netloc or "(none)")
+                                      + " | downloadPath=" + (url.path or "(none)")
+                                      + " | fields=" + ",".join(sorted(quality.keys())))
+                    except urllib.error.HTTPError as error:
+                        print("  PERMANENT RECORDING QUALITIES: HTTP " + str(error.code))
                 except urllib.error.HTTPError as error:
                     print("  PERMANENT STREAM RECORD STATUS: HTTP " + str(error.code))
                 print("  ARCHIVE SKIP: permanent player preserved; diagnostic only")
