@@ -458,6 +458,30 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .archive-folder[open] summary:after{content:"−"}.archive-count{font-size:12px;color:var(--muted);font-weight:600}
 .archive-items{padding:0 14px 14px;display:grid;gap:8px}.archive-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:11px;background:rgba(255,255,255,.055);color:var(--text);text-decoration:none;border:1px solid rgba(255,255,255,.07)}
 .archive-item:hover{background:rgba(255,255,255,.1)}.archive-item strong{display:block;font-size:14px}.archive-item small{display:block;color:var(--muted);margin-top:3px}.archive-item .play{color:var(--accent);font-size:12px;font-weight:800;white-space:nowrap}
+
+/* ARCHIV – výrazné karty složek ve stylu ostatních kategorií */
+.archive-folders{gap:16px}
+.archive-folder{
+  position:relative;
+  border:1px solid rgba(103,190,255,.34);
+  border-top:3px solid var(--acid);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(13,57,104,.94),rgba(4,18,37,.98) 72%);
+  box-shadow:0 18px 42px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.07);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.archive-folder:nth-child(2){border-top-color:var(--orange)}
+.archive-folder:hover{transform:translateY(-2px);border-color:rgba(103,190,255,.65);box-shadow:0 22px 48px rgba(0,0,0,.38),0 0 22px rgba(33,165,255,.12)}
+.archive-folder summary{min-height:76px;padding:20px 19px;color:#f5f9ff;font-size:clamp(15px,2vw,18px);letter-spacing:.1px}
+.archive-folder summary:after{content:"＋";display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(156,227,255,.35);border-radius:9px;background:rgba(33,165,255,.12);color:var(--ice);font-size:19px}
+.archive-folder[open] summary:after{content:"−";background:rgba(196,244,91,.13);border-color:rgba(196,244,91,.4);color:var(--acid)}
+.archive-count{padding:5px 9px;border:1px solid rgba(156,227,255,.18);border-radius:20px;background:rgba(2,13,28,.48);color:#b9d7f5;font-size:11px;white-space:nowrap}
+.archive-items{padding:0 14px 15px}
+.archive-item{border:1px solid rgba(112,177,231,.2);background:linear-gradient(110deg,rgba(18,55,91,.78),rgba(5,22,43,.78));color:#f5f9ff}
+.archive-item:hover{border-color:rgba(103,190,255,.48);background:linear-gradient(110deg,rgba(22,79,128,.86),rgba(7,31,57,.9))}
+.archive-item .play{color:var(--acid)}
+@media(max-width:640px){.archive-folders{grid-template-columns:1fr;gap:12px}.archive-folder summary{min-height:68px;padding:16px;font-size:15px}}
+
 </style>
 </head>
 <body>
