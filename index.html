@@ -482,6 +482,34 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .archive-item .play{color:var(--acid)}
 @media(max-width:640px){.archive-folders{grid-template-columns:1fr;gap:12px}.archive-folder summary{min-height:68px;padding:16px;font-size:15px}}
 
+
+/* ARCHIV – samostatná barevná identita obou složek */
+.archive-folder{
+  border:1px solid rgba(190,150,255,.48);
+  border-top:4px solid #bd8cff;
+  background:linear-gradient(135deg,rgba(68,35,112,.97),rgba(25,13,48,.99) 76%);
+  box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.09);
+}
+.archive-folder:nth-child(2){
+  border-color:rgba(255,174,104,.48);
+  border-top:4px solid #ffad66;
+  background:linear-gradient(135deg,rgba(124,58,25,.97),rgba(48,21,13,.99) 76%);
+}
+.archive-folder:hover{border-color:rgba(210,180,255,.8);box-shadow:0 20px 44px rgba(0,0,0,.4),0 0 24px rgba(170,112,255,.17)}
+.archive-folder:nth-child(2):hover{border-color:rgba(255,194,139,.82);box-shadow:0 20px 44px rgba(0,0,0,.4),0 0 24px rgba(255,145,72,.17)}
+.archive-folder summary:after{border-color:rgba(210,180,255,.48);background:rgba(164,112,230,.2);color:#e0c8ff}
+.archive-folder:nth-child(2) summary:after{border-color:rgba(255,194,139,.48);background:rgba(255,145,72,.18);color:#ffd2ad}
+.archive-folder[open] summary:after{background:rgba(210,180,255,.2);border-color:rgba(210,180,255,.62);color:#e8d8ff}
+.archive-folder:nth-child(2)[open] summary:after{background:rgba(255,174,104,.2);border-color:rgba(255,194,139,.62);color:#ffe0c5}
+.archive-count{border-color:rgba(225,205,255,.24);background:rgba(20,8,39,.48);color:#e0ceff}
+.archive-folder:nth-child(2) .archive-count{border-color:rgba(255,205,170,.25);background:rgba(45,16,7,.48);color:#ffd5b5}
+.archive-item{border-color:rgba(190,150,255,.24);background:linear-gradient(110deg,rgba(73,43,112,.78),rgba(30,17,51,.88));}
+.archive-item:hover{border-color:rgba(210,180,255,.58);background:linear-gradient(110deg,rgba(94,57,145,.88),rgba(39,22,66,.94))}
+.archive-folder:nth-child(2) .archive-item{border-color:rgba(255,174,104,.24);background:linear-gradient(110deg,rgba(119,59,27,.78),rgba(52,24,14,.9))}
+.archive-folder:nth-child(2) .archive-item:hover{border-color:rgba(255,194,139,.58);background:linear-gradient(110deg,rgba(151,75,32,.88),rgba(68,29,15,.94))}
+.archive-item .play{color:#e0c8ff}
+.archive-folder:nth-child(2) .archive-item .play{color:#ffd0a8}
+
 </style>
 </head>
 <body>
