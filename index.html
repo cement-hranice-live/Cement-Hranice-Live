@@ -679,6 +679,7 @@ let activeFilter="vse";
 let activeResultsFilter="vse";
 let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let selectedCalendarDate="";
+let calendarInitialized=false;
 
 function get(obj,keys){
   for(const key of keys){
@@ -996,10 +997,12 @@ function render(){
     !m.score &&
     (!Number.isFinite(m.date.getTime()) || m.date>=now)
   );
-  const firstUpcoming=upcoming.find(m=>Number.isFinite(m.date.getTime()));
-  if(firstUpcoming){
-    const firstMonth=new Date(firstUpcoming.date.getFullYear(),firstUpcoming.date.getMonth(),1);
-    if(calendarMonth<new Date(now.getFullYear(),now.getMonth(),1)) calendarMonth=new Date(now.getFullYear(),now.getMonth(),1);
+  if(!calendarInitialized){
+    const firstUpcoming=upcoming.find(m=>Number.isFinite(m.date.getTime()));
+    calendarMonth=firstUpcoming
+      ?new Date(firstUpcoming.date.getFullYear(),firstUpcoming.date.getMonth(),1)
+      :new Date(now.getFullYear(),now.getMonth(),1);
+    calendarInitialized=true;
   }
   renderCalendar();
   const visible=upcoming.filter(m=>
