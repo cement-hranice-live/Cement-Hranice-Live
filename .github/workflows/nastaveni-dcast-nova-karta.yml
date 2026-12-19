@@ -1,0 +1,100 @@
+name: DCAST - zapnout novou kartu pro každý přenos
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_enable:
+        description: "Potvrzuji zapnutí New card per broadcast pro stream Cement Hranice - živě"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dcast-new-card-setting
+  cancel-in-progress: false
+
+jobs:
+  enable-new-card-per-broadcast:
+    if: ${{ inputs.confirm_enable == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bezpečně zapnout nastavení DCAST
+        env:
+          DCAST_API_TOKEN: ${{ secrets.DCAST_API_TOKEN }}
+          DCAST_STREAM_ID: fddfa14e1c19452a08d8b777f69fa212
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          base = "https://api.dcast.pro/api/v1"
+          token = os.environ.get("DCAST_API_TOKEN", "").strip()
+          stream_id = os.environ["DCAST_STREAM_ID"]
+
+          if not token:
+              raise SystemExit("Chybí GitHub Secret DCAST_API_TOKEN.")
+
+          def request(method, path, body=None):
+              headers = {
+                  "Accept": "application/json",
+                  "Authorization": "Bearer " + token,
+                  "User-Agent": "Cement-Hranice-Live/1.0",
+              }
+              data = None
+              if body is not None:
+                  headers["Content-Type"] = "application/json"
+                  data = json.dumps(body).encode("utf-8")
+              req = urllib.request.Request(
+                  base + path, data=data, headers=headers, method=method
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      payload = json.loads(response.read().decode("utf-8"))
+              except urllib.error.HTTPError as error:
+                  print("DCAST API HTTP:", error.code)
+                  try:
+                      detail = json.loads(error.read().decode("utf-8"))
+                      error_data = detail.get("error") or {}
+                      print("DCAST error code:", error_data.get("code", "not supplied"))
+                      print("DCAST error message:", error_data.get("message", "not supplied"))
+                  except Exception:
+                      print("DCAST returned a non-JSON error response.")
+                  raise SystemExit("DCAST request failed; stream setting was not confirmed.")
+              if payload.get("success") is False:
+                  raise SystemExit("DCAST returned success=false.")
+              return payload.get("data") or {}
+
+          path = "/streams/" + stream_id
+          current = request("GET", path)
+          if "newCardPerBroadcast" not in current:
+              raise SystemExit(
+                  "GET stream nevrátil newCardPerBroadcast; pro jistotu nic neměním."
+              )
+
+          current_value = current["newCardPerBroadcast"]
+          print("Stream:", stream_id)
+          print("Aktuální newCardPerBroadcast:", current_value)
+
+          if current_value is True:
+              print("Nastavení už je zapnuté. Není potřeba nic měnit.")
+          elif current_value is False:
+              print("Zapínám newCardPerBroadcast...")
+              updated = request("PATCH", path, {"newCardPerBroadcast": True})
+              if updated.get("newCardPerBroadcast") is False:
+                  raise SystemExit("DCAST po PATCH stále vrací false.")
+              verified = request("GET", path)
+              if verified.get("newCardPerBroadcast") is not True:
+                  raise SystemExit(
+                      "PATCH proběhl, ale následné ověření nepotvrdilo hodnotu true."
+                  )
+              print("OVĚŘENO: newCardPerBroadcast=true")
+          else:
+              raise SystemExit(
+                  "Neznámá hodnota nastavení; pro jistotu nic neměním."
+              )
+          PY
