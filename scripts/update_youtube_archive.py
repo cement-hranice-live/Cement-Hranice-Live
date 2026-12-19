@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Synchronizuje dvě veřejné YouTube playlisty do archiv.json."""
+"""Synchronizuje veřejné YouTube playlisty do archiv.json a odstraňuje smazaná videa."""
 import json
 import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
-from email.utils import parsedate_to_datetime
 
 import requests
 
@@ -15,11 +14,17 @@ PLAYLISTS = {
     "PLKjCxWZsDjuY": "turnaje",
 }
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?playlist_id={}"
+OEMBED_URL = "https://www.youtube.com/oembed"
 ARCHIVE_PATH = Path("archiv.json")
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",
 }
+
+
+def video_id_from_url(value):
+    match = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{6,})", str(value or ""))
+    return match.group(1) if match else None
 
 
 def video_date(value):
@@ -30,6 +35,42 @@ def video_date(value):
         return datetime.now().date().isoformat()
 
 
+def remove_unavailable_videos(archive, session):
+    """Odstraní jen videa, u nichž YouTube jednoznačně vrátí HTTP 404."""
+    kept = []
+    removed = []
+
+    for item in archive:
+        watch = str(item.get("watch", ""))
+        video_id = video_id_from_url(watch)
+
+        # Ne-YouTube záznamy (např. DCAST) ponecháme beze změny.
+        if not video_id or "youtube" not in watch and "youtu.be" not in watch:
+            kept.append(item)
+            continue
+
+        response = session.get(
+            OEMBED_URL,
+            params={"url": f"https://www.youtube.com/watch?v={video_id}", "format": "json"},
+            timeout=25,
+        )
+
+        if response.status_code == 404:
+            removed.append(video_id)
+            print(f"Odstraněno nedostupné YouTube video: {video_id}")
+        elif response.status_code == 200:
+            kept.append(item)
+        else:
+            # Při dočasné chybě nebo omezení API raději nic nemažeme.
+            response.raise_for_status()
+            raise RuntimeError(
+                f"Neočekávaná odpověď YouTube oEmbed pro {video_id}: "
+                f"HTTP {response.status_code}"
+            )
+
+    return kept, removed
+
+
 def main():
     if ARCHIVE_PATH.exists():
         archive = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
@@ -38,16 +79,18 @@ def main():
     else:
         archive = []
 
-    # Stávající záznamy ponecháme; nová videa doplníme podle ID.
+    session = requests.Session()
+    session.headers.update({"User-Agent": "CementHraniceArchive/1.1"})
+
+    # Nejdříve ověříme existující videa. Při chybě kontroly se archiv nezmění.
+    archive, removed = remove_unavailable_videos(archive, session)
+
     by_id = {}
     for item in archive:
-        watch = str(item.get("watch", ""))
-        match = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{6,})", watch)
-        if match:
-            by_id[match.group(1)] = item
+        video_id = video_id_from_url(item.get("watch", ""))
+        if video_id:
+            by_id[video_id] = item
 
-    session = requests.Session()
-    session.headers.update({"User-Agent": "CementHraniceArchive/1.0"})
     found = 0
 
     for playlist_id, category in PLAYLISTS.items():
@@ -76,7 +119,6 @@ def main():
                 "watch": f"https://www.youtube.com/watch?v={video_id}",
             }
             if video_id in by_id:
-                # Aktualizujeme zařazení, ale zachováme ostatní ručně doplněná data.
                 by_id[video_id].update(item)
             else:
                 archive.append(item)
@@ -88,7 +130,10 @@ def main():
         json.dumps(archive, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Archiv obsahuje {len(archive)} videí; nově přidáno {found}.")
+    print(
+        f"Archiv obsahuje {len(archive)} záznamů; "
+        f"nově přidáno {found}, odstraněno {len(removed)}."
+    )
 
 
 if __name__ == "__main__":
