@@ -511,6 +511,51 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .archive-folder:nth-child(2) .archive-item .play{color:#ffd0a8}
 
 
+/* ARCHIV – počty záznamů výrazněji */
+.archive-count{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 11px;
+  border:1px solid rgba(225,205,255,.42);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(164,112,230,.3),rgba(74,38,119,.62));
+  color:#f0e5ff;
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.2px;
+  box-shadow:0 0 16px rgba(170,112,255,.14),inset 0 1px rgba(255,255,255,.1);
+  white-space:nowrap;
+}
+.archive-count b{
+  display:grid;
+  place-items:center;
+  min-width:25px;
+  height:25px;
+  padding:0 6px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#ead8ff,#ad7bf0);
+  color:#281044;
+  font-size:14px;
+  font-weight:950;
+  box-shadow:0 2px 9px rgba(0,0,0,.24);
+}
+.archive-folder:nth-child(2) .archive-count{
+  border-color:rgba(255,205,170,.45);
+  background:linear-gradient(135deg,rgba(255,145,72,.25),rgba(112,49,20,.62));
+  color:#fff0e3;
+  box-shadow:0 0 16px rgba(255,145,72,.13),inset 0 1px rgba(255,255,255,.1);
+}
+.archive-folder:nth-child(2) .archive-count b{
+  background:linear-gradient(145deg,#ffe2c8,#ffad66);
+  color:#54250d;
+}
+@media(max-width:420px){
+  .archive-folder summary{gap:8px}
+  .archive-count{font-size:11px;padding:5px 8px}
+  .archive-count b{min-width:23px;height:23px;font-size:13px}
+}
+
 /* MONTHLY FIXTURE CALENDAR */
 .match-calendar{padding:18px}
 .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -1300,7 +1345,7 @@ async function loadArchive(){
         if(!validVideoURL(url)) return "";
         return '<a class="archive-item" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer"><span><strong>'+escapeHTML(archiveTitle(item))+'</strong><small>'+escapeHTML(item.dateLabel||item.date||"")+'</small></span><span class="play">PŘEHRÁT ↗</span></a>';
       }).join("");
-      return '<details class="archive-folder"'+(folder.id==="liga"?" open":"")+'><summary>'+folder.title+' <span class="archive-count">'+group.length+' záznamů</span></summary><div class="archive-items">'+(rows||'<div class="empty">Zatím zde nejsou žádné záznamy.</div>')+'</div></details>';
+      return '<details class="archive-folder"><summary>'+folder.title+' <span class="archive-count"><b>'+group.length+'</b> záznamů</span></summary><div class="archive-items">'+(rows||'<div class="empty">Zatím zde nejsou žádné záznamy.</div>')+'</div></details>';
     }).join("")+'</div>';
   }catch(error){target.innerHTML='<div class="panel empty">Archiv se nepodařilo načíst.</div>';}
 }
