@@ -510,6 +510,46 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .archive-item .play{color:#e0c8ff}
 .archive-folder:nth-child(2) .archive-item .play{color:#ffd0a8}
 
+
+/* MONTHLY FIXTURE CALENDAR */
+.match-calendar{padding:18px}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.calendar-month-title{font-size:clamp(18px,3vw,24px);font-weight:950;text-transform:capitalize;letter-spacing:-.4px}
+.calendar-nav{display:flex;gap:7px}
+.calendar-nav button{width:38px;height:36px;border:1px solid rgba(125,190,255,.3);border-radius:10px;background:#102f55;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.calendar-nav button:hover{background:#1767a8;border-color:#65bdff}
+.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px;color:#c5d9ee;font-size:11px;font-weight:800}
+.calendar-legend span{display:inline-flex;align-items:center;gap:7px}
+.calendar-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.calendar-dot.mladsi{background:#8acb35}.calendar-dot.starsi{background:#ff922e}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekday{text-align:center;color:#8fb4d8;font-size:10px;font-weight:900;text-transform:uppercase;padding:5px 0}
+.calendar-day{position:relative;min-width:0;min-height:74px;padding:8px 5px;border:1px solid rgba(125,190,255,.15);border-radius:11px;background:rgba(3,17,35,.58);color:#eaf5ff;text-align:left;cursor:pointer;transition:.16s}
+.calendar-day:hover{border-color:#72c7ff;background:rgba(18,65,108,.8);transform:translateY(-1px)}
+.calendar-day.outside{opacity:.3;cursor:default}
+.calendar-day.today{box-shadow:inset 0 0 0 1px #8fcfff}
+.calendar-day.selected{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 0 18px rgba(91,177,255,.18)}
+.calendar-day.has-mladsi{background:linear-gradient(145deg,rgba(74,119,23,.42),rgba(3,17,35,.75))}
+.calendar-day.has-starsi{background:linear-gradient(145deg,rgba(153,76,20,.48),rgba(3,17,35,.75))}
+.calendar-day.has-both{background:linear-gradient(135deg,rgba(92,142,36,.48) 0 49%,rgba(164,81,25,.5) 51% 100%)}
+.calendar-day-number{font-size:13px;font-weight:950}
+.calendar-day-markers{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.calendar-day-markers i{width:8px;height:8px;border-radius:3px;display:block}
+.calendar-day-markers .mladsi{background:#a5e34f}.calendar-day-markers .starsi{background:#ff9b45}
+.calendar-day-count{display:block;margin-top:4px;color:#e5f1ff;font-size:9px;font-weight:800}
+.calendar-detail{margin-top:16px;padding:15px;border:1px solid rgba(112,177,231,.22);border-radius:14px;background:linear-gradient(145deg,rgba(9,35,64,.95),rgba(3,16,32,.96))}
+.calendar-detail h3{margin:0 0 12px;font-size:15px}
+.calendar-match{padding:12px;margin-top:9px;border:1px solid rgba(125,190,255,.18);border-left:4px solid #8acb35;border-radius:10px;background:rgba(4,20,39,.7)}
+.calendar-match.category-starsi{border-left-color:#ff922e}
+.calendar-match .tags{margin-bottom:8px}
+.calendar-match .teams{font-size:13px}
+.calendar-match .team{font-size:13px}
+.calendar-match .match-time{margin-top:8px}
+.calendar-match-link{display:inline-block;margin-top:10px;color:#9bd9ff;font-size:12px;font-weight:900;text-decoration:none}
+.calendar-match-link:hover{text-decoration:underline}
+.calendar-empty{padding:16px;text-align:center;color:#a9bdd5;font-size:13px}
+@media(max-width:640px){.match-calendar{padding:11px}.calendar-grid{gap:3px}.calendar-day{min-height:57px;padding:6px 3px;border-radius:8px}.calendar-day-number{font-size:12px}.calendar-day-markers{gap:3px;margin-top:6px}.calendar-day-markers i{width:6px;height:6px}.calendar-day-count{font-size:8px}.calendar-weekday{font-size:9px}.calendar-toolbar{margin-bottom:11px}.calendar-nav button{width:34px;height:33px}.calendar-detail{padding:11px}.calendar-match{padding:9px}.calendar-match .teams{gap:4px}}
+
 </style>
 </head>
 <body>
@@ -637,6 +677,8 @@ const LIVE_URL="live.json";
 let allMatches=[];
 let activeFilter="vse";
 let activeResultsFilter="vse";
+let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let selectedCalendarDate="";
 
 function get(obj,keys){
   for(const key of keys){
@@ -857,53 +899,122 @@ function matchHTML(m){
   `;
 }
 
+
+function calendarDateKey(date){
+  return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+
+function renderCalendar(){
+  const target=document.getElementById("nextMatch");
+  if(!target) return;
+  const year=calendarMonth.getFullYear();
+  const month=calendarMonth.getMonth();
+  const first=new Date(year,month,1);
+  const lastDay=new Date(year,month+1,0).getDate();
+  const mondayOffset=(first.getDay()+6)%7;
+  const today=new Date();today.setHours(0,0,0,0);
+  const monthMatches=allMatches.filter(m=>
+    Number.isFinite(m.date.getTime()) &&
+    m.date>=today &&
+    m.date.getFullYear()===year &&
+    m.date.getMonth()===month &&
+    !m.score
+  );
+  const byDay=new Map();
+  monthMatches.forEach(m=>{
+    const key=calendarDateKey(m.date);
+    if(!byDay.has(key)) byDay.set(key,[]);
+    byDay.get(key).push(m);
+  });
+  const monthName=new Intl.DateTimeFormat("cs-CZ",{month:"long",year:"numeric"}).format(first);
+  let cells="";
+  const totalCells=Math.ceil((mondayOffset+lastDay)/7)*7;
+  for(let i=0;i<totalCells;i++){
+    const day=i-mondayOffset+1;
+    if(day<1||day>lastDay){
+      cells+='<div class="calendar-day outside" aria-hidden="true"></div>';
+      continue;
+    }
+    const date=new Date(year,month,day);
+    const key=calendarDateKey(date);
+    const games=byDay.get(key)||[];
+    const hasM=games.some(m=>m.category==="mladsi");
+    const hasS=games.some(m=>m.category==="starsi");
+    const classes=["calendar-day"];
+    if(hasM) classes.push("has-mladsi");
+    if(hasS) classes.push("has-starsi");
+    if(hasM&&hasS) classes.push("has-both");
+    if(key===calendarDateKey(today)) classes.push("today");
+    if(key===selectedCalendarDate) classes.push("selected");
+    cells+='<button type="button" class="'+classes.join(" ")+'" data-calendar-date="'+key+'"'+(games.length?' aria-label="'+day+'. '+monthName+', '+games.length+' utkání"':' aria-label="'+day+'. '+monthName+'"')+'>'+
+      '<span class="calendar-day-number">'+day+'</span>'+
+      (games.length?'<span class="calendar-day-markers">'+(hasM?'<i class="mladsi"></i>':'')+(hasS?'<i class="starsi"></i>':'')+'</span><span class="calendar-day-count">'+games.length+' '+(games.length===1?'zápas':games.length<5?'zápasy':'zápasů')+'</span>':'')+
+    '</button>';
+  }
+  const weekdays=["Po","Út","St","Čt","Pá","So","Ne"];
+  const weekdayHTML=weekdays.map(d=>'<div class="calendar-weekday">'+d+'</div>').join("");
+  const selected=selectedCalendarDate&&byDay.has(selectedCalendarDate)?byDay.get(selectedCalendarDate):[];
+  const selectedLabel=selectedCalendarDate?new Intl.DateTimeFormat("cs-CZ",{weekday:"long",day:"numeric",month:"long"}).format(new Date(selectedCalendarDate+"T12:00:00")):"";
+  const detail=selected.length
+    ?'<div class="calendar-detail"><h3>'+escapeHTML(selectedLabel)+'</h3>'+selected.map(m=>
+      '<article class="calendar-match category-'+m.category+'">'+
+        '<div class="tags"><span class="tag category-'+m.category+'">'+categoryName(m)+'</span></div>'+
+        '<div class="teams">'+teamsHTML(m,"small")+'</div>'+
+        '<div class="match-time">'+escapeHTML(timeLabel(m))+'</div>'+
+        (m.venue?'<div class="match-venue">Místo: '+escapeHTML(m.venue)+'</div>':'')+
+        (m.detail?'<a class="calendar-match-link" href="'+safeURL(m.detail)+'" target="_blank" rel="noopener">Detail utkání na ČSH ↗</a>':'')+
+      '</article>'
+    ).join("")+'</div>'
+    :'<div class="calendar-detail calendar-empty">'+(selectedCalendarDate?'Na tento den není naplánované utkání.':'Vyber barevně označený den a zobrazí se podrobnosti utkání.')+'</div>';
+  target.innerHTML='<div class="match-calendar">'+
+    '<div class="calendar-toolbar"><div class="calendar-month-title">'+escapeHTML(monthName)+'</div>'+
+      '<div class="calendar-nav"><button type="button" id="calendarPrev" aria-label="Předchozí měsíc">‹</button><button type="button" id="calendarNext" aria-label="Následující měsíc">›</button></div></div>'+
+    '<div class="calendar-legend"><span><i class="calendar-dot mladsi"></i>Mladší žáci</span><span><i class="calendar-dot starsi"></i>Starší žáci</span></div>'+
+    '<div class="calendar-grid">'+weekdayHTML+cells+'</div>'+detail+
+  '</div>';
+  document.getElementById("calendarPrev").addEventListener("click",()=>{
+    calendarMonth=new Date(year,month-1,1);selectedCalendarDate="";renderCalendar();
+  });
+  document.getElementById("calendarNext").addEventListener("click",()=>{
+    calendarMonth=new Date(year,month+1,1);selectedCalendarDate="";renderCalendar();
+  });
+  target.querySelectorAll("[data-calendar-date]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      selectedCalendarDate=button.dataset.calendarDate;
+      renderCalendar();
+    });
+  });
+}
+
 function render(){
   const now=new Date();
-
   const sorted=[...allMatches].sort((a,b)=>
     (Number.isFinite(a.date.getTime())?a.date.getTime():Infinity)-
     (Number.isFinite(b.date.getTime())?b.date.getTime():Infinity)
   );
-
   const upcoming=sorted.filter(m=>
     !m.score &&
     (!Number.isFinite(m.date.getTime()) || m.date>=now)
   );
-
-  const next=upcoming[0];
-
-  document.getElementById("nextMatch").innerHTML=next
-    ?matchHTML(next)
-    :'<div class="empty">V rozpisu není nalezen další zápas.</div>';
-
+  const firstUpcoming=upcoming.find(m=>Number.isFinite(m.date.getTime()));
+  if(firstUpcoming){
+    const firstMonth=new Date(firstUpcoming.date.getFullYear(),firstUpcoming.date.getMonth(),1);
+    if(calendarMonth<new Date(now.getFullYear(),now.getMonth(),1)) calendarMonth=new Date(now.getFullYear(),now.getMonth(),1);
+  }
+  renderCalendar();
   const visible=upcoming.filter(m=>
     activeFilter==="vse" || m.category===activeFilter
   );
-
   document.getElementById("schedule").innerHTML=visible.length
     ?visible.map(m=>`
       <article class="fixture category-${m.category}">
-
-        <div class="fixture-date">
-          ${escapeHTML(dateLabel(m))}
-          <br>
-          ${escapeHTML(timeLabel(m))}
-        </div>
-
+        <div class="fixture-date">${escapeHTML(dateLabel(m))}<br>${escapeHTML(timeLabel(m))}</div>
         <div class="fixture-teams">
           <div class="fixture-match-teams">${teamsHTML(m,"small")}</div>
-
-          <span class="fixture-category category-text-${m.category}">
-            ${categoryName(m)}
-          </span>
+          <span class="fixture-category category-text-${m.category}">${categoryName(m)}</span>
           ${m.venue?'<div class="fixture-venue">Místo: '+escapeHTML(m.venue)+'</div>':""}
         </div>
-
-        <div class="score">
-          ${m.score?escapeHTML(m.score):"—"}
-        </div>
-
-
+        <div class="score">${m.score?escapeHTML(m.score):"—"}</div>
       </article>
     `).join("")
     :'<div class="panel empty">Pro tuto kategorii nejsou žádná další utkání.</div>';
