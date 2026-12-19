@@ -479,6 +479,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   <a href="#vysledky">Výsledky</a>
   <a href="#rozpis">▦ Rozpis</a>
   <a href="#souteze">Tabulky ČSH</a>
+  <a href="#archiv">Archiv videí</a>
 </nav>
 
 <section id="liveSection" class="live-section">
@@ -562,6 +563,14 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 
 
 
+
+<section id="archiv">
+  <div class="section-head">
+    <h2>Archiv videí</h2>
+    <span class="sub">Záznamy zápasů a turnajů TJ Cement Hranice</span>
+  </div>
+  <div id="archiveList"><div class="panel empty">Načítám archiv videí…</div></div>
+</section>
 
 <footer id="projekt">
   <div class="footer-title">TJ Cement Hranice</div>
@@ -1095,10 +1104,10 @@ function loadLiveStream(){
 
 async function loadArchive(){
   const target=document.getElementById("archiveList");
+  if(!target) return;
   const folders=[
-    {id:"mladsi",title:"Mladší žáci"},
-    {id:"starsi",title:"Starší žáci"},
-    {id:"ostatni",title:"Ostatní videa"}
+    {id:"liga",title:"Ligové zápasy"},
+    {id:"turnaje",title:"Turnaje a přátelská utkání"}
   ];
   try{
     const response=await fetch("archiv.json?v="+Date.now(),{cache:"no-store"});
@@ -1107,20 +1116,25 @@ async function loadArchive(){
     if(!Array.isArray(items)) throw new Error("Archiv má neplatný formát.");
     items.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
     const archiveCategory=item=>{
-      const title=String(item.title||"");
-      if(/^STŽ(?:\s|[-–—:])/i.test(title)) return "starsi";
-      if(/^MLŽ(?:\s|[-–—:])/i.test(title)) return "mladsi";
-      return item.category||"ostatni";
+      const category=String(item.category||"").toLowerCase();
+      return ["liga","ligove","ligové","ligovy"].includes(category) ? "liga" : "turnaje";
     };
-    const archiveTitle=item=>String(item.title||"Záznam utkání").replace(/^(?:STŽ|MLŽ)(?:\s*[-–—:]\s*|\s+)/i,"");
+    const archiveTitle=item=>String(item.title||"Záznam utkání");
+    const validVideoURL=value=>{
+      try{
+        const u=new URL(String(value||""));
+        if(u.protocol!=="https:") return false;
+        return (u.hostname==="youtube.com"||u.hostname==="www.youtube.com"||u.hostname==="youtu.be"||u.hostname==="dcast.tv"||u.hostname==="auth.dcast.tv");
+      }catch{return false;}
+    };
     target.innerHTML='<div class="archive-folders">'+folders.map(folder=>{
       const group=items.filter(item=>archiveCategory(item)===folder.id);
       const rows=group.map(item=>{
         const url=String(item.watch||"");
-        if(!/^https:\/\/(?:dcast\.tv\/watch\/[a-zA-Z0-9]+|auth\.dcast\.tv\/s\/[a-zA-Z0-9]+)$/.test(url)) return "";
-        return '<a class="archive-item" href="'+url+'" target="_blank" rel="noopener"><span><strong>'+escapeHTML(archiveTitle(item))+'</strong><small>'+escapeHTML(item.dateLabel||"")+'</small></span><span class="play">PŘEHRÁT ↗</span></a>';
+        if(!validVideoURL(url)) return "";
+        return '<a class="archive-item" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer"><span><strong>'+escapeHTML(archiveTitle(item))+'</strong><small>'+escapeHTML(item.dateLabel||item.date||"")+'</small></span><span class="play">PŘEHRÁT ↗</span></a>';
       }).join("");
-      return '<details class="archive-folder"'+(folder.id==="ostatni"?" open":"")+'><summary>'+folder.title+' <span class="archive-count">'+group.length+' záznamů</span></summary><div class="archive-items">'+(rows||'<div class="empty">Zatím zde nejsou žádné záznamy.</div>')+'</div></details>';
+      return '<details class="archive-folder"'+(folder.id==="liga"?" open":"")+'><summary>'+folder.title+' <span class="archive-count">'+group.length+' záznamů</span></summary><div class="archive-items">'+(rows||'<div class="empty">Zatím zde nejsou žádné záznamy.</div>')+'</div></details>';
     }).join("")+'</div>';
   }catch(error){target.innerHTML='<div class="panel empty">Archiv se nepodařilo načíst.</div>';}
 }
@@ -1128,6 +1142,7 @@ async function loadArchive(){
 loadMatches();
 loadLive();
 loadLiveStream();
+loadArchive();
 setInterval(updatePenaltyClocks,1000);
 
 setInterval(loadMatches,5*60*1000);
