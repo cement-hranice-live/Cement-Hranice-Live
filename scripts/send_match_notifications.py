@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Odesílá časová upozornění na zápasy Cementu přes OneSignal."""
+import argparse
 import hashlib
 import json
 import os
@@ -21,7 +22,7 @@ MATCHES_PATH = ROOT / "matches.json"
 STATE_PATH = ROOT / ".github" / "onesignal-notification-state.json"
 WEEK_WINDOW = timedelta(hours=6)
 DAY_WINDOW = timedelta(hours=6)
-LIVE_WINDOW = timedelta(minutes=15)
+LIVE_GRACE = timedelta(minutes=7)
 
 
 def git(*args):
@@ -112,9 +113,9 @@ def make_payload(match, kind, event_key, idempotency_key, kickoff):
     }
 
 
-def due_events(matches, now, state):
-    notifications = state["notifications"]
-    due = []
+def scheduled_events(matches, now):
+    """Vrátí všechny platné budoucí události a jejich aktuální termíny."""
+    scheduled = {}
     for match in matches:
         category = str(match.get("category", ""))
         if category not in ("Mladší žáci", "Starší žáci"):
@@ -140,53 +141,24 @@ def due_events(matches, now, state):
             continue
 
         identity = match_identity(match, kickoff)
-        for kind, offset, window in (
-            ("week", timedelta(days=7), WEEK_WINDOW),
-            ("day", timedelta(days=1), DAY_WINDOW),
-            ("live", timedelta(minutes=15), LIVE_WINDOW),
+        for kind, offset in (
+            ("week", timedelta(days=7)),
+            ("day", timedelta(days=1)),
+            ("live", timedelta(minutes=15)),
         ):
-            target = kickoff - offset
-            age = now - target
-            if age < timedelta(0) or age > window:
-                continue
             event_key = f"{identity}:{kind}"
-            if event_key in notifications:
-                continue
-            key = str(uuid.uuid4())
-            payload = make_payload(match, kind, event_key, key, kickoff)
-            notifications[event_key] = {
-                "status": "pending",
-                "idempotency_key": key,
-                "created_at": now.isoformat(),
-                "kickoff_at": kickoff.isoformat(),
-                "payload": payload,
+            scheduled[event_key] = {
+                "match": match,
+                "kind": kind,
+                "kickoff": kickoff,
+                "target": kickoff - offset,
             }
-            due.append(event_key)
-
-    return due
+    return scheduled
 
 
-def main():
-    api_key = os.environ.get("ONESIGNAL_REST_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("Chybí GitHub Actions Secret ONESIGNAL_REST_API_KEY.")
-
-    branch = git("branch", "--show-current").stdout.strip()
-    if branch != "main":
-        raise RuntimeError(
-            f"Upozornění lze odesílat pouze z main, aktuální větev: {branch or '(detached)'}"
-        )
-
-    matches_data = json.loads(MATCHES_PATH.read_text(encoding="utf-8"))
-    if matches_data.get("status") != "success" or not isinstance(matches_data.get("matches"), list):
-        raise RuntimeError("matches.json nemá platný stav success.")
-
-    state = load_state()
-    now = datetime.now(TIME_ZONE)
-    due = due_events(matches_data["matches"], now, state)
-
-    # Již připravené požadavky se opakují se stejným idempotency_key.
-    pending = []
+def reconcile_pending(state, scheduled, now):
+    """Zruší čekající zprávy pro změněné/zrušené zápasy nebo prošlé LIVE okno."""
+    changed = False
     for event_key, entry in state["notifications"].items():
         if entry.get("status") != "pending":
             continue
@@ -194,16 +166,116 @@ def main():
         if now >= kickoff:
             entry["status"] = "expired"
             entry["finished_at"] = now.isoformat()
+            changed = True
             continue
-        pending.append(event_key)
+        current = scheduled.get(event_key)
+        if current is None:
+            entry["status"] = "cancelled"
+            entry["finished_at"] = now.isoformat()
+            entry["reason"] = "Zápas byl změněn nebo odstraněn z aktuálního rozpisu."
+            changed = True
+            continue
+        if current["kind"] == "live" and now - current["target"] > LIVE_GRACE:
+            entry["status"] = "skipped_late"
+            entry["finished_at"] = now.isoformat()
+            entry["reason"] = "Patnáctiminutové upozornění už by přišlo příliš pozdě."
+            changed = True
+    return changed
 
-    # Nově vytvořené události jsou také připravené k odeslání v tomto běhu.
-    pending.extend(due)
 
-    if due or any(
-        entry.get("status") == "expired" and entry.get("finished_at") == now.isoformat()
-        for entry in state["notifications"].values()
-    ):
+def due_events(scheduled, now, state):
+    """Přidá nové události právě v povoleném časovém okně."""
+    notifications = state["notifications"]
+    due = []
+    for event_key, item in scheduled.items():
+        if event_key in notifications:
+            continue
+        kind = item["kind"]
+        age = now - item["target"]
+        window = LIVE_GRACE if kind == "live" else (
+            WEEK_WINDOW if kind == "week" else DAY_WINDOW
+        )
+        if age < timedelta(0) or age > window:
+            continue
+
+        key = str(uuid.uuid4())
+        payload = make_payload(
+            item["match"], kind, event_key, key, item["kickoff"]
+        )
+        notifications[event_key] = {
+            "status": "pending",
+            "idempotency_key": key,
+            "created_at": now.isoformat(),
+            "kickoff_at": item["kickoff"].isoformat(),
+            "payload": payload,
+        }
+        due.append(event_key)
+    return due
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Upozornění na zápasy TJ Cement Hranice.")
+    parser.add_argument(
+        "--dry-run", action="store_true",
+        help="Vypíše plán bez odeslání, uložení stavu nebo potřeby API klíče."
+    )
+    parser.add_argument(
+        "--at", help="Volitelný simulovaný čas ISO 8601 pro bezpečný test."
+    )
+    args = parser.parse_args()
+
+    api_key = os.environ.get("ONESIGNAL_REST_API_KEY", "").strip()
+    if not args.dry_run and not api_key:
+        raise RuntimeError("Chybí GitHub Actions Secret ONESIGNAL_REST_API_KEY.")
+
+    if not args.dry_run:
+        branch = git("branch", "--show-current").stdout.strip()
+        if branch != "main":
+            raise RuntimeError(
+                f"Upozornění lze odesílat pouze z main, aktuální větev: {branch or '(detached)'}"
+            )
+
+    matches_data = json.loads(MATCHES_PATH.read_text(encoding="utf-8"))
+    if matches_data.get("status") != "success" or not isinstance(matches_data.get("matches"), list):
+        raise RuntimeError("matches.json nemá platný stav success.")
+
+    state = load_state()
+    if args.at:
+        now = datetime.fromisoformat(args.at)
+        if now.tzinfo is None:
+            now = now.replace(tzinfo=TIME_ZONE)
+        else:
+            now = now.astimezone(TIME_ZONE)
+    else:
+        now = datetime.now(TIME_ZONE)
+
+    scheduled = scheduled_events(matches_data["matches"], now)
+    state_changed = reconcile_pending(state, scheduled, now)
+    due = due_events(scheduled, now, state)
+    state_changed = state_changed or bool(due)
+
+    # Jediný seznam čekajících položek: nové události se tak nikdy
+    # nepřidají podruhé k již načtené frontě.
+    pending = [
+        event_key for event_key, entry in state["notifications"].items()
+        if entry.get("status") == "pending"
+    ]
+
+    if args.dry_run:
+        print("DRY RUN – žádné upozornění nebude odesláno ani uložen stav.")
+        if not pending:
+            print("V tomto čase není žádné upozornění k odeslání.")
+            return
+        for event_key in pending:
+            entry = state["notifications"][event_key]
+            payload = entry["payload"]
+            print(
+                f"{event_key}: {payload['headings']['cs']} | "
+                f"{payload['contents']['cs']}"
+            )
+        return
+
+    if state_changed:
         # UUID a payload se uloží před síťovým požadavkem. Při timeoutu se
         # příští běh vrátí ke stejnému požadavku se stejným idempotency_key.
         save_state(state)
@@ -229,6 +301,14 @@ def main():
                 f"OneSignal dočasně neodpovídá ({response.status_code}); "
                 "požadavek zůstává připravený pro bezpečné opakování."
             )
+        if 400 <= response.status_code < 500:
+            entry["status"] = "failed"
+            entry["error"] = response.text[:500]
+            entry["finished_at"] = datetime.now(TIME_ZONE).isoformat()
+            changed = True
+            print(f"{event_key}: failed ({response.status_code})")
+            continue
+
         response.raise_for_status()
         result = response.json()
         message_id = result.get("id")
