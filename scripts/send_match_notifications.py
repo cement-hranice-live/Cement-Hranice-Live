@@ -175,10 +175,17 @@ def reconcile_pending(state, scheduled, now):
             entry["reason"] = "Zápas byl změněn nebo odstraněn z aktuálního rozpisu."
             changed = True
             continue
-        if current["kind"] == "live" and now - current["target"] > LIVE_GRACE:
+        window = (
+            LIVE_GRACE if current["kind"] == "live"
+            else WEEK_WINDOW if current["kind"] == "week"
+            else DAY_WINDOW
+        )
+        if now - current["target"] > window:
             entry["status"] = "skipped_late"
             entry["finished_at"] = now.isoformat()
-            entry["reason"] = "Patnáctiminutové upozornění už by přišlo příliš pozdě."
+            entry["reason"] = (
+                "Upozornění už by přišlo mimo povolené časové okno."
+            )
             changed = True
     return changed
 
