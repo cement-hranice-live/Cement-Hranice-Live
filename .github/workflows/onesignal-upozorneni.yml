@@ -1,0 +1,38 @@
+name: OneSignal – upozornění na zápasy Cementu
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+# Sdílí zámek s aktualizací zápasů, aby oba workflow současně
+# nezapisovaly do main.
+concurrency:
+  group: aktualizace-zapasu
+  cancel-in-progress: false
+
+jobs:
+  odeslani:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Stažení projektu
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Nastavení Pythonu
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalace knihovny
+        run: pip install requests
+
+      - name: Kontrola a odeslání upozornění
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: python scripts/send_match_notifications.py
