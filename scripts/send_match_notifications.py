@@ -230,6 +230,8 @@ def main():
         "--at", help="Volitelný simulovaný čas ISO 8601 pro bezpečný test."
     )
     args = parser.parse_args()
+    if args.at and not args.dry_run:
+        parser.error("--at lze použít pouze společně s --dry-run.")
 
     api_key = os.environ.get("ONESIGNAL_REST_API_KEY", "").strip()
     if not args.dry_run and not api_key:
