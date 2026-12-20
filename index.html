@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#061a35">
 <meta name="description" content="TJ Cement Hranice. Přímé přenosy, živé skóre, výsledky a tabulky soutěží.">
 <title>TJ Cement Hranice</title>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <style>
 :root{--bg:#061326;--bg2:#091d38;--panel:#0d2748;--panel2:#102f55;--blue:#1688ed;--cyan:#62c5ff;--lime:#a8e63d;--white:#f5f9ff;--muted:#a9bdd5;--line:rgba(143,190,239,.18);--shadow:0 18px 48px rgba(0,0,0,.28)}
 *{box-sizing:border-box}
@@ -595,6 +596,75 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .calendar-empty{padding:16px;text-align:center;color:#a9bdd5;font-size:13px}
 @media(max-width:640px){.match-calendar{padding:11px}.calendar-grid{gap:3px}.calendar-day{min-height:57px;padding:6px 3px;border-radius:8px}.calendar-day-number{font-size:12px}.calendar-day-markers{gap:3px;margin-top:6px}.calendar-day-markers i{width:6px;height:6px}.calendar-day-count{font-size:8px}.calendar-weekday{font-size:9px}.calendar-toolbar{margin-bottom:11px}.calendar-nav button{width:34px;height:33px}.calendar-detail{padding:11px}.calendar-match{padding:9px}.calendar-match .teams{gap:4px}}
 
+/* ONESIGNAL – PREFERENCE UPOZORNĚNÍ */
+.notification-panel{
+  margin-top:18px;
+  padding:18px;
+  border:1px solid rgba(93,173,237,.28);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(13,43,76,.96),rgba(4,18,37,.98));
+  box-shadow:0 16px 38px rgba(0,0,0,.24);
+}
+.notification-intro{
+  margin:6px 0 14px;
+  color:#b9d1e9;
+  font-size:12px;
+}
+.notification-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.notification-option{
+  min-width:0;
+  padding:14px;
+  border:1px solid rgba(125,190,255,.2);
+  border-radius:13px;
+  background:rgba(2,17,36,.48);
+}
+.notification-option strong{
+  display:block;
+  color:#f5f9ff;
+  font-size:14px;
+}
+.notification-option p{
+  min-height:36px;
+  margin:5px 0 12px;
+  color:#a9bdd5;
+  font-size:11px;
+}
+.notification-toggle{
+  width:100%;
+  min-height:42px;
+  padding:9px 12px;
+  border:1px solid #399ce9;
+  border-radius:9px;
+  background:linear-gradient(135deg,#147bd0,#0d4f91);
+  color:#fff;
+  font-size:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+.notification-toggle[aria-pressed="true"]{
+  border-color:#a8e63d;
+  background:linear-gradient(135deg,#6e9f23,#3c6715);
+}
+.notification-toggle:disabled{
+  opacity:.55;
+  cursor:wait;
+}
+.notification-status{
+  min-height:18px;
+  margin:12px 0 0;
+  color:#b9d1e9;
+  font-size:11px;
+}
+@media(max-width:640px){
+  .notification-panel{padding:13px 10px}
+  .notification-options{grid-template-columns:1fr;gap:8px}
+  .notification-option{padding:12px}
+  .notification-option p{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -608,6 +678,24 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
     <p class="sub">ŽIVĚ • VÝSLEDKY</p>
   </div>
 </header>
+<section id="upozorneni" class="notification-panel" aria-labelledby="notificationTitle">
+  <h2 id="notificationTitle">Upozornění na zápasy</h2>
+  <p class="notification-intro">Vyberte si, která upozornění chcete dostávat. Povolení oznámení se zobrazí až po vašem kliknutí.</p>
+  <div class="notification-options">
+    <div class="notification-option">
+      <strong>Naplánované zápasy</strong>
+      <p>Jedno upozornění 7 dní a druhé 1 den před každým utkáním.</p>
+      <button class="notification-toggle" type="button" data-notification-key="cement_match_alerts" disabled aria-pressed="false">Načítám…</button>
+    </div>
+    <div class="notification-option">
+      <strong>Živý přenos LIVE</strong>
+      <p>Upozornění 15 minut před plánovaným začátkem utkání.</p>
+      <button class="notification-toggle" type="button" data-notification-key="cement_live_alerts" disabled aria-pressed="false">Načítám…</button>
+    </div>
+  </div>
+  <p id="notificationStatus" class="notification-status" role="status" aria-live="polite">Připravuji nastavení upozornění…</p>
+</section>
+
 
 <nav aria-label="Hlavní navigace">
   <a href="#home">⌂ Domů</a>
@@ -718,6 +806,116 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 <script>
 const DATA_URL="matches.json";
 const LIVE_URL="live.json";
+const ONESIGNAL_APP_ID = "32f9614a-25af-49bf-9d26-f4c3d4bbc6da";
+const NOTIFICATION_LABELS = {
+  cement_match_alerts: "upozornění na zápasy",
+  cement_live_alerts: "upozornění na LIVE"
+};
+let oneSignalClient = null;
+let notificationSupported = false;
+let notificationBusy = false;
+let notificationTags = {};
+
+function setNotificationStatus(message) {
+  const status = document.getElementById("notificationStatus");
+  if (status) status.textContent = message;
+}
+
+function renderNotificationPreferences(tags = notificationTags) {
+  notificationTags = { ...tags };
+  document.querySelectorAll("[data-notification-key]").forEach(button => {
+    const key = button.dataset.notificationKey;
+    const enabled = tags[key] === "1";
+    button.textContent = (enabled ? "Vypnout " : "Zapnout ") + NOTIFICATION_LABELS[key];
+    button.setAttribute("aria-pressed", String(enabled));
+    button.disabled = !oneSignalClient || !notificationSupported || notificationBusy;
+  });
+}
+
+async function toggleNotification(button) {
+  if (!oneSignalClient || notificationBusy) return;
+  const key = button.dataset.notificationKey;
+  if (!Object.prototype.hasOwnProperty.call(NOTIFICATION_LABELS, key)) return;
+
+  notificationBusy = true;
+  renderNotificationPreferences(notificationTags);
+  try {
+    const tags = notificationTags;
+    if (tags[key] === "1") {
+      oneSignalClient.User.removeTag(key);
+      const updatedTags = { ...tags };
+      delete updatedTags[key];
+      renderNotificationPreferences(updatedTags);
+      setNotificationStatus("Tato kategorie upozornění je vypnutá.");
+      return;
+    }
+
+    if (!oneSignalClient.Notifications.isPushSupported()) {
+      throw new Error("Tento prohlížeč webová upozornění nepodporuje.");
+    }
+
+    if (!oneSignalClient.Notifications.permission) {
+      const granted = await oneSignalClient.Notifications.requestPermission();
+      if (!granted || !oneSignalClient.Notifications.permission) {
+        throw new Error("Povolení oznámení nebylo uděleno.");
+      }
+    }
+
+    await oneSignalClient.User.PushSubscription.optIn();
+    oneSignalClient.User.addTag(key, "1");
+    renderNotificationPreferences({
+      ...notificationTags,
+      [key]: "1"
+    });
+    setNotificationStatus("Vybraná upozornění jsou zapnutá.");
+  } catch (error) {
+    setNotificationStatus(error && error.message
+      ? error.message
+      : "Nastavení upozornění se nepodařilo změnit.");
+  } finally {
+    notificationBusy = false;
+    renderNotificationPreferences(notificationTags);
+  }
+}
+
+function initNotifications() {
+  document.querySelectorAll("[data-notification-key]").forEach(button => {
+    button.addEventListener("click", () => toggleNotification(button));
+  });
+
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function(OneSignal) {
+    try {
+      await OneSignal.init({
+        appId: ONESIGNAL_APP_ID,
+        serviceWorkerPath: "Cement-Hranice-Live/OneSignalSDKWorker.js",
+        serviceWorkerParam: { scope: "/Cement-Hranice-Live/" }
+      });
+
+      oneSignalClient = OneSignal;
+      notificationSupported = OneSignal.Notifications.isPushSupported();
+      if (!notificationSupported) {
+        renderNotificationPreferences({});
+        setNotificationStatus("Tento prohlížeč webová upozornění nepodporuje.");
+        return;
+      }
+
+      const tags = OneSignal.User.getTags() || {};
+      renderNotificationPreferences(tags);
+      setNotificationStatus(
+        tags.cement_match_alerts === "1" || tags.cement_live_alerts === "1"
+          ? "Nastavení upozornění je načtené."
+          : "Vyberte si, která upozornění chcete dostávat."
+      );
+      OneSignal.User.PushSubscription.addEventListener("change", () => {
+        renderNotificationPreferences(OneSignal.User.getTags() || {});
+      });
+    } catch (error) {
+      setNotificationStatus("Upozornění se nepodařilo načíst. Obnovte stránku a zkuste to znovu.");
+    }
+  });
+}
+
 
 let allMatches=[];
 let activeFilter="vse";
@@ -1349,6 +1547,8 @@ async function loadArchive(){
     }).join("")+'</div>';
   }catch(error){target.innerHTML='<div class="panel empty">Archiv se nepodařilo načíst.</div>';}
 }
+
+initNotifications();
 
 loadMatches();
 loadLive();
