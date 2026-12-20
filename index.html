@@ -1358,7 +1358,7 @@ setInterval(updatePenaltyClocks,1000);
 
 setInterval(loadMatches,5*60*1000);
 setInterval(loadLive,30*1000);
-setInterval(loadLiveStream,30*1000);
+// Dcast iframe se načte pouze jednou; opakované vkládání každých 30 s přerušovalo přehrávání.
 </script>
 </body>
 </html>
