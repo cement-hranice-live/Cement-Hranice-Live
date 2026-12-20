@@ -21,5 +21,12 @@
     "watch": "https://dcast.tv/watch/20bef2a0746c876b3a8ee5c270e4404d",
     "category": "ostatni",
     "source": "dcast"
+  },
+  {
+    "category": "turnaje",
+    "title": "Tj JM Chodov II : SK Žeravice/TJ Cement Hranice",
+    "date": "2026-12-20",
+    "dateLabel": "20. 12. 2026",
+    "watch": "https://www.youtube.com/watch?v=8U7RqlNywoI"
   }
 ]
