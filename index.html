@@ -666,27 +666,67 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   .notification-option p{min-height:0}
 }
 
-/* KOMPAKTNÍ PANEL UPOZORNĚNÍ – pouze vzhled, ovládání zůstává stejné */
+/* KOMPAKTNÍ A BAREVNÝ PANEL UPOZORNĚNÍ – vzhled bez změny funkčnosti */
 .notification-panel{
   margin-top:12px;
-  padding:13px 15px;
-  border-radius:14px;
+  padding:14px 15px;
+  border:1px solid rgba(75,177,255,.55);
+  border-radius:16px;
+  background:linear-gradient(125deg,rgba(13,62,108,.98),rgba(5,27,54,.98) 72%);
+  box-shadow:0 12px 32px rgba(0,0,0,.25),0 0 24px rgba(28,139,230,.12);
 }
 .notification-panel h2{font-size:17px}
-.notification-intro{margin:4px 0 9px;font-size:11px;line-height:1.35}
-.notification-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.notification-option{padding:9px;border-radius:10px}
-.notification-option strong{font-size:11px;line-height:1.3}
-.notification-option p{display:none}
-.notification-toggle{min-height:33px;padding:6px 8px;border-radius:7px;font-size:11px}
-.notification-status{min-height:14px;margin:7px 0 0;font-size:10px}
-@media(max-width:760px){
-  .notification-panel{padding:11px 9px}
+.notification-panel h2:before{background:linear-gradient(var(--ice),var(--electric))}
+.notification-intro{margin:4px 0 10px;font-size:11px;line-height:1.35}
+.notification-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.notification-category{
+  min-width:0;
+  padding:10px;
+  border:1px solid rgba(117,190,255,.34);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(4,23,46,.76),rgba(7,38,69,.82));
+}
+.notification-category--mladsi{border-top:3px solid var(--acid)}
+.notification-category--starsi{border-top:3px solid var(--orange)}
+.notification-category-title{
+  display:block;
+  margin:0 0 8px;
+  color:#f5f9ff;
+  font-size:12px;
+  font-weight:950;
+  letter-spacing:.35px;
+}
+.notification-category-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.notification-option{min-width:0;padding:0;border:0;background:transparent}
+.notification-option strong,.notification-option p{display:none}
+.notification-toggle{
+  width:100%;
+  min-height:34px;
+  padding:6px 7px;
+  border:1px solid #54b7ff;
+  border-radius:8px;
+  background:linear-gradient(135deg,#168ee9,#07529b);
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:inset 0 1px rgba(255,255,255,.16);
+}
+.notification-toggle[aria-pressed="true"]{
+  border-color:#c4f45b;
+  background:linear-gradient(135deg,#8fca35,#4c791b);
+  color:#10210a;
+}
+.notification-toggle:disabled{opacity:.55;cursor:wait}
+.notification-status{min-height:14px;margin:8px 0 0;font-size:10px}
+@media(max-width:520px){
+  .notification-panel{padding:12px 10px}
   .notification-panel h2{font-size:15px}
-  .notification-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .notification-option{padding:8px}
-  .notification-option strong{font-size:11px}
-  .notification-toggle{min-height:31px;font-size:10px}
+  .notification-options{gap:7px}
+  .notification-category{padding:8px}
+  .notification-category-title{font-size:11px}
+  .notification-category-buttons{gap:5px}
+  .notification-toggle{min-height:32px;padding:5px 3px;font-size:10px}
 }
 
 </style>
@@ -706,25 +746,35 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   <h2 id="notificationTitle">Upozornění podle kategorií</h2>
   <p class="notification-intro">Každou kategorii a typ upozornění si můžete zapnout samostatně. Povolení oznámení se zobrazí až po vašem kliknutí.</p>
   <div class="notification-options">
-    <div class="notification-option">
-      <strong>Mladší žáci – zápasy</strong>
-      <p>Upozornění 7 dní a 1 den před každým utkáním mladších žáků.</p>
-      <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
+    <div class="notification-category notification-category--mladsi">
+      <strong class="notification-category-title">MLADŠÍ ŽÁCI</strong>
+      <div class="notification-category-buttons">
+        <div class="notification-option">
+          <strong>Mladší žáci – zápasy</strong>
+          <p>Upozornění 7 dní a 1 den před každým utkáním mladších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+        <div class="notification-option">
+          <strong>Mladší žáci – LIVE</strong>
+          <p>Upozornění 15 minut před začátkem živého přenosu mladších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+      </div>
     </div>
-    <div class="notification-option">
-      <strong>Mladší žáci – LIVE</strong>
-      <p>Upozornění 15 minut před začátkem živého přenosu mladších žáků.</p>
-      <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
-    </div>
-    <div class="notification-option">
-      <strong>Starší žáci – zápasy</strong>
-      <p>Upozornění 7 dní a 1 den před každým utkáním starších žáků.</p>
-      <button class="notification-toggle" type="button" data-notification-key="cement_starsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
-    </div>
-    <div class="notification-option">
-      <strong>Starší žáci – LIVE</strong>
-      <p>Upozornění 15 minut před začátkem živého přenosu starších žáků.</p>
-      <button class="notification-toggle" type="button" data-notification-key="cement_starsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
+    <div class="notification-category notification-category--starsi">
+      <strong class="notification-category-title">STARŠÍ ŽÁCI</strong>
+      <div class="notification-category-buttons">
+        <div class="notification-option">
+          <strong>Starší žáci – zápasy</strong>
+          <p>Upozornění 7 dní a 1 den před každým utkáním starších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_starsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+        <div class="notification-option">
+          <strong>Starší žáci – LIVE</strong>
+          <p>Upozornění 15 minut před začátkem živého přenosu starších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_starsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+      </div>
     </div>
   </div>
   <p id="notificationStatus" class="notification-status" role="status" aria-live="polite">Připravuji nastavení upozornění…</p>
