@@ -74,22 +74,26 @@ def make_payload(match, kind, event_key, idempotency_key, kickoff):
     venue = str(match.get("venue") or "").strip()
     venue_text = f" Místo: {venue}." if venue else ""
 
+    category = str(match.get("category") or "")
+    category_key = "mladsi" if category == "Mladší žáci" else "starsi"
+    category_label = "mladších žáků" if category_key == "mladsi" else "starších žáků"
+
     if kind == "week":
-        heading = "TJ Cement Hranice – zápas za týden"
-        body = f"Za týden hrajeme: {home} – {away}, {date_text} v {time_text}.{venue_text}"
-        tag = "cement_match_alerts"
+        heading = f"TJ Cement Hranice – {category_label}: zápas za týden"
+        body = f"Za týden hrají {category_label}: {home} – {away}, {date_text} v {time_text}.{venue_text}"
+        tag = f"cement_{category_key}_match_alerts"
         target_url = SITE_URL + "#rozpis"
         label = "7 dní před zápasem"
     elif kind == "day":
-        heading = "TJ Cement Hranice – zápas zítra"
-        body = f"Zítra hrajeme: {home} – {away}, {date_text} v {time_text}.{venue_text}"
-        tag = "cement_match_alerts"
+        heading = f"TJ Cement Hranice – {category_label}: zápas zítra"
+        body = f"Zítra hrají {category_label}: {home} – {away}, {date_text} v {time_text}.{venue_text}"
+        tag = f"cement_{category_key}_match_alerts"
         target_url = SITE_URL + "#rozpis"
         label = "1 den před zápasem"
     else:
-        heading = "TJ Cement Hranice – za 15 minut"
-        body = f"Za 15 minut začíná utkání {home} – {away}. Sledujte živý přenos na našem webu."
-        tag = "cement_live_alerts"
+        heading = f"TJ Cement Hranice – {category_label} za 15 minut"
+        body = f"Za 15 minut začíná utkání {category_label}: {home} – {away}. Sledujte živý přenos na našem webu."
+        tag = f"cement_{category_key}_live_alerts"
         target_url = SITE_URL + "#video"
         label = "LIVE 15 minut před zápasem"
 
@@ -106,6 +110,7 @@ def make_payload(match, kind, event_key, idempotency_key, kickoff):
         "url": target_url,
         "data": {
             "event": kind,
+            "category": category,
             "match_date": kickoff.date().isoformat(),
             "match_time": time_text,
             "label": label,
