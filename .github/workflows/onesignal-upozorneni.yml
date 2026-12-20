@@ -9,14 +9,14 @@ on:
 
 # Zámek sdílí pouze produkční běh s aktualizací zápasů.
 concurrency:
-  group: aktualizace-zapasu
+  group: ${{ github.event_name == 'schedule' && 'aktualizace-zapasu' || 'onesignal-pr-checks' }}
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  kontrola_nanečisto:
+  dry_run:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
 
