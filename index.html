@@ -878,6 +878,35 @@ async function toggleNotification(button) {
   }
 }
 
+function renderOneSignalDiagnostics(OneSignal) {
+  if (new URLSearchParams(window.location.search).get("onesignal-debug") !== "1") return;
+
+  let panel = document.getElementById("oneSignalDiagnosticPanel");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "oneSignalDiagnosticPanel";
+    panel.setAttribute("role", "status");
+    panel.style.cssText = "position:fixed;z-index:99999;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;padding:16px;border:2px solid #62c5ff;border-radius:14px;background:#061a35;color:#fff;box-shadow:0 8px 32px #000b;font:14px/1.5 system-ui,sans-serif";
+    const title = document.createElement("strong");
+    title.textContent = "Diagnostika OneSignal – pouze pro kontrolu";
+    title.style.cssText = "display:block;margin-bottom:8px;font-size:15px";
+    const details = document.createElement("div");
+    details.id = "oneSignalDiagnosticDetails";
+    details.style.cssText = "overflow-wrap:anywhere;user-select:text;-webkit-user-select:text";
+    panel.append(title, details);
+    document.body.appendChild(panel);
+  }
+
+  const subscription = OneSignal.User.PushSubscription;
+  const details = document.getElementById("oneSignalDiagnosticDetails");
+  const subscriptionId = subscription && subscription.id;
+  details.textContent =
+    "ID zařízení: " + (subscriptionId || "zatím není dostupné") +
+    " | Oznámení: " + OneSignal.Notifications.permission +
+    " | Odběr aktivní: " + (subscription && subscription.optedIn ? "ano" : "ne") +
+    " | Stav: " + (subscription && subscription.id ? "zařízení nalezeno" : "čeká se na registraci");
+}
+
 function initNotifications() {
   document.querySelectorAll("[data-notification-key]").forEach(button => {
     button.addEventListener("click", () => toggleNotification(button));
@@ -894,6 +923,7 @@ function initNotifications() {
 
       oneSignalClient = OneSignal;
       notificationSupported = OneSignal.Notifications.isPushSupported();
+      renderOneSignalDiagnostics(OneSignal);
       if (!notificationSupported) {
         renderNotificationPreferences({});
         setNotificationStatus("Tento prohlížeč webová upozornění nepodporuje.");
@@ -909,6 +939,7 @@ function initNotifications() {
       );
       OneSignal.User.PushSubscription.addEventListener("change", () => {
         renderNotificationPreferences(OneSignal.User.getTags() || {});
+        renderOneSignalDiagnostics(OneSignal);
       });
     } catch (error) {
       setNotificationStatus("Upozornění se nepodařilo načíst. Obnovte stránku a zkuste to znovu.");
