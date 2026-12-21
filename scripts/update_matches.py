@@ -3,6 +3,7 @@
 # Zpracování podporuje oba veřejné tvary detailních URL používané ČSH.
 # Spouští kontrolní běh po úpravě ukládání dat.
 
+# Official ČSH match schedule source for the live score workflow.
 import json
 import re
 import sys
