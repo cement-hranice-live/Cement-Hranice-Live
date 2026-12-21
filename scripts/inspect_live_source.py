@@ -87,6 +87,27 @@ const fs = require('fs');
 const vm = require('vm');
 const source = fs.readFileSync(0, 'utf8');
 const page = vm.runInNewContext('(' + source + ')', {}, {timeout:8000});
+const root = page && page.data && page.data[0];
+const match = root && root.match;
+console.log('DETAIL_ROOT_KEYS', Object.keys(root || {}));
+console.log('MATCH_KEYS', Object.keys(match || {}));
+if (match && Array.isArray(match.events)) {
+  const groups = {};
+  for (const ev of match.events) {
+    const id = String(ev.competitionMatchEventTypeId ?? 'null');
+    (groups[id] ||= []).push(ev);
+  }
+  for (const [type, events] of Object.entries(groups)) {
+    console.log('EVENT_TYPE_GROUP', type, 'count=', events.length,
+      JSON.stringify(events.slice(0, 5)).slice(0, 3000));
+  }
+}
+for (const [key, value] of Object.entries(root || {})) {
+  if (/event|period|type|team/i.test(key)) {
+    console.log('ROOT_MATCHING_FIELD', key,
+      JSON.stringify(value).slice(0, 3000));
+  }
+}
 const terms = /(event|timeline|matchtime|timeout|penalt|suspension|goal|score|period|half|clock|action)/i;
 let shown = 0;
 function walk(value, path, depth) {
