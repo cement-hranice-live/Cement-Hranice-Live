@@ -893,69 +893,39 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 @media(max-width:640px){.main-nav{gap:3px}.main-nav a{gap:6px;padding:8px 9px;font-size:11px}.main-nav a svg{width:16px;height:16px;flex-basis:16px}}
 
 /* ÚVODNÍ HÁZENKÁŘSKÁ ZNĚLKA – pouze při novém otevření aplikace */
-#cement-splash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#103d6c 0%,#071d38 49%,#020a16 100%);perspective:1000px;opacity:1;animation:cementSplashFade .6s ease-in 3.85s forwards}
-#cement-splash:before{content:"";position:absolute;left:50%;top:50%;width:min(78vw,450px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(135,207,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(135,207,255,.035),0 0 0 62px rgba(135,207,255,.025),0 0 0 100px rgba(135,207,255,.018)}
-#cement-splash .splash-player{position:absolute;left:clamp(12px,8vw,110px);bottom:clamp(38px,13vh,115px);width:clamp(145px,30vw,260px);height:auto;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.42));transform-origin:70% 75%;animation:cementPlayerThrow 1.15s cubic-bezier(.2,.7,.25,1) .18s both}
-#cement-splash .splash-player .player-glow{fill:rgba(95,190,255,.16)}
-#cement-splash .splash-ball{position:absolute;left:clamp(125px,25vw,310px);bottom:clamp(135px,31vh,275px);width:clamp(30px,5vw,48px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 5%,#f4f8ff 12%,#dcecff 48%,#75b9ee 100%);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 18px rgba(113,200,255,.8),0 0 42px rgba(42,149,239,.5);opacity:0;transform-origin:center;animation:cementBallFlight 1.45s cubic-bezier(.25,.68,.2,1) .78s both}
+#cement-splash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#10345a 0%,#071a31 55%,#020a16 100%);opacity:1;animation:cementSplashFade .55s ease-in 3.05s forwards}
+#cement-splash:before{content:"";position:absolute;left:50%;top:50%;width:min(72vw,390px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(135,207,255,.13);border-radius:50%}
+#cement-splash .splash-player{position:absolute;left:50%;bottom:clamp(34px,10vh,90px);width:clamp(145px,29vw,225px);height:auto;overflow:visible;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+#cement-splash .throw-arm{transform-box:view-box;transform-origin:148px 99px;animation:cementArmThrow .72s cubic-bezier(.2,.7,.25,1) .38s both}
+#cement-splash .splash-ball{position:absolute;left:calc(50% + clamp(32px,8vw,62px));bottom:clamp(145px,34vh,270px);width:clamp(27px,4.6vw,43px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 5%,#f4f8ff 12%,#dcecff 48%,#75b9ee 100%);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 14px rgba(113,200,255,.65);opacity:0;transform-origin:center;animation:cementBallFlight 1.25s cubic-bezier(.25,.68,.2,1) .85s both}
 #cement-splash .splash-ball:before,#cement-splash .splash-ball:after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(15,76,132,.72);border-radius:50%;transform:rotate(35deg) scaleX(.55)}
 #cement-splash .splash-ball:after{transform:rotate(-35deg) scaleX(.55)}
-#cement-splash .splash-burst{position:absolute;left:50%;top:50%;width:clamp(150px,34vw,260px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.1);background:radial-gradient(circle,rgba(255,255,255,.95),rgba(92,190,255,.48) 28%,rgba(36,139,230,.12) 58%,transparent 72%);opacity:0;animation:cementBallBurst .65s ease-out 1.92s both}
-#cement-splash img{position:absolute;left:50%;top:50%;width:clamp(112px,28vw,190px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 18px 55px rgba(0,0,0,.5),0 0 38px rgba(57,166,255,.45);transform:translate(-50%,-50%) scale(.08) rotate(-24deg);opacity:0;transform-origin:center;backface-visibility:hidden;animation:cementLogoForm 1.15s cubic-bezier(.16,.78,.22,1) 1.9s both}
-#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(90px,18vw,120px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(12px,2.8vw,16px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.45);opacity:0;animation:cementCaptionIn .65s ease-out 2.85s forwards}
-@keyframes cementPlayerThrow{0%{opacity:0;transform:translate(-24px,22px) rotate(-8deg) scale(.88)}35%{opacity:1;transform:translate(0,0) rotate(3deg) scale(1)}68%{transform:translate(8px,-5px) rotate(-5deg) scale(1.02)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
-@keyframes cementBallFlight{0%{opacity:0;transform:translate(0,0) scale(.72) rotate(0)}12%{opacity:1}72%{opacity:1;transform:translate(calc(50vw - clamp(125px,25vw,310px)),calc(-1 * (50vh - clamp(135px,31vh,275px)))) scale(1.28) rotate(420deg)}100%{opacity:0;transform:translate(calc(50vw - clamp(125px,25vw,310px)),calc(-1 * (50vh - clamp(135px,31vh,275px)))) scale(1.8) rotate(560deg)}}
-@keyframes cementBallBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
-@keyframes cementLogoForm{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.08) rotate(-24deg)}48%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.12) rotate(5deg)}78%{transform:translate(-50%,-50%) scale(.97) rotate(-1deg)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1) rotate(0)}}
-@keyframes cementCaptionIn{to{opacity:1}}
+#cement-splash img{position:absolute;left:50%;top:50%;width:clamp(112px,28vw,190px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 14px 38px rgba(0,0,0,.42);transform:translate(-50%,-50%) scale(.08);opacity:0;transform-origin:center;animation:cementLogoForm .9s cubic-bezier(.16,.78,.22,1) 1.9s both}
+@keyframes cementArmThrow{0%{transform:rotate(-24deg)}55%{transform:rotate(24deg)}100%{transform:rotate(8deg)}}
+@keyframes cementBallFlight{0%{opacity:0;transform:translate(0,0) scale(.7) rotate(0)}12%{opacity:1}72%{opacity:1;transform:translate(calc(-1 * clamp(32px,8vw,62px)),calc(-1 * (50vh - clamp(145px,34vh,270px)))) scale(1.25) rotate(300deg)}100%{opacity:0;transform:translate(calc(-1 * clamp(32px,8vw,62px)),calc(-1 * (50vh - clamp(145px,34vh,270px)))) scale(1.65) rotate(420deg)}}
+@keyframes cementLogoForm{0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes cementSplashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
-@media(max-width:640px){#cement-splash .splash-player{left:4px;bottom:clamp(42px,15vh,120px);width:clamp(145px,43vw,205px)}#cement-splash .splash-ball{left:clamp(105px,29vw,190px);bottom:clamp(125px,30vh,220px)}}
-@media(prefers-reduced-motion:reduce){#cement-splash{animation:none;opacity:0;visibility:hidden}#cement-splash img,#cement-splash .splash-player,#cement-splash .splash-ball,#cement-splash .splash-burst,#cement-splash .splash-caption{animation:none}}
+@media(max-width:640px){#cement-splash .splash-player{bottom:clamp(38px,12vh,95px);width:clamp(145px,43vw,205px)}#cement-splash .splash-ball{bottom:clamp(140px,34vh,225px)}}
+@media(prefers-reduced-motion:reduce){#cement-splash{animation:none;opacity:0;visibility:hidden}#cement-splash img,#cement-splash .splash-player,#cement-splash .throw-arm,#cement-splash .splash-ball{animation:none}}
 </style>
 </head>
 <body>
 <div id="cement-splash" aria-label="TJ Cement Hranice – úvodní házenkářská animace">
-  <svg class="splash-player" viewBox="0 0 300 320" role="img" aria-label="Házenkář čelem k divákovi, připravený vystřelit míč" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="jerseyFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fcff"/><stop offset=".48" stop-color="#c9e6fa"/><stop offset="1" stop-color="#6da9d8"/></linearGradient>
-      <linearGradient id="shortsFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1679c7"/><stop offset="1" stop-color="#063765"/></linearGradient>
-      <linearGradient id="skinFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4c49e"/><stop offset="1" stop-color="#b97853"/></linearGradient>
-      <linearGradient id="armFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6c9a6"/><stop offset="1" stop-color="#b97853"/></linearGradient>
-    </defs>
-    <ellipse class="player-glow" cx="150" cy="294" rx="105" ry="16"/>
-    <!-- nohy v dynamickém výpadu -->
-    <path d="M119 218 Q105 245 81 273 L53 294 Q42 303 51 310 L99 310 Q111 305 116 294 L153 252Z" fill="#174c79" stroke="#0a2b4a" stroke-width="3"/>
-    <path d="M177 218 Q198 243 213 268 L239 291 Q250 301 241 309 L197 309 Q185 305 180 294 L151 253Z" fill="#123e68" stroke="#0a2b4a" stroke-width="3"/>
-    <path d="M52 291 Q35 292 25 302 Q21 309 31 313 L94 313 Q106 311 101 302 L83 291Z" fill="#eaf4fb" stroke="#8eb8d8" stroke-width="3"/>
-    <path d="M208 289 Q226 286 246 297 Q257 304 249 312 L194 313 Q181 310 188 301Z" fill="#eaf4fb" stroke="#8eb8d8" stroke-width="3"/>
-    <!-- trup a dres -->
-    <path d="M111 104 Q130 91 169 99 Q194 108 201 147 L190 224 Q151 241 108 222 L96 150 Q96 119 111 104Z" fill="url(#jerseyFront)" stroke="#d8efff" stroke-width="3"/>
-    <path d="M132 101 L150 120 L168 100 L179 222 Q151 231 119 221Z" fill="#0b4d83" opacity=".92"/>
-    <path d="M110 119 Q150 137 190 119" fill="none" stroke="#ffffff" stroke-width="5" opacity=".8"/>
-    <path d="M145 132 L155 132 L159 186 L141 186Z" fill="#eaf6ff" opacity=".9"/>
-    <path d="M121 221 Q150 232 190 221 L198 250 Q151 267 103 249Z" fill="url(#shortsFront)" stroke="#0a2b4a" stroke-width="3"/>
-    <path d="M150 232 L150 257" stroke="#8bcfff" stroke-width="3" opacity=".8"/>
-    <!-- levá paže vyvažuje pohyb -->
-    <path d="M108 119 Q89 126 78 151 L57 176 Q48 187 58 195 Q68 201 77 190 L111 164 Q128 147 126 130Z" fill="url(#armFront)" stroke="#9c674b" stroke-width="3"/>
-    <path d="M58 179 Q43 179 36 190 L31 202 Q30 211 40 213 L59 201 Q70 194 67 185Z" fill="url(#skinFront)" stroke="#9c674b" stroke-width="2"/>
-    <!-- vrhací paže v perspektivě směrem k divákovi -->
-    <path d="M181 112 Q207 100 219 119 Q231 137 222 155 L206 176 Q196 188 181 177 Q168 166 178 151 L190 135 Q179 128 181 112Z" fill="url(#armFront)" stroke="#9c674b" stroke-width="3"/>
-    <path d="M204 160 Q221 150 239 158 Q258 166 266 183 Q272 196 260 207 Q247 216 234 205 L211 190 Q194 181 204 160Z" fill="url(#skinFront)" stroke="#9c674b" stroke-width="3"/>
-    <path d="M245 173 Q259 166 271 176 Q280 185 273 195 Q265 205 254 197" fill="none" stroke="#f8d3b5" stroke-width="7" stroke-linecap="round"/>
-    <!-- krk a hlava čelem k divákovi -->
-    <path d="M135 82 L135 105 Q150 119 166 103 L164 80Z" fill="url(#skinFront)"/>
-    <ellipse cx="151" cy="57" rx="31" ry="37" fill="url(#skinFront)" stroke="#9c674b" stroke-width="2.5"/>
-    <path d="M121 51 Q119 17 151 15 Q181 17 182 49 Q170 34 153 34 Q137 34 121 51Z" fill="#26394c"/>
-    <path d="M124 49 Q130 38 143 39 M159 39 Q172 38 178 49" fill="none" stroke="#26394c" stroke-width="5" stroke-linecap="round"/>
-    <path d="M137 58 L143 58 M160 58 L166 58" stroke="#24384b" stroke-width="4" stroke-linecap="round"/>
-    <path d="M151 59 L148 70 L154 72" fill="none" stroke="#a56d50" stroke-width="2" stroke-linecap="round"/>
-    <path d="M141 81 Q151 86 162 80" fill="none" stroke="#824f3b" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M132 93 Q151 101 170 92" fill="none" stroke="#f7d8c0" stroke-width="3" opacity=".8"/>
+  <svg class="splash-player" viewBox="0 0 240 300" role="img" aria-label="Jednoduchá silueta házenkáře při hodu" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#d9efff">
+      <circle cx="119" cy="48" r="29"/>
+      <path d="M91 82 Q118 69 145 82 L161 166 Q149 185 119 185 Q88 184 76 166Z"/>
+      <path d="M88 94 Q69 105 58 128 L43 151 Q37 161 46 168 Q55 174 63 164 L91 137 L105 112Z"/>
+      <path d="M83 171 Q105 184 121 184 L112 236 L91 278 Q83 291 69 284 Q59 278 68 264 L88 224Z"/>
+      <path d="M128 181 Q148 177 158 166 L172 222 L194 264 Q202 278 189 285 Q176 291 168 277 L139 238Z"/>
+    </g>
+    <g class="throw-arm" fill="#d9efff">
+      <path d="M143 91 Q165 62 187 72 Q201 78 196 94 L174 116 L163 151 Q159 164 146 159 Q135 154 141 139 L153 108Z"/>
+      <path d="M185 72 Q197 61 207 69 Q216 76 209 87 L198 101 Q190 109 180 101 Q173 93 181 83Z"/>
+    </g>
   </svg>
   <div class="splash-ball" aria-hidden="true"></div>
-  <div class="splash-burst" aria-hidden="true"></div>
   <img src="znak-tj-cement-hranice-1.png?v=3" alt="Originální znak TJ Cement Hranice" onerror="this.style.display='none'">
-  <div class="splash-caption">TJ CEMENT HRANICE</div>
 </div>
 <script>
 (function(){
