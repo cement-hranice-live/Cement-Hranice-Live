@@ -40,6 +40,10 @@ jobs:
       - name: Kontrola syntaxe živého načítání
         run: python -m py_compile scripts/update_live.py
 
+      - name: Regresní test časové osy ČSH
+        if: github.event_name == 'push'
+        run: python scripts/test_live_parser.py
+
       - name: Načtení zápasů
         run: python scripts/update_matches.py
 
