@@ -900,7 +900,9 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 #cement-splash .splash-ball{position:absolute;left:calc(50% + clamp(32px,8vw,62px));bottom:clamp(145px,34vh,270px);width:clamp(27px,4.6vw,43px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 5%,#f4f8ff 12%,#dcecff 48%,#75b9ee 100%);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 14px rgba(113,200,255,.65);opacity:0;transform-origin:center;animation:cementBallFlight 1.25s cubic-bezier(.25,.68,.2,1) .85s both}
 #cement-splash .splash-ball:before,#cement-splash .splash-ball:after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(15,76,132,.72);border-radius:50%;transform:rotate(35deg) scaleX(.55)}
 #cement-splash .splash-ball:after{transform:rotate(-35deg) scaleX(.55)}
-#cement-splash img{position:absolute;left:50%;top:50%;width:clamp(112px,28vw,190px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 14px 38px rgba(0,0,0,.42);transform:translate(-50%,-50%) scale(.08);opacity:0;transform-origin:center;animation:cementLogoForm .9s cubic-bezier(.16,.78,.22,1) 1.9s both}
+#cement-splash img{position:absolute;left:50%;top:calc(50% - 24px);width:clamp(155px,40vw,260px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 14px 38px rgba(0,0,0,.42);transform:translate(-50%,-50%) scale(.08);opacity:0;transform-origin:center;animation:cementLogoForm .9s cubic-bezier(.16,.78,.22,1) 1.9s both}
+#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(125px,25vw,155px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(18px,4.6vw,27px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.5);opacity:0;animation:cementCaptionIn .65s ease-out 2.45s forwards}
+@keyframes cementCaptionIn{to{opacity:1}}
 @keyframes cementArmThrow{0%{transform:rotate(-24deg)}55%{transform:rotate(24deg)}100%{transform:rotate(8deg)}}
 @keyframes cementBallFlight{0%{opacity:0;transform:translate(0,0) scale(.7) rotate(0)}12%{opacity:1}72%{opacity:1;transform:translate(calc(-1 * clamp(32px,8vw,62px)),calc(-1 * (50vh - clamp(145px,34vh,270px)))) scale(1.25) rotate(300deg)}100%{opacity:0;transform:translate(calc(-1 * clamp(32px,8vw,62px)),calc(-1 * (50vh - clamp(145px,34vh,270px)))) scale(1.65) rotate(420deg)}}
 @keyframes cementLogoForm{0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
@@ -926,6 +928,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   </svg>
   <div class="splash-ball" aria-hidden="true"></div>
   <img src="znak-tj-cement-hranice-1.png?v=3" alt="Originální znak TJ Cement Hranice" onerror="this.style.display='none'">
+  <div class="splash-caption">TJ CEMENT HRANICE</div>
 </div>
 <script>
 (function(){
