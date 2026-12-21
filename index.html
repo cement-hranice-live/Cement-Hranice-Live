@@ -2148,6 +2148,8 @@ async function loadLive(){
     updated.textContent="Kontrola: "+new Intl.DateTimeFormat("cs-CZ",{
       hour:"2-digit",minute:"2-digit"
     }).format(new Date(data.updatedAt||Date.now()));
+    const fullscreenStage=document.getElementById("video");
+    updateLiveTeamLabels(!!fullscreenStage && (document.fullscreenElement===fullscreenStage || document.webkitFullscreenElement===fullscreenStage));
   }catch(error){
     content.innerHTML='<div class="empty">Veřejný zápis ČSH se nepodařilo načíst.</div>';
     updated.textContent="Stav se nepodařilo ověřit";
