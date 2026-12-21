@@ -67,8 +67,10 @@ def main():
             if not js_response.ok:
                 continue
             js = js_response.text
-            for needle in ("competitionMatchEventTypeId", "competitionMatchEventType",
-                           "timeout", "timeOut", "matchEvents", "match/detail"):
+            for needle in ("competitionMatchEventTypeId", "competitionMatchEventType", "isTwoPunishment", "isTeamTimeout",
+                           "isGoalFromSeven", "isMissedSeven", "isYellowCard",
+                           "isRedCard", "isBlueCard", "timeout", "timeOut",
+                           "matchEvents", "match/detail"):
                 hits = list(re.finditer(re.escape(needle), js, re.I))
                 if hits:
                     print("JS_TOKEN:", asset, needle, "count=", len(hits))
