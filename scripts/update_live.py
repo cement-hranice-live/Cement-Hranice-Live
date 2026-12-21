@@ -21,7 +21,7 @@ DETAIL_RE = re.compile(
 EVENT_TYPES = {
     1: ("goal", "Gól"),
     2: ("goal_7m", "Gól ze sedmičky"),
-    3: ("missed_7m", "Nepromeněná sedmička"),
+    3: ("missed_7m", "Neproměněná sedmička"),
     4: ("two_minutes", "Vyloučení na 2 minuty"),
     5: ("yellow_card", "Žlutá karta"),
     6: ("red_card", "Červená karta"),
