@@ -860,6 +860,23 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   .notification-option p{min-height:0}
 }
 
+
+/* Upozornění bez samostatného vnějšího rámečku – jako ostatní sekce */
+#upozorneni.notification-panel{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#upozorneni.notification-panel h2:before{
+  background:linear-gradient(var(--acid),var(--electric));
+  box-shadow:0 0 18px rgba(33,165,255,.4);
+}
+@media(max-width:640px){
+  #upozorneni.notification-panel{padding:0}
+}
+
 </style>
 </head>
 <body>
