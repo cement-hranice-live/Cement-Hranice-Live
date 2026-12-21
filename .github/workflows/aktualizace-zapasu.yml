@@ -46,7 +46,7 @@ jobs:
       - name: Diagnostika veřejného zápisu ČSH
         run: |
           python scripts/inspect_live_source.py
-          echo "Diagnostika dokončena – ověření datových typů ČSH."
+          echo "Diagnostika dokončena – potvrzení všech typů akcí ČSH."
 
       - name: Kontrola dat
         run: |
