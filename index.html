@@ -1291,6 +1291,28 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   .live-broadcast-stage:fullscreen .live-timeout-dot,
   .live-broadcast-stage:-webkit-full-screen .live-timeout-dot{width:5px;height:5px;flex-basis:5px}
 }
+
+/* Oprava rozložení týmů v celoobrazovkovém režimu */
+.live-broadcast-stage:fullscreen .live-side .team-logo,
+.live-broadcast-stage:-webkit-full-screen .live-side .team-logo,
+.live-broadcast-stage:fullscreen .live-side [class*="team-logo"],
+.live-broadcast-stage:-webkit-full-screen .live-side [class*="team-logo"]{
+  display:none!important;width:0!important;height:0!important;min-width:0!important;
+  margin:0!important;padding:0!important;flex:0 0 0!important;visibility:hidden!important
+}
+/* Domácí tým: timeout vlevo od názvu. Hosté: timeout vpravo od názvu. */
+.live-broadcast-stage:fullscreen .live-side:first-child .live-timeouts,
+.live-broadcast-stage:-webkit-full-screen .live-side:first-child .live-timeouts{order:0!important}
+.live-broadcast-stage:fullscreen .live-side:first-child .live-team-name,
+.live-broadcast-stage:-webkit-full-screen .live-side:first-child .live-team-name{order:1!important}
+.live-broadcast-stage:fullscreen .live-side:first-child .live-team-penalty,
+.live-broadcast-stage:-webkit-full-screen .live-side:first-child .live-team-penalty{order:2!important}
+.live-broadcast-stage:fullscreen .live-side:last-child .live-team-name,
+.live-broadcast-stage:-webkit-full-screen .live-side:last-child .live-team-name{order:0!important}
+.live-broadcast-stage:fullscreen .live-side:last-child .live-team-penalty,
+.live-broadcast-stage:-webkit-full-screen .live-side:last-child .live-team-penalty{order:1!important}
+.live-broadcast-stage:fullscreen .live-side:last-child .live-timeouts,
+.live-broadcast-stage:-webkit-full-screen .live-side:last-child .live-timeouts{order:2!important}
 </style>
 
 </head>
