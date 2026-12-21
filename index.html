@@ -809,43 +809,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
     <p class="sub">ŽIVĚ • VÝSLEDKY</p>
   </div>
 </header>
-<section id="upozorneni" class="notification-panel" aria-labelledby="notificationTitle">
-  <h2 id="notificationTitle">Upozornění podle kategorií</h2>
-  <p class="notification-intro">Každou kategorii a typ upozornění si můžete zapnout samostatně. Povolení oznámení se zobrazí až po vašem kliknutí.</p>
-  <div class="notification-options">
-    <div class="notification-category notification-category--mladsi">
-      <strong class="notification-category-title">MLADŠÍ ŽÁCI</strong>
-      <div class="notification-category-buttons">
-        <div class="notification-option">
-          <strong>Mladší žáci – zápasy</strong>
-          <p>Upozornění 7 dní a 1 den před každým utkáním mladších žáků.</p>
-          <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
-        </div>
-        <div class="notification-option">
-          <strong>Mladší žáci – LIVE</strong>
-          <p>Upozornění 15 minut před začátkem živého přenosu mladších žáků.</p>
-          <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
-        </div>
-      </div>
-    </div>
-    <div class="notification-category notification-category--starsi">
-      <strong class="notification-category-title">STARŠÍ ŽÁCI</strong>
-      <div class="notification-category-buttons">
-        <div class="notification-option">
-          <strong>Starší žáci – zápasy</strong>
-          <p>Upozornění 7 dní a 1 den před každým utkáním starších žáků.</p>
-          <button class="notification-toggle" type="button" data-notification-key="cement_starsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
-        </div>
-        <div class="notification-option">
-          <strong>Starší žáci – LIVE</strong>
-          <p>Upozornění 15 minut před začátkem živého přenosu starších žáků.</p>
-          <button class="notification-toggle" type="button" data-notification-key="cement_starsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p id="notificationStatus" class="notification-status" role="status" aria-live="polite">Připravuji nastavení upozornění…</p>
-</section>
+
 
 
 <nav aria-label="Hlavní navigace">
@@ -856,6 +820,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   <a href="#rozpis">▦ Rozpis</a>
   <a href="#souteze">Tabulky ČSH</a>
   <a href="#archiv">Archiv videí</a>
+  <a href="#upozorneni">Upozornění</a>
 </nav>
 
 <section id="liveSection" class="live-section">
@@ -946,6 +911,44 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
     <span class="sub">Záznamy zápasů a turnajů TJ Cement Hranice</span>
   </div>
   <div id="archiveList"><div class="panel empty">Načítám archiv videí…</div></div>
+</section>
+
+<section id="upozorneni" class="notification-panel" aria-labelledby="notificationTitle">
+  <h2 id="notificationTitle">Upozornění podle kategorií</h2>
+  <p class="notification-intro">Každou kategorii a typ upozornění si můžete zapnout samostatně. Povolení oznámení se zobrazí až po vašem kliknutí.</p>
+  <div class="notification-options">
+    <div class="notification-category notification-category--mladsi">
+      <strong class="notification-category-title">MLADŠÍ ŽÁCI</strong>
+      <div class="notification-category-buttons">
+        <div class="notification-option">
+          <strong>Mladší žáci – zápasy</strong>
+          <p>Upozornění 7 dní a 1 den před každým utkáním mladších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+        <div class="notification-option">
+          <strong>Mladší žáci – LIVE</strong>
+          <p>Upozornění 15 minut před začátkem živého přenosu mladších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_mladsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+      </div>
+    </div>
+    <div class="notification-category notification-category--starsi">
+      <strong class="notification-category-title">STARŠÍ ŽÁCI</strong>
+      <div class="notification-category-buttons">
+        <div class="notification-option">
+          <strong>Starší žáci – zápasy</strong>
+          <p>Upozornění 7 dní a 1 den před každým utkáním starších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_starsi_match_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+        <div class="notification-option">
+          <strong>Starší žáci – LIVE</strong>
+          <p>Upozornění 15 minut před začátkem živého přenosu starších žáků.</p>
+          <button class="notification-toggle" type="button" data-notification-key="cement_starsi_live_alerts" disabled aria-pressed="false">Načítám…</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="notificationStatus" class="notification-status" role="status" aria-live="polite">Připravuji nastavení upozornění…</p>
 </section>
 
 <footer id="projekt">
