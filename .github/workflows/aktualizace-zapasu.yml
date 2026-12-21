@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/update_matches.py"
       - "scripts/inspect_live_source.py"
+      - ".github/workflows/aktualizace-zapasu.yml"
   schedule:
     - cron: "17 */6 * * *"
     - cron: "*/5 6-17 * * 6,0"
