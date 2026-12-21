@@ -1,3 +1,4 @@
+# Diagnostic only: this script inspects a completed public ČSH match without changing live.json.
 import json
 import re
 import subprocess
