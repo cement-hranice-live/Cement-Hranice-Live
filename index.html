@@ -1801,13 +1801,13 @@ async function loadLive(){
           renderLiveTeam(m,m.home,m.homeLogo)+
           '<div class="live-center"><div class="live-period">'+escapeHTML(m.periodLabel||m.period||m.halfName||m.half||"POLOČAS")+'</div>'+
             '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
-            '<div class="live-match-clock">'+escapeHTML(m.matchClock||m.clock||m.elapsedTime||"00:00")+'</div></div>'+
+            '<div class="live-match-clock" title="'+escapeHTML(m.clockDescription||"Čas poslední zaznamenané akce")+'">'+escapeHTML(m.matchClock||m.clock||m.elapsedTime||"00:00")+'</div></div>'+
           renderLiveTeam(m,m.away,m.awayLogo)+
         '</div>'+
         renderLivePenalties(m)+
         renderLiveTimeline(m)+
         (m.venue?'<div class="live-venue">Místo: '+escapeHTML(m.venue)+'</div>':'')+
-        '<div class="live-note">Veřejný zápis ČSH · zobrazený čas závisí na dostupných údajích veřejného zápisu · '+
+        '<div class="live-note">Veřejný zápis ČSH · čas je čas poslední zaznamenané akce (ČSH neposkytuje průběžnou časomíru) · '+
           '<a href="'+safeURL(m.detailUrl)+'" target="_blank" rel="noopener">Úplný zápis ↗</a>'+
         '</div>';
     }
