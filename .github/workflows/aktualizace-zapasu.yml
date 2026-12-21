@@ -5,8 +5,7 @@ on:
   push:
     paths:
       - "scripts/update_matches.py"
-      - "scripts/inspect_live_source.py"
-      - ".github/workflows/aktualizace-zapasu.yml"
+      - "scripts/update_live.py"
   schedule:
     - cron: "17 */6 * * *"
     - cron: "*/5 6-17 * * 6,0"
@@ -42,11 +41,6 @@ jobs:
 
       - name: Aktualizace živého stavu
         run: python scripts/update_live.py
-
-      - name: Diagnostika veřejného zápisu ČSH
-        run: |
-          python scripts/inspect_live_source.py
-          echo "Diagnostika dokončena – potvrzení všech typů akcí ČSH."
 
       - name: Kontrola dat
         run: |
