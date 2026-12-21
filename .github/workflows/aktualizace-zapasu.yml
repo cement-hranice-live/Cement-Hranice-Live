@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aktualizace-zapasu
+  group: cement-data-refresh
   cancel-in-progress: false
 
 jobs:
