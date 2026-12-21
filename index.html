@@ -1366,6 +1366,13 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   .live-broadcast-stage:-webkit-full-screen .live-match-clock{padding:3px;font-size:10px}
 }
 
+/* Skóre mimo celoobrazovku zůstává uprostřed tabule jako původně. */
+.live-team-score{display:none!important}
+.live-broadcast-stage:fullscreen .live-score,
+.live-broadcast-stage:-webkit-full-screen .live-score{display:none!important}
+.live-broadcast-stage:fullscreen .live-team-score,
+.live-broadcast-stage:-webkit-full-screen .live-team-score{display:inline-flex!important}
+
 /* Oprava rozložení týmů v celoobrazovkovém režimu */
 .live-broadcast-stage:fullscreen .live-side .team-logo,
 .live-broadcast-stage:-webkit-full-screen .live-side .team-logo,
@@ -2254,7 +2261,7 @@ async function loadLive(){
       content.innerHTML=
         '<div class="live-scoreboard">'+
           renderLiveTeam({},"TJ Cement Hranice",null,"0")+
-          '<div class="live-center"><div class="live-period">—</div><div class="live-match-clock">00:00</div></div>'+
+          '<div class="live-center"><div class="live-period">—</div><div class="live-score">0 : 0</div><div class="live-match-clock">00:00</div></div>'+
           renderLiveTeam({},"Soupeř",null,"0")+
         '</div>'+
         renderLivePenalties({home:"TJ Cement Hranice",away:"Soupeř"})+
@@ -2267,6 +2274,7 @@ async function loadLive(){
         '<div class="live-scoreboard">'+
           renderLiveTeam(m,m.home,m.homeLogo,(String(m.score||"—").match(/^\s*(\d+)/)||[])[1]||"—")+
           '<div class="live-center"><div class="live-period">'+escapeHTML(m.periodLabel||m.period||m.halfName||m.half||"POLOČAS")+'</div>'+
+            '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
             '<div class="live-match-clock" title="'+escapeHTML(m.clockDescription||"Čas poslední zaznamenané akce")+'">'+escapeHTML(m.matchClock||m.clock||m.elapsedTime||"00:00")+'</div></div>'+
           renderLiveTeam(m,m.away,m.awayLogo,(String(m.score||"—").match(/:\s*(\d+)/)||[])[1]||"—")+
         '</div>'+
