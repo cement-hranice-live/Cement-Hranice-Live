@@ -730,22 +730,39 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 }
 
 
-/* OPRAVA POPISKŮ OVLÁDACÍCH TLAČÍTEK UPOZORNĚNÍ */
+/* VZHLED PANELU UPOZORNĚNÍ – JEDEN VÝRAZNÝ RÁMEČEK, VODOROVNÉ VOLBY */
+.notification-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  padding:12px;
+  border:2px solid #25a8ff;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(0,126,210,.30),rgba(7,38,76,.96) 58%,rgba(0,75,130,.72));
+  box-shadow:0 0 0 3px rgba(37,168,255,.10),0 10px 28px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12);
+}
+.notification-category{
+  min-width:0;
+  padding:10px;
+  border:1px solid rgba(190,224,255,.28);
+  border-radius:12px;
+  background:rgba(2,17,36,.52);
+}
 .notification-category-buttons{
   display:grid;
-  grid-template-columns:1fr;
-  gap:9px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
 }
 .notification-option{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;
-  column-gap:10px;
-  row-gap:3px;
-  padding:9px 10px;
-  border:1px solid rgba(125,190,255,.22);
-  border-radius:9px;
-  background:rgba(2,17,36,.42);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+  min-width:0;
+  padding:9px;
+  border:1px solid rgba(125,190,255,.28);
+  border-radius:10px;
+  background:rgba(5,29,55,.82);
 }
 .notification-option strong{
   display:block;
@@ -755,28 +772,28 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 }
 .notification-option p{
   display:block;
-  grid-column:1;
   min-height:0;
   margin:0;
-  color:#b9cce0;
+  color:#c6d9eb;
   font-size:10px;
   line-height:1.35;
+  flex:1;
 }
 .notification-option .notification-toggle{
-  grid-column:2;
-  grid-row:1 / span 2;
-  width:auto;
-  min-width:76px;
+  width:100%;
+  min-width:0;
   min-height:36px;
-  padding:7px 10px;
+  padding:7px 8px;
   font-size:11px;
 }
 @media(max-width:520px){
+  .notification-options{grid-template-columns:1fr;gap:8px;padding:9px}
+  .notification-category{padding:9px}
   .notification-category-buttons{gap:7px}
-  .notification-option{padding:8px;column-gap:7px}
+  .notification-option{padding:8px}
   .notification-option strong{font-size:11px}
   .notification-option p{font-size:9px}
-  .notification-option .notification-toggle{min-width:68px;min-height:34px;padding:6px}
+  .notification-option .notification-toggle{min-height:34px;padding:6px}
 }
 
 </style>
