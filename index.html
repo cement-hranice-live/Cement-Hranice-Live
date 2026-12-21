@@ -900,6 +900,121 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 @keyframes cementLogoArrive{0%{opacity:0;filter:blur(9px);transform:translateZ(-1100px) scale(.035) rotateY(-32deg) rotateX(14deg)}58%{opacity:1;filter:blur(0);transform:translateZ(55px) scale(1.1) rotateY(7deg) rotateX(-3deg)}82%{transform:translateZ(-9px) scale(.985) rotateY(-2deg) rotateX(1deg)}100%{opacity:1;filter:blur(0);transform:translateZ(0) scale(1) rotateY(0) rotateX(0)}}
 @keyframes cementCaptionIn{to{opacity:1}}
 @keyframes cementSplashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* ULTRA KOMPAKTNÍ REŽIM: PRIORITA JE VIDEO */
+.live-broadcast-stage:fullscreen,
+.live-broadcast-stage:-webkit-full-screen{
+  width:100vw;height:100vh;max-width:none;margin:0;padding:4px;
+  display:flex;flex-direction:column;gap:3px;overflow:hidden;
+  background:#020812;
+}
+.live-broadcast-stage:fullscreen .live-section,
+.live-broadcast-stage:-webkit-full-screen .live-section{flex:0 0 auto;margin:0}
+.live-broadcast-stage:fullscreen .live-panel,
+.live-broadcast-stage:-webkit-full-screen .live-panel{
+  padding:2px 5px;border:0;border-top:2px solid var(--acid);
+  border-radius:5px;box-shadow:none;background:#071a30;
+}
+.live-broadcast-stage:fullscreen .live-topline,
+.live-broadcast-stage:-webkit-full-screen .live-topline,
+.live-broadcast-stage:fullscreen .live-penalties-area,
+.live-broadcast-stage:-webkit-full-screen .live-penalties-area,
+.live-broadcast-stage:fullscreen .live-penalties,
+.live-broadcast-stage:-webkit-full-screen .live-penalties,
+.live-broadcast-stage:fullscreen .live-timeline,
+.live-broadcast-stage:-webkit-full-screen .live-timeline,
+.live-broadcast-stage:fullscreen .live-venue,
+.live-broadcast-stage:-webkit-full-screen .live-venue,
+.live-broadcast-stage:fullscreen .live-note,
+.live-broadcast-stage:-webkit-full-screen .live-note,
+.live-broadcast-stage:fullscreen .live-clock,
+.live-broadcast-stage:-webkit-full-screen .live-clock{display:none!important}
+.live-broadcast-stage:fullscreen .live-scoreboard,
+.live-broadcast-stage:-webkit-full-screen .live-scoreboard{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;min-height:0;height:34px;border:0;border-radius:4px;
+  background:rgba(1,10,22,.92);box-shadow:none;
+}
+.live-broadcast-stage:fullscreen .live-side,
+.live-broadcast-stage:-webkit-full-screen .live-side{
+  min-width:0;height:34px;padding:2px 7px;display:flex;flex-direction:row;
+  justify-content:center;gap:5px;font-size:clamp(10px,1.05vw,14px);
+  line-height:1.05;letter-spacing:0;text-transform:uppercase;
+  background:transparent;box-shadow:none!important;white-space:nowrap;
+}
+.live-broadcast-stage:fullscreen .live-side:first-child,
+.live-broadcast-stage:-webkit-full-screen .live-side:first-child{border:0}
+.live-broadcast-stage:fullscreen .live-side:last-child,
+.live-broadcast-stage:-webkit-full-screen .live-side:last-child{border:0}
+.live-broadcast-stage:fullscreen .live-side img,
+.live-broadcast-stage:-webkit-full-screen .live-side img,
+.live-broadcast-stage:fullscreen .live-timeouts,
+.live-broadcast-stage:-webkit-full-screen .live-timeouts{display:none!important}
+.live-broadcast-stage:fullscreen .live-team-name,
+.live-broadcast-stage:-webkit-full-screen .live-team-name{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34vw;
+}
+.live-broadcast-stage:fullscreen .live-center,
+.live-broadcast-stage:-webkit-full-screen .live-center{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:5px;padding:0 5px;background:transparent;
+}
+.live-broadcast-stage:fullscreen .live-period,
+.live-broadcast-stage:-webkit-full-screen .live-period{
+  min-height:0;padding:2px 4px;font-size:8px;line-height:1;
+  border-radius:3px;letter-spacing:0;white-space:nowrap;
+}
+.live-broadcast-stage:fullscreen .live-score,
+.live-broadcast-stage:-webkit-full-screen .live-score{
+  min-height:0;padding:0 4px;font-size:clamp(19px,2.2vw,27px);
+  line-height:1;letter-spacing:1px;background:transparent;box-shadow:none;
+}
+.live-broadcast-stage:fullscreen .live-match-clock,
+.live-broadcast-stage:-webkit-full-screen .live-match-clock{
+  min-height:0;padding:2px 5px;font-size:11px;line-height:1;
+  border-radius:3px;white-space:nowrap;
+}
+.live-broadcast-stage:fullscreen .video,
+.live-broadcast-stage:-webkit-full-screen .video{
+  flex:1 1 auto;min-height:0;margin:0;display:flex;flex-direction:column;
+  border:0;border-radius:4px;box-shadow:none;background:#000;
+}
+.live-broadcast-stage:fullscreen .video-title,
+.live-broadcast-stage:-webkit-full-screen .video-title{
+  flex:0 0 auto;min-height:25px;padding:3px 7px;font-size:9px;
+  letter-spacing:.6px;border:0;
+}
+.live-broadcast-stage:fullscreen .combined-fullscreen-button,
+.live-broadcast-stage:-webkit-full-screen .combined-fullscreen-button{
+  padding:3px 7px;font-size:9px;line-height:1;border-radius:4px;
+}
+.live-broadcast-stage:fullscreen .video-frame,
+.live-broadcast-stage:-webkit-full-screen .video-frame{
+  flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto;position:relative;
+}
+.live-broadcast-stage:fullscreen .video-frame iframe,
+.live-broadcast-stage:-webkit-full-screen .video-frame iframe{
+  position:absolute;inset:0;width:100%;height:100%;
+}
+@media(max-width:640px){
+ .live-broadcast-stage:fullscreen,
+ .live-broadcast-stage:-webkit-full-screen{padding:2px;gap:2px}
+ .live-broadcast-stage:fullscreen .live-scoreboard,
+ .live-broadcast-stage:-webkit-full-screen .live-scoreboard{height:30px}
+ .live-broadcast-stage:fullscreen .live-side,
+ .live-broadcast-stage:-webkit-full-screen .live-side{height:30px;padding:1px 3px;font-size:9px}
+ .live-broadcast-stage:fullscreen .live-score,
+ .live-broadcast-stage:-webkit-full-screen .live-score{font-size:19px}
+ .live-broadcast-stage:fullscreen .live-match-clock,
+ .live-broadcast-stage:-webkit-full-screen .live-match-clock{font-size:9px;padding:2px 3px}
+ .live-broadcast-stage:fullscreen .live-period,
+ .live-broadcast-stage:-webkit-full-screen .live-period{font-size:7px;padding:2px 3px}
+ .live-broadcast-stage:fullscreen .video-title,
+ .live-broadcast-stage:-webkit-full-screen .video-title{min-height:21px;padding:2px 5px;font-size:8px}
+ .live-broadcast-stage:fullscreen .combined-fullscreen-button,
+ .live-broadcast-stage:-webkit-full-screen .combined-fullscreen-button{font-size:8px;padding:2px 5px}
+}
+
 </style>
 
 <style>
