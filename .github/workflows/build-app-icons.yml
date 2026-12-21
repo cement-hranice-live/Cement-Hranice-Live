@@ -24,7 +24,7 @@ jobs:
           from PIL import Image, ImageOps
           source = Image.open("znak-tj-cement-hranice-1.png").convert("RGBA")
           for size, name in [(192, "cement-icon-192.png"), (512, "cement-icon-512.png"), (180, "apple-touch-icon.png")]:
-              canvas = Image.new("RGBA", (size, size), (6, 26, 53, 255))
+              canvas = Image.new("RGBA", (size, size), (255, 255, 255, 255))
               logo = ImageOps.contain(source, (int(size * 0.88), int(size * 0.88)), Image.Resampling.LANCZOS)
               canvas.alpha_composite(logo, ((size - logo.width) // 2, (size - logo.height) // 2))
               canvas.convert("RGB").save(name, "PNG", optimize=True)
