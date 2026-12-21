@@ -892,20 +892,46 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .main-nav a:focus-visible{outline:2px solid var(--nav-icon);outline-offset:2px}
 @media(max-width:640px){.main-nav{gap:3px}.main-nav a{gap:6px;padding:8px 9px;font-size:11px}.main-nav a svg{width:16px;height:16px;flex-basis:16px}}
 
-/* ÚVODNÍ NÁSTUP LOGA – pouze při novém otevření aplikace */
-#cement-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#103d6c 0%,#071d38 48%,#030d1c 100%);perspective:1100px;opacity:1;animation:cementSplashFade .65s ease-in 2.75s forwards}
-#cement-splash:before{content:"";position:absolute;width:min(78vw,440px);aspect-ratio:1;border:1px solid rgba(135,207,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(135,207,255,.035),0 0 0 62px rgba(135,207,255,.025),0 0 0 100px rgba(135,207,255,.018)}
-#cement-splash img{position:relative;width:clamp(112px,28vw,190px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 18px 55px rgba(0,0,0,.5),0 0 38px rgba(57,166,255,.38);transform-origin:center;backface-visibility:hidden;animation:cementLogoArrive 2.45s cubic-bezier(.2,.62,.25,1) both}
-#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(90px,18vw,120px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(12px,2.8vw,16px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.45);opacity:0;animation:cementCaptionIn .6s ease-out 1.65s forwards}
-@keyframes cementLogoArrive{0%{opacity:0;filter:blur(9px);transform:translateZ(-1100px) scale(.035) rotateY(-32deg) rotateX(14deg)}58%{opacity:1;filter:blur(0);transform:translateZ(55px) scale(1.1) rotateY(7deg) rotateX(-3deg)}82%{transform:translateZ(-9px) scale(.985) rotateY(-2deg) rotateX(1deg)}100%{opacity:1;filter:blur(0);transform:translateZ(0) scale(1) rotateY(0) rotateX(0)}}
+/* ÚVODNÍ HÁZENKÁŘSKÁ ZNĚLKA – pouze při novém otevření aplikace */
+#cement-splash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#103d6c 0%,#071d38 49%,#020a16 100%);perspective:1000px;opacity:1;animation:cementSplashFade .6s ease-in 3.85s forwards}
+#cement-splash:before{content:"";position:absolute;left:50%;top:50%;width:min(78vw,450px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(135,207,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(135,207,255,.035),0 0 0 62px rgba(135,207,255,.025),0 0 0 100px rgba(135,207,255,.018)}
+#cement-splash .splash-player{position:absolute;left:clamp(12px,8vw,110px);bottom:clamp(38px,13vh,115px);width:clamp(145px,30vw,260px);height:auto;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.42));transform-origin:70% 75%;animation:cementPlayerThrow 1.15s cubic-bezier(.2,.7,.25,1) .18s both}
+#cement-splash .splash-player .player-glow{fill:rgba(95,190,255,.16)}
+#cement-splash .splash-ball{position:absolute;left:clamp(125px,25vw,310px);bottom:clamp(135px,31vh,275px);width:clamp(30px,5vw,48px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 5%,#f4f8ff 12%,#dcecff 48%,#75b9ee 100%);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 18px rgba(113,200,255,.8),0 0 42px rgba(42,149,239,.5);opacity:0;transform-origin:center;animation:cementBallFlight 1.45s cubic-bezier(.25,.68,.2,1) .78s both}
+#cement-splash .splash-ball:before,#cement-splash .splash-ball:after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(15,76,132,.72);border-radius:50%;transform:rotate(35deg) scaleX(.55)}
+#cement-splash .splash-ball:after{transform:rotate(-35deg) scaleX(.55)}
+#cement-splash .splash-burst{position:absolute;left:50%;top:50%;width:clamp(150px,34vw,260px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.1);background:radial-gradient(circle,rgba(255,255,255,.95),rgba(92,190,255,.48) 28%,rgba(36,139,230,.12) 58%,transparent 72%);opacity:0;animation:cementBallBurst .65s ease-out 1.92s both}
+#cement-splash img{position:absolute;left:50%;top:50%;width:clamp(112px,28vw,190px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 18px 55px rgba(0,0,0,.5),0 0 38px rgba(57,166,255,.45);transform:translate(-50%,-50%) scale(.08) rotate(-24deg);opacity:0;transform-origin:center;backface-visibility:hidden;animation:cementLogoForm 1.15s cubic-bezier(.16,.78,.22,1) 1.9s both}
+#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(90px,18vw,120px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(12px,2.8vw,16px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.45);opacity:0;animation:cementCaptionIn .65s ease-out 2.85s forwards}
+@keyframes cementPlayerThrow{0%{opacity:0;transform:translate(-24px,22px) rotate(-8deg) scale(.88)}35%{opacity:1;transform:translate(0,0) rotate(3deg) scale(1)}68%{transform:translate(8px,-5px) rotate(-5deg) scale(1.02)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+@keyframes cementBallFlight{0%{opacity:0;transform:translate(0,0) scale(.72) rotate(0)}12%{opacity:1}72%{opacity:1;transform:translate(calc(50vw - clamp(125px,25vw,310px)),calc(-1 * (50vh - clamp(135px,31vh,275px)))) scale(1.28) rotate(420deg)}100%{opacity:0;transform:translate(calc(50vw - clamp(125px,25vw,310px)),calc(-1 * (50vh - clamp(135px,31vh,275px)))) scale(1.8) rotate(560deg)}}
+@keyframes cementBallBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+@keyframes cementLogoForm{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.08) rotate(-24deg)}48%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.12) rotate(5deg)}78%{transform:translate(-50%,-50%) scale(.97) rotate(-1deg)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1) rotate(0)}}
 @keyframes cementCaptionIn{to{opacity:1}}
 @keyframes cementSplashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
-@media(prefers-reduced-motion:reduce){#cement-splash{animation:none;opacity:0;visibility:hidden}#cement-splash img,#cement-splash .splash-caption{animation:none}}
+@media(max-width:640px){#cement-splash .splash-player{left:4px;bottom:clamp(42px,15vh,120px);width:clamp(145px,43vw,205px)}#cement-splash .splash-ball{left:clamp(105px,29vw,190px);bottom:clamp(125px,30vh,220px)}}
+@media(prefers-reduced-motion:reduce){#cement-splash{animation:none;opacity:0;visibility:hidden}#cement-splash img,#cement-splash .splash-player,#cement-splash .splash-ball,#cement-splash .splash-burst,#cement-splash .splash-caption{animation:none}}
 </style>
 </head>
 <body>
-<div id="cement-splash" aria-label="TJ Cement Hranice – úvodní animace">
-  <img src="znak-tj-cement-hranice-1.png?v=3" alt="TJ Cement Hranice" onerror="this.style.display='none'">
+<div id="cement-splash" aria-label="TJ Cement Hranice – úvodní házenkářská animace">
+  <svg class="splash-player" viewBox="0 0 240 260" role="img" aria-label="Silueta házenkáře při hodu" xmlns="http://www.w3.org/2000/svg">
+    <ellipse class="player-glow" cx="118" cy="224" rx="82" ry="15"/>
+    <g fill="#eaf6ff" stroke="#eaf6ff" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="139" cy="48" r="20"/>
+      <path d="M119 76 Q139 65 157 80 L171 130 Q174 145 159 151 L118 143 Q105 138 108 122Z"/>
+      <path d="M122 88 Q99 75 82 59 L48 26 Q40 17 47 10 Q54 3 62 12 L103 43 Q121 53 140 70Z"/>
+      <path d="M151 83 Q173 72 187 55 L202 34 Q208 25 217 31 Q226 37 219 46 L202 77 Q190 96 166 111Z"/>
+      <path d="M117 139 Q99 155 82 181 L53 220 Q45 231 33 224 Q24 218 32 207 L65 158 Q80 132 108 122Z"/>
+      <path d="M157 145 Q175 164 180 190 L191 231 Q194 244 182 247 Q170 250 166 237 L146 202 Q130 181 128 153Z"/>
+      <path d="M43 213 L26 238 Q21 247 31 251 L64 251 Q73 248 68 239 L54 218Z"/>
+      <path d="M176 231 L177 252 Q178 259 189 258 L215 255 Q224 251 217 244 L193 232Z"/>
+    </g>
+    <path d="M42 20 Q57 3 70 21" fill="none" stroke="#62c5ff" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="splash-ball" aria-hidden="true"></div>
+  <div class="splash-burst" aria-hidden="true"></div>
+  <img src="znak-tj-cement-hranice-1.png?v=3" alt="Originální znak TJ Cement Hranice" onerror="this.style.display='none'">
   <div class="splash-caption">TJ CEMENT HRANICE</div>
 </div>
 <script>
