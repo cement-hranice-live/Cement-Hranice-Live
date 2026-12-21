@@ -796,6 +796,70 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   .notification-option .notification-toggle{min-height:34px;padding:6px}
 }
 
+
+/* Sjednocený vzhled upozornění s ostatními kartami webu */
+.notification-panel{
+  padding:19px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(15,43,76,.97),rgba(7,25,48,.98));
+  box-shadow:var(--shadow);
+}
+.notification-panel h2{font-size:clamp(19px,2.5vw,23px)}
+.notification-intro{margin:6px 0 14px;font-size:12px;line-height:1.5}
+.notification-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.notification-category{
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-top:3px solid transparent;
+  border-radius:15px;
+  background:linear-gradient(110deg,rgba(12,39,69,.9),rgba(6,24,46,.86));
+}
+.notification-category--mladsi{
+  border-color:rgba(168,230,61,.38);
+  border-top-color:var(--lime);
+  background:linear-gradient(135deg,rgba(74,119,23,.20),rgba(6,24,46,.92) 72%);
+}
+.notification-category--starsi{
+  border-color:rgba(232,121,34,.4);
+  border-top-color:#e87922;
+  background:linear-gradient(135deg,rgba(153,76,20,.22),rgba(6,24,46,.92) 72%);
+}
+.notification-category-title{font-size:13px;margin-bottom:10px}
+.notification-category--mladsi .notification-category-title{color:#c7f47b}
+.notification-category--starsi .notification-category-title{color:#ffb477}
+.notification-category-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.notification-option{
+  min-width:0;
+  padding:10px;
+  border:1px solid rgba(143,190,239,.16);
+  border-radius:11px;
+  background:rgba(2,17,36,.48);
+}
+.notification-option strong{display:block;color:#f5f9ff;font-size:12px}
+.notification-option p{display:block;min-height:44px;margin:5px 0 10px;color:var(--muted);font-size:10px;line-height:1.4}
+.notification-category--mladsi .notification-toggle{border-color:rgba(168,230,61,.55);background:linear-gradient(135deg,#477a1c,#315714)}
+.notification-category--starsi .notification-toggle{border-color:rgba(255,157,83,.6);background:linear-gradient(135deg,#b95c17,#78370f)}
+.notification-toggle[aria-pressed="true"]{border-color:#c4f45b;background:linear-gradient(135deg,#8fca35,#4c791b);color:#10210a}
+@media(max-width:640px){
+  .notification-panel{padding:15px 12px}
+  .notification-options{grid-template-columns:1fr;gap:9px}
+  .notification-category{padding:11px}
+  .notification-category-buttons{gap:7px}
+  .notification-option{padding:9px}
+  .notification-option p{min-height:0}
+}
+
 </style>
 </head>
 <body>
