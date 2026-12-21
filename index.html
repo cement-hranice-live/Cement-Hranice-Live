@@ -981,6 +981,46 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
  .live-broadcast-stage:-webkit-full-screen .live-score{min-height:42px;font-size:clamp(28px,7vw,42px)}
 }
 @media(prefers-reduced-motion:reduce){.combined-fullscreen-button{transition:none}}
+
+/* KOMPAKTNÍ VÝSLEDKOVÝ PÁSEK V CELOOBRAZOVCE */
+.live-broadcast-stage:fullscreen .live-panel,
+.live-broadcast-stage:-webkit-full-screen .live-panel{padding:5px 8px;border-top-width:2px;border-radius:10px}
+.live-broadcast-stage:fullscreen .live-topline,
+.live-broadcast-stage:-webkit-full-screen .live-topline{display:none}
+.live-broadcast-stage:fullscreen .live-scoreboard,
+.live-broadcast-stage:-webkit-full-screen .live-scoreboard{
+  grid-template-columns:minmax(0,1fr) minmax(92px,.38fr) minmax(0,1fr);
+  min-height:54px;border-radius:8px
+}
+.live-broadcast-stage:fullscreen .live-side,
+.live-broadcast-stage:-webkit-full-screen .live-side{
+  padding:4px 6px;font-size:clamp(11px,1.35vw,16px);line-height:1.1
+}
+.live-broadcast-stage:fullscreen .live-center,
+.live-broadcast-stage:-webkit-full-screen .live-center{gap:2px;padding:3px 5px}
+.live-broadcast-stage:fullscreen .live-period,
+.live-broadcast-stage:-webkit-full-screen .live-period{min-height:14px;padding:1px 4px;font-size:8px}
+.live-broadcast-stage:fullscreen .live-score,
+.live-broadcast-stage:-webkit-full-screen .live-score{padding:3px 2px;font-size:clamp(24px,3vw,34px);letter-spacing:1px}
+.live-broadcast-stage:fullscreen .live-match-clock,
+.live-broadcast-stage:-webkit-full-screen .live-match-clock{min-height:15px;padding:1px 4px;font-size:9px}
+.live-broadcast-stage:fullscreen .live-timeouts,
+.live-broadcast-stage:-webkit-full-screen .live-timeouts{gap:4px;margin-top:3px}
+.live-broadcast-stage:fullscreen .live-timeout-dot,
+.live-broadcast-stage:-webkit-full-screen .live-timeout-dot{width:6px;height:6px}
+.live-broadcast-stage:fullscreen .live-penalties-area,
+.live-broadcast-stage:-webkit-full-screen .live-penalties-area{display:none}
+.live-broadcast-stage:fullscreen .live-penalties,
+.live-broadcast-stage:-webkit-full-screen .live-penalties{display:none}
+@media(max-width:640px){
+ .live-broadcast-stage:fullscreen .live-scoreboard,
+ .live-broadcast-stage:-webkit-full-screen .live-scoreboard{grid-template-columns:minmax(0,1fr) minmax(76px,.42fr) minmax(0,1fr);min-height:48px}
+ .live-broadcast-stage:fullscreen .live-side,
+ .live-broadcast-stage:-webkit-full-screen .live-side{padding:3px 4px;font-size:11px}
+ .live-broadcast-stage:fullscreen .live-score,
+ .live-broadcast-stage:-webkit-full-screen .live-score{font-size:clamp(22px,6vw,29px)}
+}
+
 </style>
 </head>
 <body>
