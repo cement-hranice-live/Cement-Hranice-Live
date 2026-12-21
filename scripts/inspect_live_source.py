@@ -53,6 +53,31 @@ def main():
                         seen.add(key)
                         print("SOURCE_EXCERPT:", needle, excerpt[:700])
 
+    # Prohlédneme stejno-origin JS balíčky ČSH: obsahují názvy typů akcí a API cesty.
+    from urllib.parse import urljoin, urlparse
+    script_urls = []
+    for tag in soup.find_all("script", src=True):
+        asset = urljoin(url, tag.get("src", ""))
+        if urlparse(asset).netloc == urlparse(url).netloc and asset.endswith(".js"):
+            script_urls.append(asset)
+    print("SAME_ORIGIN_JS_ASSETS:", len(script_urls))
+    for asset in script_urls[:15]:
+        try:
+            js_response = requests.get(asset, headers=HEADERS, timeout=15)
+            if not js_response.ok:
+                continue
+            js = js_response.text
+            for needle in ("competitionMatchEventTypeId", "competitionMatchEventType",
+                           "timeout", "timeOut", "matchEvents", "match/detail"):
+                hits = list(re.finditer(re.escape(needle), js, re.I))
+                if hits:
+                    print("JS_TOKEN:", asset, needle, "count=", len(hits))
+                    for hit in hits[:2]:
+                        excerpt = re.sub(r"\\s+", " ", js[max(0,hit.start()-260):hit.start()+620])
+                        print("JS_EXCERPT:", needle, excerpt[:900])
+        except requests.RequestException as error:
+            print("JS_FETCH_ERROR:", asset, str(error)[:180])
+
     # Struktura HTML uzlů obsahujících herní čas nebo známé typy událostí.
     time_re = re.compile(r"^\d{1,2}:\d{2}$")
     printed = 0
