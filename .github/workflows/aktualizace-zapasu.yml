@@ -44,7 +44,9 @@ jobs:
         run: python scripts/update_live.py
 
       - name: Diagnostika veřejného zápisu ČSH
-        run: python scripts/inspect_live_source.py
+        run: |
+          python scripts/inspect_live_source.py
+          echo "Diagnostika dokončena."
 
       - name: Kontrola dat
         run: |
