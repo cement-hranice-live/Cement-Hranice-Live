@@ -14,10 +14,18 @@
   "theme_color": "#061a35",
   "icons": [
     {
+      "src": "cement-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "znak-tj-cement-hranice-1.png",
-      "sizes": "1474x1484",
+      "sizes": "192x192 512x512",
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/Cement-Hranice-Live/",
+  "prefer_related_applications": false
 }
