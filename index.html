@@ -892,13 +892,13 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .main-nav a:focus-visible{outline:2px solid var(--nav-icon);outline-offset:2px}
 @media(max-width:640px){.main-nav{gap:3px}.main-nav a{gap:6px;padding:8px 9px;font-size:11px}.main-nav a svg{width:16px;height:16px;flex-basis:16px}}
 
-/* ÚVODNÍ HÁZENKÁŘSKÁ ZNĚLKA – pouze při novém otevření aplikace */
-#cement-splash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#10345a 0%,#071a31 55%,#020a16 100%);opacity:1;animation:cementSplashFade .55s ease-in 3.05s forwards}
-#cement-splash:before{content:"";position:absolute;left:50%;top:50%;width:min(72vw,390px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(135,207,255,.13);border-radius:50%}
-#cement-splash img{position:absolute;left:50%;top:calc(50% - 24px);width:clamp(155px,40vw,260px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 14px 38px rgba(0,0,0,.42);transform:translate(-50%,-50%) scale(.08);opacity:0;transform-origin:center;animation:cementLogoForm .9s cubic-bezier(.16,.78,.22,1) 1.9s both}
-#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(125px,25vw,155px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(18px,4.6vw,27px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.5);opacity:0;animation:cementCaptionIn .65s ease-out 2.45s forwards}
+/* ÚVODNÍ NÁSTUP LOGA – pouze při novém otevření aplikace */
+#cement-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#103d6c 0%,#071d38 48%,#030d1c 100%);perspective:1100px;opacity:1;animation:cementSplashFade .65s ease-in 2.75s forwards}
+#cement-splash:before{content:"";position:absolute;width:min(78vw,440px);aspect-ratio:1;border:1px solid rgba(135,207,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(135,207,255,.035),0 0 0 62px rgba(135,207,255,.025),0 0 0 100px rgba(135,207,255,.018)}
+#cement-splash img{position:relative;width:clamp(155px,40vw,260px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 18px 55px rgba(0,0,0,.5),0 0 38px rgba(57,166,255,.38);transform-origin:center;backface-visibility:hidden;animation:cementLogoArrive 2.45s cubic-bezier(.2,.62,.25,1) both}
+#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(125px,25vw,155px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(18px,4.6vw,27px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.5);opacity:0;animation:cementCaptionIn .6s ease-out 1.65s forwards}
+@keyframes cementLogoArrive{0%{opacity:0;filter:blur(9px);transform:translateZ(-1100px) scale(.035) rotateY(-32deg) rotateX(14deg)}58%{opacity:1;filter:blur(0);transform:translateZ(55px) scale(1.1) rotateY(7deg) rotateX(-3deg)}82%{transform:translateZ(-9px) scale(.985) rotateY(-2deg) rotateX(1deg)}100%{opacity:1;filter:blur(0);transform:translateZ(0) scale(1) rotateY(0) rotateX(0)}}
 @keyframes cementCaptionIn{to{opacity:1}}
-@keyframes cementLogoForm{0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes cementSplashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
 </style>
 </head>
