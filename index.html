@@ -1255,6 +1255,42 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
    min-height:23px;height:23px;padding:2px 4px;font-size:7px;
  }
 }
+
+/* Celoobrazovková tabule: celé názvy, červené značky 2″, timeout jako na hlavní tabuli */
+.live-broadcast-stage:fullscreen .live-side img,
+.live-broadcast-stage:-webkit-full-screen .live-side img{display:none!important}
+.live-broadcast-stage:fullscreen .live-team-name,
+.live-broadcast-stage:-webkit-full-screen .live-team-name{
+  max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;flex:0 1 auto;
+  font-size:clamp(8px,.95vw,12px)
+}
+.live-broadcast-stage:fullscreen .live-timeouts,
+.live-broadcast-stage:-webkit-full-screen .live-timeouts{
+  display:flex!important;align-items:center;justify-content:center;gap:3px;
+  margin:0;padding:0;flex:0 0 auto
+}
+.live-broadcast-stage:fullscreen .live-timeout-icon,
+.live-broadcast-stage:-webkit-full-screen .live-timeout-icon{width:12px;height:12px;flex-basis:12px;margin:0}
+.live-broadcast-stage:fullscreen .live-timeout-icon svg,
+.live-broadcast-stage:-webkit-full-screen .live-timeout-icon svg{width:12px;height:12px}
+.live-broadcast-stage:fullscreen .live-timeout-dot,
+.live-broadcast-stage:-webkit-full-screen .live-timeout-dot{width:6px;height:6px;flex:0 0 6px}
+.live-broadcast-stage:fullscreen .live-team-penalty,
+.live-broadcast-stage:-webkit-full-screen .live-team-penalty{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  padding:1px 3px;border-radius:3px;background:#d71932;color:#fff;
+  font-size:9px;font-weight:950;line-height:1;white-space:nowrap
+}
+@media(max-width:640px){
+  .live-broadcast-stage:fullscreen .live-team-name,
+  .live-broadcast-stage:-webkit-full-screen .live-team-name{font-size:7px}
+  .live-broadcast-stage:fullscreen .live-timeout-icon,
+  .live-broadcast-stage:-webkit-full-screen .live-timeout-icon{width:10px;height:10px;flex-basis:10px}
+  .live-broadcast-stage:fullscreen .live-timeout-icon svg,
+  .live-broadcast-stage:-webkit-full-screen .live-timeout-icon svg{width:10px;height:10px}
+  .live-broadcast-stage:fullscreen .live-timeout-dot,
+  .live-broadcast-stage:-webkit-full-screen .live-timeout-dot{width:5px;height:5px;flex-basis:5px}
+}
 </style>
 
 </head>
@@ -2020,14 +2056,16 @@ function teamMatches(value,team){
 
 function renderLiveTeam(m,team,logo){
   const timeouts=Array.isArray(m.timeouts)?m.timeouts:[];
+  const penalties=Array.isArray(m.penalties)?m.penalties:[];
   const used=timeouts.filter(t=>teamMatches(t.team,team)).length;
+  const teamPenalties=penalties.filter(p=>teamMatches(p.team,team));
   const dots=[0,1,2].map(i=>
     '<span class="live-timeout-dot'+(i<used?' used':'')+'"></span>'
   ).join("");
+  const penaltyMarks=teamPenalties.map(()=>'<span class="live-team-penalty" aria-label="Vyloučení na dvě minuty">2″</span>').join("");
   const fullName=String(team||"");
-  const shortName=/cement\s*hranice/i.test(fullName)?"CEMENT":fullName.replace(/^\s*(TJ|HC|HK|SK|Sokol)\s+/i,"").split(/\s+/).slice(-2).join(" ");
-  return '<div class="live-side">'+teamLogoHTML(team,logo,"live")+'<span class="live-team-name" data-full-name="'+escapeHTML(fullName)+'" data-short-name="'+escapeHTML(shortName)+'">'+escapeHTML(fullName)+
-    '</span><div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+
+  return '<div class="live-side">'+teamLogoHTML(team,logo,"live")+'<span class="live-team-name" data-full-name="'+escapeHTML(fullName)+'">'+escapeHTML(fullName)+
+    '</span>'+penaltyMarks+'<div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+
     '<span class="live-timeout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9V13L15 15M9 2H15M12 2V5M18 6L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+dots+
     '</div></div>';
 }
@@ -2222,9 +2260,9 @@ document.querySelectorAll("#resultsFilters .filter").forEach(button=>{
 });
 
 
-function updateLiveTeamLabels(compact){
+function updateLiveTeamLabels(){
   document.querySelectorAll(".live-team-name").forEach(el=>{
-    el.textContent=compact?(el.dataset.shortName||el.dataset.fullName||el.textContent):(el.dataset.fullName||el.textContent);
+    el.textContent=el.dataset.fullName||el.textContent;
   });
 }
 
