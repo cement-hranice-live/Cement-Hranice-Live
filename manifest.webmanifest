@@ -14,6 +14,12 @@
   "theme_color": "#061a35",
   "icons": [
     {
+      "src": "znak-tj-cement-hranice-1.png",
+      "sizes": "1474x1484",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "cement-app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
