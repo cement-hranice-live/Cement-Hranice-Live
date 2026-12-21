@@ -2025,7 +2025,7 @@ function renderLiveTeam(m,team,logo){
     '<span class="live-timeout-dot'+(i<used?' used':'')+'"></span>'
   ).join("");
   const fullName=String(team||"");
-  const shortName=/cement\\s*hranice/i.test(fullName)?"CEMENT":fullName.replace(/^\\s*(TJ|HC|HK|SK|Sokol)\\s+/i,"").split(/\\s+/).slice(-2).join(" ");
+  const shortName=/cement\s*hranice/i.test(fullName)?"CEMENT":fullName.replace(/^\s*(TJ|HC|HK|SK|Sokol)\s+/i,"").split(/\s+/).slice(-2).join(" ");
   return '<div class="live-side">'+teamLogoHTML(team,logo,"live")+'<span class="live-team-name" data-full-name="'+escapeHTML(fullName)+'" data-short-name="'+escapeHTML(shortName)+'">'+escapeHTML(fullName)+
     '</span><div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+
     '<span class="live-timeout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9V13L15 15M9 2H15M12 2V5M18 6L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+dots+
