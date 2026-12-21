@@ -1,0 +1,23 @@
+{
+  "name": "TJ Cement Hranice",
+  "short_name": "Cement Hranice",
+  "description": "Přímé přenosy, živé skóre, rozpis zápasů a výsledky TJ Cement Hranice.",
+  "lang": "cs",
+  "start_url": "/Cement-Hranice-Live/?source=pwa",
+  "scope": "/Cement-Hranice-Live/",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#061326",
+  "theme_color": "#061a35",
+  "icons": [
+    {
+      "src": "znak-tj-cement-hranice-1.png",
+      "sizes": "1474x1484",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
