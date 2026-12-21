@@ -1292,6 +1292,74 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   .live-broadcast-stage:-webkit-full-screen .live-timeout-dot{width:5px;height:5px;flex-basis:5px}
 }
 
+/* Nové rozložení výsledkové tabule: skóre u týmů, čas a poločas uprostřed */
+.live-broadcast-stage:fullscreen .live-panel,
+.live-broadcast-stage:-webkit-full-screen .live-panel{
+  grid-template-columns:minmax(0,1fr) minmax(92px,.34fr) minmax(0,1fr) auto;
+  column-gap:4px;height:42px;min-height:42px;padding:1px 5px
+}
+.live-broadcast-stage:fullscreen .live-side,
+.live-broadcast-stage:-webkit-full-screen .live-side{
+  height:100%;min-height:0;gap:5px;font-size:clamp(10px,1.35vw,17px);
+  line-height:1;align-items:center
+}
+.live-broadcast-stage:fullscreen .live-team-name,
+.live-broadcast-stage:-webkit-full-screen .live-team-name{
+  font-size:clamp(11px,1.55vw,19px);font-weight:850;line-height:1.05;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis
+}
+.live-broadcast-stage:fullscreen .live-team-score,
+.live-broadcast-stage:-webkit-full-screen .live-team-score{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  min-width:27px;height:calc(100% - 4px);padding:0 5px;border-radius:4px;
+  background:#e9f2fb;color:#071a30;font-size:clamp(17px,2.2vw,27px);
+  font-weight:1000;line-height:1;font-variant-numeric:tabular-nums;
+  text-shadow:none;box-shadow:0 1px 5px #0006
+}
+.live-broadcast-stage:fullscreen .live-center,
+.live-broadcast-stage:-webkit-full-screen .live-center{
+  grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;
+  gap:5px;min-width:0;height:100%;padding:0 3px;background:transparent
+}
+.live-broadcast-stage:fullscreen .live-period,
+.live-broadcast-stage:-webkit-full-screen .live-period{
+  order:0;display:flex;align-items:center;justify-content:center;min-height:0;
+  padding:4px 5px;font-size:clamp(9px,1.05vw,13px);font-weight:900;
+  line-height:1;border-radius:3px;white-space:nowrap
+}
+.live-broadcast-stage:fullscreen .live-match-clock,
+.live-broadcast-stage:-webkit-full-screen .live-match-clock{
+  order:1;display:flex;align-items:center;justify-content:center;min-height:0;
+  padding:4px 5px;font-size:clamp(11px,1.25vw,16px);font-weight:900;
+  line-height:1;border-radius:3px;white-space:nowrap;font-variant-numeric:tabular-nums
+}
+/* Skóre směřuje vždy dovnitř k časomíře. */
+.live-broadcast-stage:fullscreen .live-side:first-child .live-team-score,
+.live-broadcast-stage:-webkit-full-screen .live-side:first-child .live-team-score{order:3}
+.live-broadcast-stage:fullscreen .live-side:last-child .live-team-score,
+.live-broadcast-stage:-webkit-full-screen .live-side:last-child .live-team-score{order:0}
+@media(max-width:640px){
+  .live-broadcast-stage:fullscreen .live-panel,
+  .live-broadcast-stage:-webkit-full-screen .live-panel{
+    grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr) auto;
+    column-gap:2px;height:42px;min-height:42px;padding:1px 3px
+  }
+  .live-broadcast-stage:fullscreen .live-side,
+  .live-broadcast-stage:-webkit-full-screen .live-side{gap:3px;padding:1px}
+  .live-broadcast-stage:fullscreen .live-team-name,
+  .live-broadcast-stage:-webkit-full-screen .live-team-name{font-size:clamp(9px,2.2vw,14px)}
+  .live-broadcast-stage:fullscreen .live-team-score,
+  .live-broadcast-stage:-webkit-full-screen .live-team-score{
+    min-width:22px;padding:0 3px;font-size:clamp(15px,4vw,21px)
+  }
+  .live-broadcast-stage:fullscreen .live-center,
+  .live-broadcast-stage:-webkit-full-screen .live-center{gap:2px;padding:0 1px}
+  .live-broadcast-stage:fullscreen .live-period,
+  .live-broadcast-stage:-webkit-full-screen .live-period{padding:3px 3px;font-size:8px}
+  .live-broadcast-stage:fullscreen .live-match-clock,
+  .live-broadcast-stage:-webkit-full-screen .live-match-clock{padding:3px;font-size:10px}
+}
+
 /* Oprava rozložení týmů v celoobrazovkovém režimu */
 .live-broadcast-stage:fullscreen .live-side .team-logo,
 .live-broadcast-stage:-webkit-full-screen .live-side .team-logo,
@@ -2076,7 +2144,7 @@ function teamMatches(value,team){
     String(team||"").trim().toLocaleLowerCase("cs-CZ");
 }
 
-function renderLiveTeam(m,team,logo){
+function renderLiveTeam(m,team,logo,score){
   const timeouts=Array.isArray(m.timeouts)?m.timeouts:[];
   const penalties=Array.isArray(m.penalties)?m.penalties:[];
   const used=timeouts.filter(t=>teamMatches(t.team,team)).length;
@@ -2087,7 +2155,7 @@ function renderLiveTeam(m,team,logo){
   const penaltyMarks=teamPenalties.map(()=>'<span class="live-team-penalty" aria-label="Vyloučení na dvě minuty">2″</span>').join("");
   const fullName=String(team||"");
   return '<div class="live-side">'+teamLogoHTML(team,logo,"live")+'<span class="live-team-name" data-full-name="'+escapeHTML(fullName)+'">'+escapeHTML(fullName)+
-    '</span>'+penaltyMarks+'<div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+
+    '</span>'+penaltyMarks+'<span class="live-team-score">'+escapeHTML(score==null?"0":String(score))+'</span><div class="live-timeouts" aria-label="Oddechové časy: '+used+' ze 3 využity">'+
     '<span class="live-timeout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9V13L15 15M9 2H15M12 2V5M18 6L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+dots+
     '</div></div>';
 }
@@ -2179,9 +2247,9 @@ async function loadLive(){
       status.classList.add("ready");
       content.innerHTML=
         '<div class="live-scoreboard">'+
-          renderLiveTeam({},"TJ Cement Hranice")+
-          '<div class="live-center"><div class="live-period">—</div><div class="live-score">0 : 0</div><div class="live-match-clock">00:00</div></div>'+
-          renderLiveTeam({},"Soupeř")+
+          renderLiveTeam({},"TJ Cement Hranice",null,"0")+
+          '<div class="live-center"><div class="live-period">—</div><div class="live-match-clock">00:00</div></div>'+
+          renderLiveTeam({},"Soupeř",null,"0")+
         '</div>'+
         renderLivePenalties({home:"TJ Cement Hranice",away:"Soupeř"})+
         '<div class="live-note">'+(data.match?'ČSH zatím nezveřejňuje průběh utkání. Živé skóre se zobrazí po zahájení zápasu a zpřístupnění prvních údajů.':'Tabule je připravena. Skóre a čas se začnou měnit po zpřístupnění údajů z veřejného zápisu ČSH.')+'</div>';
@@ -2191,11 +2259,10 @@ async function loadLive(){
       const m=data.match;
       content.innerHTML=
         '<div class="live-scoreboard">'+
-          renderLiveTeam(m,m.home,m.homeLogo)+
+          renderLiveTeam(m,m.home,m.homeLogo,(String(m.score||"—").match(/^\s*(\d+)/)||[])[1]||"—")+
           '<div class="live-center"><div class="live-period">'+escapeHTML(m.periodLabel||m.period||m.halfName||m.half||"POLOČAS")+'</div>'+
-            '<div class="live-score">'+escapeHTML(m.score||"—")+'</div>'+
             '<div class="live-match-clock" title="'+escapeHTML(m.clockDescription||"Čas poslední zaznamenané akce")+'">'+escapeHTML(m.matchClock||m.clock||m.elapsedTime||"00:00")+'</div></div>'+
-          renderLiveTeam(m,m.away,m.awayLogo)+
+          renderLiveTeam(m,m.away,m.awayLogo,(String(m.score||"—").match(/:\s*(\d+)/)||[])[1]||"—")+
         '</div>'+
         renderLivePenalties(m)+
         renderLiveTimeline(m)+
