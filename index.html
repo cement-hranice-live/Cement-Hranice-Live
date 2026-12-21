@@ -928,6 +928,60 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 }
 </style>
 
+<style>
+/* SPOJENÁ CELOOBRAZOVKA – TABULE A DCAST V JEDNOM CELKU */
+.live-broadcast-stage{display:flex;flex-direction:column;gap:14px;scroll-margin-top:82px}
+.live-broadcast-stage #liveSection{margin-top:0}
+.live-broadcast-stage .video{margin-top:0}
+.video-title{justify-content:space-between;flex-wrap:wrap}
+.combined-fullscreen-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:34px;padding:7px 12px;border:1px solid rgba(196,244,91,.62);
+  border-radius:9px;background:linear-gradient(145deg,#244f26,#142f25);
+  color:#eaffc7;font:900 11px/1.2 inherit;letter-spacing:.5px;cursor:pointer;
+  box-shadow:0 3px 12px rgba(0,0,0,.2)
+}
+.combined-fullscreen-button:hover{background:linear-gradient(145deg,#376c2c,#1c432c);border-color:#c4f45b}
+.combined-fullscreen-button:focus-visible{outline:3px solid #9ce3ff;outline-offset:3px}
+.live-broadcast-stage:fullscreen,
+.live-broadcast-stage:-webkit-full-screen{
+  width:100%;height:100%;max-width:none;margin:0;padding:10px 12px;
+  overflow:auto;overscroll-behavior:contain;background:#031225;
+  display:flex;flex-direction:column;gap:9px
+}
+.live-broadcast-stage:fullscreen #liveSection,
+.live-broadcast-stage:-webkit-full-screen #liveSection{flex:0 0 auto}
+.live-broadcast-stage:fullscreen .live-panel,
+.live-broadcast-stage:-webkit-full-screen .live-panel{padding:10px}
+.live-broadcast-stage:fullscreen .live-topline,
+.live-broadcast-stage:-webkit-full-screen .live-topline{margin-bottom:7px}
+.live-broadcast-stage:fullscreen .live-scoreboard,
+.live-broadcast-stage:-webkit-full-screen .live-scoreboard{min-height:76px}
+.live-broadcast-stage:fullscreen .live-timeline,
+.live-broadcast-stage:-webkit-full-screen .live-timeline{display:none}
+.live-broadcast-stage:fullscreen .live-note,
+.live-broadcast-stage:-webkit-full-screen .live-note{display:none}
+.live-broadcast-stage:fullscreen .video,
+.live-broadcast-stage:-webkit-full-screen .video{display:flex;flex:1 1 auto;min-height:0;flex-direction:column}
+.live-broadcast-stage:fullscreen .video-title,
+.live-broadcast-stage:-webkit-full-screen .video-title{flex:0 0 auto;padding:8px 12px}
+.live-broadcast-stage:fullscreen .video-frame,
+.live-broadcast-stage:-webkit-full-screen .video-frame{
+  flex:1 1 auto;min-height:0;aspect-ratio:auto;height:auto
+}
+.live-broadcast-stage:fullscreen .video-frame iframe,
+.live-broadcast-stage:-webkit-full-screen .video-frame iframe{width:100%;height:100%}
+@media(max-width:640px){
+ .combined-fullscreen-button{min-height:32px;padding:6px 9px;font-size:10px}
+ .live-broadcast-stage:fullscreen,
+ .live-broadcast-stage:-webkit-full-screen{padding:6px;gap:6px}
+ .live-broadcast-stage:fullscreen .live-side,
+ .live-broadcast-stage:-webkit-full-screen .live-side{font-size:12px}
+ .live-broadcast-stage:fullscreen .live-score,
+ .live-broadcast-stage:-webkit-full-screen .live-score{min-height:42px;font-size:clamp(28px,7vw,42px)}
+}
+@media(prefers-reduced-motion:reduce){.combined-fullscreen-button{transition:none}}
+</style>
 </head>
 <body>
 <div id="cement-splash" aria-label="TJ Cement Hranice">
@@ -977,19 +1031,21 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   <a href="#navod" style="--nav-icon:#7ee0dc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22zM4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg><span>Návod</span></a>
 </nav>
 
-<section id="liveSection" class="live-section">
-  <div class="panel live-panel">
-    <div class="live-topline">
-      <span id="liveStatus" class="live-status ready">PŘIPRAVENO</span>
-      <span id="liveUpdated" class="live-updated">Kontroluji veřejný zápis…</span>
+<section id="video" class="live-broadcast-stage" aria-label="Živé skóre a přímý přenos">
+  <div id="liveSection" class="live-section">
+    <div class="panel live-panel">
+      <div class="live-topline">
+        <span id="liveStatus" class="live-status ready">PŘIPRAVENO</span>
+        <span id="liveUpdated" class="live-updated">Kontroluji veřejný zápis…</span>
+      </div>
+      <div id="liveContent"></div>
     </div>
-    <div id="liveContent"></div>
   </div>
-</section>
-
-<section id="video">
   <div class="panel video">
-    <div class="video-title">PŘÍMÝ PŘENOS – CEMENT HRANICE</div>
+    <div class="video-title">
+      <span>PŘÍMÝ PŘENOS – CEMENT HRANICE</span>
+      <button type="button" id="combinedFullscreenButton" class="combined-fullscreen-button" aria-label="Zobrazit skóre a přenos na celé obrazovce">⛶ CELÁ OBRAZOVKA</button>
+    </div>
     <div class="video-frame" id="liveVideoPlayer">
       <div class="live-video-offline">
         <div class="live-video-offline-mark">●</div>
@@ -1886,6 +1942,41 @@ document.querySelectorAll("#resultsFilters .filter").forEach(button=>{
   });
 });
 
+
+function initCombinedFullscreen(){
+  const stage=document.getElementById("video");
+  const button=document.getElementById("combinedFullscreenButton");
+  if(!stage||!button) return;
+  const isFullscreen=()=>document.fullscreenElement===stage || document.webkitFullscreenElement===stage;
+  const refresh=()=>{
+    const active=isFullscreen();
+    button.textContent=active?"⤢ UKONČIT CELOU OBRAZOVKU":"⛶ CELÁ OBRAZOVKA";
+    button.setAttribute("aria-label",active
+      ?"Ukončit celou obrazovku skóre a přenosu"
+      :"Zobrazit skóre a přenos na celé obrazovce");
+  };
+  button.addEventListener("click",async()=>{
+    try{
+      if(isFullscreen()){
+        if(document.exitFullscreen) await document.exitFullscreen();
+        else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }else if(stage.requestFullscreen){
+        await stage.requestFullscreen();
+      }else if(stage.webkitRequestFullscreen){
+        stage.webkitRequestFullscreen();
+      }else{
+        button.textContent="Celá obrazovka není v tomto prohlížeči podporována";
+      }
+    }catch(error){
+      button.textContent="Celou obrazovku nelze spustit";
+    }
+    refresh();
+  });
+  document.addEventListener("fullscreenchange",refresh);
+  document.addEventListener("webkitfullscreenchange",refresh);
+  refresh();
+}
+
 function loadLiveStream(){
   const player=document.getElementById("liveVideoPlayer");
   if(!player) return;
@@ -1935,6 +2026,7 @@ initNotifications();
 loadMatches();
 loadLive();
 loadLiveStream();
+initCombinedFullscreen();
 loadArchive();
 setInterval(updatePenaltyClocks,1000);
 
