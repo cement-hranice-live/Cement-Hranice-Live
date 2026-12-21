@@ -915,19 +915,42 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 </head>
 <body>
 <div id="cement-splash" aria-label="TJ Cement Hranice – úvodní házenkářská animace">
-  <svg class="splash-player" viewBox="0 0 240 260" role="img" aria-label="Silueta házenkáře při hodu" xmlns="http://www.w3.org/2000/svg">
-    <ellipse class="player-glow" cx="118" cy="224" rx="82" ry="15"/>
-    <g fill="#eaf6ff" stroke="#eaf6ff" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="139" cy="48" r="20"/>
-      <path d="M119 76 Q139 65 157 80 L171 130 Q174 145 159 151 L118 143 Q105 138 108 122Z"/>
-      <path d="M122 88 Q99 75 82 59 L48 26 Q40 17 47 10 Q54 3 62 12 L103 43 Q121 53 140 70Z"/>
-      <path d="M151 83 Q173 72 187 55 L202 34 Q208 25 217 31 Q226 37 219 46 L202 77 Q190 96 166 111Z"/>
-      <path d="M117 139 Q99 155 82 181 L53 220 Q45 231 33 224 Q24 218 32 207 L65 158 Q80 132 108 122Z"/>
-      <path d="M157 145 Q175 164 180 190 L191 231 Q194 244 182 247 Q170 250 166 237 L146 202 Q130 181 128 153Z"/>
-      <path d="M43 213 L26 238 Q21 247 31 251 L64 251 Q73 248 68 239 L54 218Z"/>
-      <path d="M176 231 L177 252 Q178 259 189 258 L215 255 Q224 251 217 244 L193 232Z"/>
-    </g>
-    <path d="M42 20 Q57 3 70 21" fill="none" stroke="#62c5ff" stroke-width="5" stroke-linecap="round"/>
+  <svg class="splash-player" viewBox="0 0 300 320" role="img" aria-label="Házenkář čelem k divákovi, připravený vystřelit míč" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="jerseyFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fcff"/><stop offset=".48" stop-color="#c9e6fa"/><stop offset="1" stop-color="#6da9d8"/></linearGradient>
+      <linearGradient id="shortsFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1679c7"/><stop offset="1" stop-color="#063765"/></linearGradient>
+      <linearGradient id="skinFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4c49e"/><stop offset="1" stop-color="#b97853"/></linearGradient>
+      <linearGradient id="armFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6c9a6"/><stop offset="1" stop-color="#b97853"/></linearGradient>
+    </defs>
+    <ellipse class="player-glow" cx="150" cy="294" rx="105" ry="16"/>
+    <!-- nohy v dynamickém výpadu -->
+    <path d="M119 218 Q105 245 81 273 L53 294 Q42 303 51 310 L99 310 Q111 305 116 294 L153 252Z" fill="#174c79" stroke="#0a2b4a" stroke-width="3"/>
+    <path d="M177 218 Q198 243 213 268 L239 291 Q250 301 241 309 L197 309 Q185 305 180 294 L151 253Z" fill="#123e68" stroke="#0a2b4a" stroke-width="3"/>
+    <path d="M52 291 Q35 292 25 302 Q21 309 31 313 L94 313 Q106 311 101 302 L83 291Z" fill="#eaf4fb" stroke="#8eb8d8" stroke-width="3"/>
+    <path d="M208 289 Q226 286 246 297 Q257 304 249 312 L194 313 Q181 310 188 301Z" fill="#eaf4fb" stroke="#8eb8d8" stroke-width="3"/>
+    <!-- trup a dres -->
+    <path d="M111 104 Q130 91 169 99 Q194 108 201 147 L190 224 Q151 241 108 222 L96 150 Q96 119 111 104Z" fill="url(#jerseyFront)" stroke="#d8efff" stroke-width="3"/>
+    <path d="M132 101 L150 120 L168 100 L179 222 Q151 231 119 221Z" fill="#0b4d83" opacity=".92"/>
+    <path d="M110 119 Q150 137 190 119" fill="none" stroke="#ffffff" stroke-width="5" opacity=".8"/>
+    <path d="M145 132 L155 132 L159 186 L141 186Z" fill="#eaf6ff" opacity=".9"/>
+    <path d="M121 221 Q150 232 190 221 L198 250 Q151 267 103 249Z" fill="url(#shortsFront)" stroke="#0a2b4a" stroke-width="3"/>
+    <path d="M150 232 L150 257" stroke="#8bcfff" stroke-width="3" opacity=".8"/>
+    <!-- levá paže vyvažuje pohyb -->
+    <path d="M108 119 Q89 126 78 151 L57 176 Q48 187 58 195 Q68 201 77 190 L111 164 Q128 147 126 130Z" fill="url(#armFront)" stroke="#9c674b" stroke-width="3"/>
+    <path d="M58 179 Q43 179 36 190 L31 202 Q30 211 40 213 L59 201 Q70 194 67 185Z" fill="url(#skinFront)" stroke="#9c674b" stroke-width="2"/>
+    <!-- vrhací paže v perspektivě směrem k divákovi -->
+    <path d="M181 112 Q207 100 219 119 Q231 137 222 155 L206 176 Q196 188 181 177 Q168 166 178 151 L190 135 Q179 128 181 112Z" fill="url(#armFront)" stroke="#9c674b" stroke-width="3"/>
+    <path d="M204 160 Q221 150 239 158 Q258 166 266 183 Q272 196 260 207 Q247 216 234 205 L211 190 Q194 181 204 160Z" fill="url(#skinFront)" stroke="#9c674b" stroke-width="3"/>
+    <path d="M245 173 Q259 166 271 176 Q280 185 273 195 Q265 205 254 197" fill="none" stroke="#f8d3b5" stroke-width="7" stroke-linecap="round"/>
+    <!-- krk a hlava čelem k divákovi -->
+    <path d="M135 82 L135 105 Q150 119 166 103 L164 80Z" fill="url(#skinFront)"/>
+    <ellipse cx="151" cy="57" rx="31" ry="37" fill="url(#skinFront)" stroke="#9c674b" stroke-width="2.5"/>
+    <path d="M121 51 Q119 17 151 15 Q181 17 182 49 Q170 34 153 34 Q137 34 121 51Z" fill="#26394c"/>
+    <path d="M124 49 Q130 38 143 39 M159 39 Q172 38 178 49" fill="none" stroke="#26394c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M137 58 L143 58 M160 58 L166 58" stroke="#24384b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M151 59 L148 70 L154 72" fill="none" stroke="#a56d50" stroke-width="2" stroke-linecap="round"/>
+    <path d="M141 81 Q151 86 162 80" fill="none" stroke="#824f3b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M132 93 Q151 101 170 92" fill="none" stroke="#f7d8c0" stroke-width="3" opacity=".8"/>
   </svg>
   <div class="splash-ball" aria-hidden="true"></div>
   <div class="splash-burst" aria-hidden="true"></div>
