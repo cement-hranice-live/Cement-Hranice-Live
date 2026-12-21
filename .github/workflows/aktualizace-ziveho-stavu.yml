@@ -1,6 +1,10 @@
 name: Rychlá aktualizace živého utkání
 
 on:
+  push:
+    paths:
+      - "scripts/update_live.py"
+      - ".github/workflows/aktualizace-ziveho-stavu.yml"
   workflow_dispatch:
 
 permissions:
