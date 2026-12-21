@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T07:27:42.708388+00:00",
+  "updatedAt": "2026-12-21T13:05:07.445649+00:00",
   "status": "success",
   "matches": [
     {
@@ -461,19 +461,7 @@
     {
       "category": "Mladší žáci",
       "date": "2027-05-08",
-      "time": "00:00",
-      "home": "HBC Olomouc 1966",
-      "away": "TJ Cement Hranice",
-      "homeLogo": "assets/logos/club-logos-sprite.jpg",
-      "awayLogo": "assets/logos/club-logos-sprite.jpg",
-      "score": "",
-      "venue": "Olomouc",
-      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4faa243b-bd19-4456-aeba-84a83f9c790f"
-    },
-    {
-      "category": "Mladší žáci",
-      "date": "2027-05-08",
-      "time": "00:00",
+      "time": "10:15",
       "home": "Házená Uničov",
       "away": "TJ Cement Hranice",
       "homeLogo": "https://0bd6f5133b.cbaul-cdnwnd.com/2b523b0d364cfe94c2b88f66e5b7e851/200000564-5bbac5bbaf/hl.JPG?ph=0bd6f5133b",
@@ -481,6 +469,18 @@
       "score": "",
       "venue": "Olomouc",
       "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4dd29e3b-8b8d-486a-af5f-cf5d6a23a6ad"
+    },
+    {
+      "category": "Mladší žáci",
+      "date": "2027-05-08",
+      "time": "11:30",
+      "home": "HBC Olomouc 1966",
+      "away": "TJ Cement Hranice",
+      "homeLogo": "assets/logos/club-logos-sprite.jpg",
+      "awayLogo": "assets/logos/club-logos-sprite.jpg",
+      "score": "",
+      "venue": "Olomouc",
+      "url": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4faa243b-bd19-4456-aeba-84a83f9c790f"
     },
     {
       "category": "Starší žáci",
