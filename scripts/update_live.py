@@ -225,6 +225,9 @@ def main():
             candidates.append((kickoff, match))
 
     result = {
+        # Čas kontroly se mění při každém běhu; updatedAt zůstává časem
+        # poslední skutečné změny živých dat.
+        "checkedAt": now.isoformat(),
         "updatedAt": now.isoformat(),
         "status": "idle",
         "match": None
@@ -336,11 +339,11 @@ def main():
             previous = json.loads(LIVE_FILE.read_text(encoding="utf-8"))
             comparable_previous = {
                 key: value for key, value in previous.items()
-                if key != "updatedAt"
+                if key not in ("updatedAt", "checkedAt")
             }
             comparable_result = {
                 key: value for key, value in result.items()
-                if key != "updatedAt"
+                if key not in ("updatedAt", "checkedAt")
             }
             if comparable_previous == comparable_result:
                 result["updatedAt"] = previous.get(

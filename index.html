@@ -2292,9 +2292,14 @@ async function loadLive(){
         '</div>';
     }
 
+    const checkedAt=new Date(data.checkedAt||data.updatedAt||Date.now());
+    const changedAt=new Date(data.updatedAt||data.checkedAt||Date.now());
     updated.textContent="Kontrola: "+new Intl.DateTimeFormat("cs-CZ",{
       hour:"2-digit",minute:"2-digit"
-    }).format(new Date(data.updatedAt||Date.now()));
+    }).format(checkedAt)+" · data: "+new Intl.DateTimeFormat("cs-CZ",{
+      day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"
+    }).format(changedAt);
+    updated.title="Poslední změna živých dat: "+changedAt.toLocaleString("cs-CZ");
     const fullscreenStage=document.getElementById("video");
     updateLiveTeamLabels(!!fullscreenStage && (document.fullscreenElement===fullscreenStage || document.webkitFullscreenElement===fullscreenStage));
   }catch(error){
