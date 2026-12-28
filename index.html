@@ -1015,6 +1015,27 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
  .live-broadcast-stage:-webkit-full-screen .combined-fullscreen-button{font-size:8px;padding:2px 5px}
 }
 
+
+/* Házenkářská hra 3D */
+#hra .game-card{padding:clamp(14px,3vw,24px)}
+#hra .game-intro{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:18px}
+#hra .game-icon{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.24)}
+#hra h3{margin:0 0 5px;color:var(--white);font-size:clamp(17px,3vw,24px)}
+#hra p{margin:5px 0;color:var(--muted)}
+#hra .game-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#hra .game-action,#hra summary{font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--white)}
+#hra .game-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border:1px solid rgba(98,197,255,.52);border-radius:11px;background:#11385f;text-decoration:none}
+#hra .game-action.primary{background:#a8e63d;border-color:#a8e63d;color:#102017}
+#hra .game-action:hover{filter:brightness(1.12)}
+#hra .game-action:focus-visible,#hra summary:focus-visible{outline:2px solid #a8e63d;outline-offset:3px}
+#hra details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:rgba(6,19,38,.44)}
+#hra summary{padding:13px 0}
+#hra .game-detail{padding:0 0 14px}
+#hra .game-detail ul{margin:8px 0;padding-left:22px;color:var(--muted)}
+#hra .game-detail li+li{margin-top:8px}
+#hra .game-preview-frame{display:block;width:100%;height:clamp(340px,56vw,560px);border:1px solid var(--line);border-radius:12px;background:#071827}
+#hra .game-preview-frame[hidden]{display:none}
+@media(max-width:480px){#hra .game-intro{grid-template-columns:74px minmax(0,1fr);gap:12px}#hra .game-icon{border-radius:14px}#hra .game-actions>*{flex:1}#hra .game-preview-frame{height:400px}}
 </style>
 
 <style>
@@ -1441,6 +1462,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   <a href="#nejblizsi" style="--nav-icon:#67c7ff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7"/></svg><span>Kalendář zápasů</span></a>
   <a href="#souteze" style="--nav-icon:#b69cff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4h3v4m2 0V7h3v9m2 0v-6h2v6"/></svg><span>Tabulky ČSH</span></a>
   <a href="#archiv" style="--nav-icon:#f08ad7"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 13l5 3-5 3z"/></svg><span>Archiv videí</span></a>
+  <a href="#hra" style="--nav-icon:#a8e63d"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="5"/><path d="M7 12h6m-3-3v6m6-4h.01m2 3h.01"/></svg><span>Hra 3D</span></a>
   <a href="#upozorneni" style="--nav-icon:#ffe16b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span>Upozornění</span></a>
   <a href="#navod" style="--nav-icon:#7ee0dc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22zM4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg><span>Návod</span></a>
 </nav>
@@ -1523,6 +1545,73 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   </div>
   <div id="archiveList"><div class="panel empty">Načítám archiv videí…</div></div>
 </section>
+
+<section id="hra" aria-labelledby="gameSectionTitle">
+  <div class="section-head">
+    <h2 id="gameSectionTitle">Házenkářská hra 3D</h2>
+    <span class="sub">TJ Cement Hranice</span>
+  </div>
+  <div class="panel game-card">
+    <div class="game-intro">
+      <img class="game-icon" src="https://cement-hranice-live.github.io/Sedmimetrove-Hody-3D/test-modelu/icon-192.png" width="192" height="192" loading="lazy" decoding="async" alt="Ikona hry Házená 3D">
+      <div>
+        <h3>Sedmimetrové hody 3D</h3>
+        <p>Vyzkoušej si sedmimetrové hody, roli brankáře nebo střelbu z různých míst hřiště v hale Cement Hranice. Zdarma a bez registrace.</p>
+      </div>
+    </div>
+    <div class="game-actions">
+      <a class="game-action primary" href="https://cement-hranice-live.github.io/Sedmimetrove-Hody-3D/test-modelu/" target="_blank" rel="noopener">▶ Hrát online</a>
+      <button class="game-action" id="gameInstallToggle" type="button" aria-controls="gameInstallDetails" aria-expanded="false">↓ Stáhnout aplikaci</button>
+    </div>
+    <details id="gameInstallDetails">
+      <summary>Instalace hry na mobil</summary>
+      <div class="game-detail">
+        <p>Hra se nainstaluje jako samostatná aplikace <strong>Házená 3D</strong>, nikoli jako součást aplikace Cement Hranice.</p>
+        <ul>
+          <li><strong>Android (Chrome):</strong> Otevři hru a v nabídce ⋮ vyber „Instalovat aplikaci“ nebo „Přidat na plochu“. Pokud hra nabídne tlačítko INSTALOVAT, můžeš použít i to.</li>
+          <li><strong>iPhone (Safari):</strong> Otevři hru, klepni na Sdílet a vyber „Přidat na plochu“.</li>
+        </ul>
+        <a class="game-action primary" href="https://cement-hranice-live.github.io/Sedmimetrove-Hody-3D/test-modelu/" target="_blank" rel="noopener">Otevřít hru k instalaci ↗</a>
+      </div>
+    </details>
+    <details>
+      <summary>Návod ke hře</summary>
+      <div class="game-detail">
+        <ul>
+          <li><strong>7m hody:</strong> nastav sílu hodu a švihni prstem směrem k vybranému místu v bráně.</li>
+          <li><strong>Brankář:</strong> stiskni STŘELA a ve správný okamžik švihni ve směru zákroku.</li>
+          <li><strong>Volná střelba:</strong> zvol místo hodu na plánku. Z křídla můžeš mířit také pomocí malé brány vpravo dole. Tlačítko VÝSKOK umožňuje hod z výskoku.</li>
+          <li><strong>Typy střel:</strong> klasická, točená vlevo nebo vpravo a dloubáček.</li>
+        </ul>
+        <p>Podrobný návod najdeš přímo ve hře pod tlačítkem NÁVOD.</p>
+      </div>
+    </details>
+    <details id="gamePreviewDetails">
+      <summary>Ukázka hry</summary>
+      <div class="game-detail">
+        <p>Prohlédni si skutečnou herní halu a vyzkoušej ovládání přímo zde.</p>
+        <div class="game-actions" style="margin:12px 0">
+          <button type="button" class="game-action" id="gamePreviewToggle" aria-controls="gamePreviewFrame" aria-expanded="false">▶ Načíst ukázku</button>
+        </div>
+        <iframe id="gamePreviewFrame" class="game-preview-frame" title="Interaktivní ukázka hry Sedmimetrové hody 3D" allow="fullscreen" allowfullscreen hidden></iframe>
+      </div>
+    </details>
+  </div>
+</section>
+<script>
+(function(){
+  const install=document.getElementById('gameInstallToggle'),details=document.getElementById('gameInstallDetails');
+  install.addEventListener('click',()=>{details.open=true;details.querySelector('summary').focus();});
+  details.addEventListener('toggle',()=>install.setAttribute('aria-expanded',String(details.open)));
+  const preview=document.getElementById('gamePreviewToggle'),previewDetails=document.getElementById('gamePreviewDetails'),frame=document.getElementById('gamePreviewFrame');
+  function stopPreview(){frame.removeAttribute('src');frame.hidden=true;preview.textContent='▶ Načíst ukázku';preview.setAttribute('aria-expanded','false');}
+  preview.addEventListener('click',()=>{
+    if(!frame.hidden){stopPreview();return;}
+    frame.src='https://cement-hranice-live.github.io/Sedmimetrove-Hody-3D/test-modelu/';frame.hidden=false;preview.textContent='■ Ukončit ukázku';preview.setAttribute('aria-expanded','true');
+  });
+  previewDetails.addEventListener('toggle',()=>{if(!previewDetails.open&&!frame.hidden)stopPreview();});
+})();
+</script>
 
 <section id="upozorneni" class="notification-panel" aria-labelledby="notificationTitle">
   <h2 id="notificationTitle">Upozornění podle kategorií</h2>
