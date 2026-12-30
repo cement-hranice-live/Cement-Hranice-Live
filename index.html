@@ -599,6 +599,21 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .calendar-match .match-time{margin-top:8px}
 .calendar-match-link{display:inline-block;margin-top:10px;color:#9bd9ff;font-size:12px;font-weight:900;text-decoration:none}
 .calendar-match-link:hover{text-decoration:underline}
+
+/* Navigace na zápas */
+.venue-nav{margin-top:10px}
+.venue-nav summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:10px 12px;border:1px solid rgba(98,197,255,.55);border-radius:10px;background:linear-gradient(135deg,#145fa7,#103c6b);font-weight:900;font-size:13px;color:var(--white);min-height:44px}
+.venue-nav summary::-webkit-details-marker{display:none}
+.venue-nav summary:after{content:"＋";margin-left:auto;font-size:15px}
+.venue-nav[open] summary:after{content:"−"}
+.venue-nav summary:focus-visible,.venue-nav-links a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.venue-nav-option{padding:10px;margin-top:8px;border:1px solid var(--line);border-radius:9px;background:rgba(16,47,85,.5);font-size:13px}
+.venue-nav-address{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.venue-nav-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.venue-nav-links a{flex:1 1 95px;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid rgba(98,197,255,.35);padding:7px 8px;border-radius:8px;background:#102f55;color:#dceeff;font-size:12px;font-weight:800;text-decoration:none}
+.venue-nav-links a:hover{background:#1763a5}
+.venue-nav-note{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+
 .calendar-empty{padding:16px;text-align:center;color:#a9bdd5;font-size:13px}
 @media(max-width:640px){.match-calendar{padding:11px}.calendar-grid{gap:3px}.calendar-day{min-height:57px;padding:6px 3px;border-radius:8px}.calendar-day-number{font-size:12px}.calendar-day-markers{gap:3px;margin-top:6px}.calendar-day-markers i{width:6px;height:6px}.calendar-day-count{font-size:8px}.calendar-weekday{font-size:9px}.calendar-toolbar{margin-bottom:11px}.calendar-nav button{width:34px;height:33px}.calendar-detail{padding:11px}.calendar-match{padding:9px}.calendar-match .teams{gap:4px}}
 
@@ -1697,6 +1712,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   <div class="sub">TJ Cement Hranice</div>
 </footer>
 </main>
+<script src="venues.js?v=20261230"></script>
 <script>
 const DATA_URL="matches.json";
 const LIVE_URL="live.json";
@@ -1971,6 +1987,7 @@ function normalize(item){
       ?"starsi":"mladsi",
     detail:String(detail||""),
     venue:String(venue||""),
+    venueId:String(get(item,["venueId","venue_id"])||""),
     hasMatchDetail:/\/(?:zapas\/detail|detail\/zapas)\/[0-9a-f-]{36}(?:$|[?#])/i.test(String(detail||"")),
     score:score || (
       homeScore!=="" && awayScore!==""
@@ -2087,6 +2104,60 @@ function matchHTML(m){
 }
 
 
+
+// Navigace podle veřejného rozpisu. Město samo o sobě neurčuje konkrétní halu.
+function venueKey(value){
+  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+}
+
+function findMatchVenues(m){
+  const venues=Array.isArray(window.CEMENT_VENUES)?window.CEMENT_VENUES:[];
+  const key=venueKey(m.venue);
+  // Volitelný stabilní identifikátor ze zdrojového rozpisu.
+  if(m.venueId){
+    const exact=venues.filter(v=>v.id===m.venueId && (!key || [v.city,v.name,...v.aliases].some(a=>venueKey(a)===key)));
+    if(exact.length) return {venues:exact,confirmed:true};
+  }
+  if(!key) return {venues:[],confirmed:false};
+  const named=venues.filter(v=>[v.name,...v.aliases].some(a=>venueKey(a)===key));
+  if(named.length) return {venues:named,confirmed:named.length===1 && venueKey(named[0].city)!==key};
+  // Jediné aktuální utkání, u něhož detail ČSH výslovně potvrdil halu.
+  if(key==="uherske hradiste" && String(m.detail).includes("42b34046-d883-4121-8659-21004db7f925")){
+    return {venues:venues.filter(v=>v.id==="uh"),confirmed:true};
+  }
+  return {venues:venues.filter(v=>venueKey(v.city)===key),confirmed:false};
+}
+
+function navigationLinks(v){
+  if(!Number.isFinite(v.lat)||!Number.isFinite(v.lon)||Math.abs(v.lat)>90||Math.abs(v.lon)>180) return "";
+  const latlon=encodeURIComponent(v.lat+","+v.lon);
+  const lonlat=encodeURIComponent(v.lon+","+v.lat);
+  const options=[
+    ["Google Maps","https://www.google.com/maps/dir/?api=1&destination="+latlon+"&travelmode=driving&dir_action=navigate"],
+    ["Mapy.com","https://mapy.com/fnc/v1/route?end="+lonlat+"&routeType=car_fast&navigate=true"],
+    ["Waze","https://www.waze.com/ul?ll="+latlon+"&navigate=yes"]
+  ];
+  return '<div class="venue-nav-links">'+options.map(([label,url])=>
+    '<a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+
+    escapeHTML(label+" – "+v.name)+'">'+escapeHTML(label)+' ↗</a>'
+  ).join("")+'</div>';
+}
+
+function matchNavigationHTML(m){
+  const found=findMatchVenues(m);
+  const venues=found.venues;
+  if(!venues.length) return '<div class="venue-nav-note">Přesné sportoviště zatím není v databázi. Ověřte detail utkání.</div>';
+  const list=venues.map(v=>'<div class="venue-nav-option"><strong>'+escapeHTML(v.name)+
+    '</strong><div class="venue-nav-address">'+escapeHTML(v.address)+'</div>'+navigationLinks(v)+'</div>').join("");
+  const message=found.confirmed?'':(venues.length>1
+    ?'Rozpis uvádí pouze město. Před cestou ověřte v detailu ČSH, ve kterém sportovišti se hraje.'
+    :'Sportoviště přiřazené podle města v rozpisu. Před cestou ověřte případnou změnu místa v detailu ČSH.');
+  return '<details class="venue-nav"><summary><span aria-hidden="true">➤</span> Navigovat na zápas</summary>'+
+    (message?'<p class="venue-nav-note">'+escapeHTML(message)+'</p>':'')+list+
+    '<p class="venue-nav-note">Navigace míří na adresní bod nebo areál sportoviště.</p></details>';
+}
+
 function calendarDateKey(date){
   return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
 }
@@ -2149,6 +2220,7 @@ function renderCalendar(){
         '<div class="teams">'+teamsHTML(m,"small")+'</div>'+
         '<div class="match-time">'+escapeHTML(timeLabel(m))+'</div>'+
         (m.venue?'<div class="match-venue">Místo: '+escapeHTML(m.venue)+'</div>':'')+
+        matchNavigationHTML(m)+
         (m.detail?'<a class="calendar-match-link" href="'+safeURL(m.detail)+'" target="_blank" rel="noopener">Detail utkání na ČSH ↗</a>':'')+
       '</article>'
     ).join("")+'</div>'
