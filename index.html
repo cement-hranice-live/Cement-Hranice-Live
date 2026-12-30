@@ -908,10 +908,10 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 @media(max-width:640px){.main-nav{gap:3px}.main-nav a{gap:6px;padding:8px 9px;font-size:11px}.main-nav a svg{width:16px;height:16px;flex-basis:16px}}
 
 /* ÚVODNÍ NÁSTUP LOGA – pouze při novém otevření aplikace */
-#cement-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#103d6c 0%,#071d38 48%,#030d1c 100%);perspective:1100px;opacity:1;animation:cementSplashFade .65s ease-in 2.75s forwards}
+#cement-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#103d6c 0%,#071d38 48%,#030d1c 100%);perspective:1100px;opacity:1;animation:cementSplashFade .25s ease-in .65s forwards}
 #cement-splash:before{content:"";position:absolute;width:min(78vw,440px);aspect-ratio:1;border:1px solid rgba(135,207,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(135,207,255,.035),0 0 0 62px rgba(135,207,255,.025),0 0 0 100px rgba(135,207,255,.018)}
-#cement-splash img{position:relative;width:clamp(155px,40vw,260px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 18px 55px rgba(0,0,0,.5),0 0 38px rgba(57,166,255,.38);transform-origin:center;backface-visibility:hidden;animation:cementLogoArrive 2.45s cubic-bezier(.2,.62,.25,1) both}
-#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(125px,25vw,155px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(18px,4.6vw,27px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.5);opacity:0;animation:cementCaptionIn .6s ease-out 1.65s forwards}
+#cement-splash img{position:relative;width:clamp(155px,40vw,260px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 18px 55px rgba(0,0,0,.5),0 0 38px rgba(57,166,255,.38);transform-origin:center;backface-visibility:hidden;animation:cementLogoArrive .65s cubic-bezier(.2,.62,.25,1) both}
+#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(125px,25vw,155px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(18px,4.6vw,27px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.5);opacity:0;animation:cementCaptionIn .25s ease-out .25s forwards}
 @keyframes cementLogoArrive{0%{opacity:0;filter:blur(9px);transform:translateZ(-1100px) scale(.035) rotateY(-32deg) rotateX(14deg)}58%{opacity:1;filter:blur(0);transform:translateZ(55px) scale(1.1) rotateY(7deg) rotateX(-3deg)}82%{transform:translateZ(-9px) scale(.985) rotateY(-2deg) rotateX(1deg)}100%{opacity:1;filter:blur(0);transform:translateZ(0) scale(1) rotateY(0) rotateX(0)}}
 @keyframes cementCaptionIn{to{opacity:1}}
 @keyframes cementSplashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
@@ -1432,6 +1432,38 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .live-broadcast-stage:-webkit-full-screen .live-side:last-child .live-timeouts{order:2!important}
 </style>
 
+<style>
+/* Přehled sezony a informace vedle živého přenosu. */
+.match-information{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(115deg,#102f55,#091d38);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.match-information[hidden]{display:none}
+.match-information h2{margin:0;font-size:15px;line-height:1.35;color:#9bd9ff}
+.match-information .match-info-teams{font-size:15px;font-weight:850;overflow-wrap:anywhere}
+.match-information .match-info-meta{font-size:12px;color:var(--muted);line-height:1.5}
+.match-information .match-info-time{grid-column:2;grid-row:1/4;align-self:center;text-align:right;font-size:18px;font-weight:900;color:var(--lime);font-variant-numeric:tabular-nums}
+.match-information .match-info-note{grid-column:1/-1;color:var(--muted);font-size:11px;margin:2px 0 0}
+.stream-help{margin:9px 3px 4px;color:var(--muted);font-size:12px;line-height:1.5}
+.season-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.season-stats-card{border:1px solid var(--line);border-left:3px solid #a5e34f;border-radius:12px;background:linear-gradient(145deg,#102f55,#091d38);padding:12px}
+.season-stats-card.starsi{border-left-color:#ff9b45}
+.season-stats-card h3{margin:0 0 8px;font-size:14px}
+.season-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.season-stats-grid div{background:#071d38;border-radius:7px;min-width:0;padding:7px 4px;text-align:center}
+.season-stats-grid strong{display:block;color:#f5f9ff;font-size:18px;line-height:1.15;font-variant-numeric:tabular-nums}
+.season-stats-grid span{font-size:10px;color:var(--muted)}
+.season-stats-card p{font-size:11px;margin:8px 0 0;color:var(--muted)}
+#archiv .archive-footer{margin:12px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:640px){
+ .main-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:5px 6px}
+ .main-nav a{flex:0 0 auto;min-height:44px;padding:8px 10px}
+ .main-nav a:focus-visible{outline-offset:-2px}
+ .match-information{grid-template-columns:minmax(0,1fr);padding:12px}
+ .match-information .match-info-time{grid-column:1;grid-row:auto;text-align:left;font-size:16px}
+ .season-stats-card{padding:9px}
+ .season-stats-grid strong{font-size:16px}
+ .season-stats-grid span{font-size:9px}
+}
+@media(max-width:355px){.season-stats{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="cement-splash" aria-label="TJ Cement Hranice">
@@ -1454,6 +1486,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   splash.addEventListener("animationend",function(event){
     if(event.animationName==="cementSplashFade") splash.remove();
   });
+  setTimeout(()=>splash.remove(),1200);
 })();
 </script>
 <main class="wrap" id="home">
@@ -1506,6 +1539,8 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
     </div>
   </div>
 </section>
+<aside id="matchInformation" class="match-information" aria-label="Informace o nejbližším utkání" hidden></aside>
+<p class="stream-help">Pokud přehrávač hlásí „Broadcast ended“, přenos nebo záznam právě není dostupný. Čas poslední akce a zbývající čas vyloučení v živém skóre berte jako orientační; skutečný čas závisí na průběhu utkání.</p>
 
 <section id="nejblizsi">
   <div class="section-head">
@@ -1543,6 +1578,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
       <button class="filter" data-results-filter="starsi">Starší žáci</button>
     </div>
   </div>
+  <div id="seasonStats" class="season-stats" aria-label="Souhrn sezony"></div>
   <div id="results" class="results-list">
     <div class="panel empty">Načítám výsledky…</div>
   </div>
@@ -1559,6 +1595,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
     <span class="sub">Záznamy zápasů a turnajů TJ Cement Hranice</span>
   </div>
   <div id="archiveList"><div class="panel empty">Načítám archiv videí…</div></div>
+  <p class="archive-footer">V archivu jsou zobrazeny pouze dostupné a přidané záznamy. Pokud některý zápas chybí, záznam zatím nebyl zveřejněn v našem přehledu.</p>
 </section>
 
 <section id="hra" aria-labelledby="gameSectionTitle">
@@ -1571,11 +1608,12 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
       <img class="game-icon" src="https://cement-hranice-live.github.io/Sedmimetrove-Hody-3D/test-modelu/icon-192.png" width="192" height="192" loading="lazy" decoding="async" alt="Ikona hry Házená 3D">
       <div>
         <h3>Sedmimetrové hody 3D</h3>
-        <p>Vyzkoušej si sedmimetrové hody, roli brankáře nebo střelbu z různých míst hřiště v hale Cement Hranice. Zdarma a bez registrace.</p>
+        <p>Vyzkoušej si sedmimetrové hody, roli brankáře, volnou střelbu nebo celý zápas 7 na 7 v hale Cement Hranice. Zdarma a bez registrace.</p>
       </div>
     </div>
     <div class="game-actions">
       <a class="game-action primary" href="https://cement-hranice-live.github.io/Sedmimetrove-Hody-3D/test-modelu/" target="_blank" rel="noopener">▶ Hrát online</a>
+      <a class="game-action" href="https://cement-hranice-live.github.io/Sedmimetrove-Hody-3D/test-modelu/match.html" target="_blank" rel="noopener">▶ Zápas 7 na 7</a>
       <button class="game-action" id="gameInstallToggle" type="button" aria-controls="gameInstallDetails" aria-expanded="false">↓ Stáhnout aplikaci</button>
     </div>
     <details id="gameInstallDetails">
@@ -1597,6 +1635,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
           <li><strong>Brankář:</strong> stiskni STŘELA a ve správný okamžik švihni ve směru zákroku.</li>
           <li><strong>Volná střelba:</strong> zvol místo hodu na plánku. Z křídla můžeš mířit také pomocí malé brány vpravo dole. Tlačítko VÝSKOK umožňuje hod z výskoku.</li>
           <li><strong>Typy střel:</strong> klasická, točená vlevo nebo vpravo a dloubáček.</li>
+          <li><strong>Zápas 7 na 7:</strong> ovládej hráče v poli, přihrávej, střílej a braň proti soupeři.</li>
         </ul>
         <p>Podrobný návod najdeš přímo ve hře pod tlačítkem NÁVOD.</p>
       </div>
@@ -2473,58 +2512,97 @@ async function loadLive(){
   }
 }
 
+
+const MATCH_CACHE_KEY="cement_matches_cache_v1";
+let lastMatchesSignature="";
+let matchesSourceUpdated="";
+let matchesLoaded=false;
+
+function calculateSeasonStats(matches,category){
+  const stats={played:0,wins:0,draws:0,losses:0,for:0,against:0};
+  for(const m of matches){
+    if(m.category!==category) continue;
+    const score=String(m.score||"").match(/^\s*(\d+)\s*[:–-]\s*(\d+)\s*$/);
+    if(!score) continue;
+    const home=/cement\s*hranice/i.test(m.home),away=/cement\s*hranice/i.test(m.away);
+    if(home===away) continue;
+    const gf=Number(score[home?1:2]),ga=Number(score[home?2:1]);
+    stats.played++;stats.for+=gf;stats.against+=ga;
+    if(gf>ga)stats.wins++;else if(gf<ga)stats.losses++;else stats.draws++;
+  }
+  return stats;
+}
+function renderSeasonStats(){
+  const target=document.getElementById("seasonStats");
+  if(!target) return;
+  target.innerHTML=["mladsi","starsi"].map(category=>{
+    const a=calculateSeasonStats(allMatches,category);
+    const items=[["Zápasy",a.played],["Výhry",a.wins],["Remízy",a.draws],["Prohry",a.losses],["Vstřelené",a.for],["Obdržené",a.against]];
+    return '<div class="season-stats-card '+category+'"><h3>'+categoryName({category})+' – sezona</h3>'+
+      '<div class="season-stats-grid">'+items.map(([label,value])=>'<div><strong>'+value+'</strong><span>'+label+'</span></div>').join("")+'</div><p>Z dostupných výsledků ČSH.</p></div>';
+  }).join("");
+}
+function countdownLabel(ms){
+  const mins=Math.max(0,Math.ceil(ms/60000)),days=Math.floor(mins/1440),hours=Math.floor((mins%1440)/60),minutes=mins%60;
+  return days?days+" d "+hours+" h":hours?hours+" h "+minutes+" min":minutes+" min";
+}
+function renderMatchInformation(){
+  const el=document.getElementById("matchInformation");
+  if(!el||!matchesLoaded)return;
+  const now=new Date();
+  const next=allMatches.filter(m=>!m.score&&Number.isFinite(m.date.getTime())&&
+    (m.time?m.date>=now:calendarDateKey(m.date)>=calendarDateKey(now)))
+    .sort((a,b)=>a.date-b.date)[0];
+  const last=allMatches.filter(m=>m.score&&Number.isFinite(m.date.getTime())).sort((a,b)=>b.date-a.date)[0];
+  const m=next||last;
+  if(!m){el.hidden=true;return;}
+  const place=m.venue? " · "+m.venue:"";
+  const label=next?"Nejbližší utkání dle rozpisu":"Poslední výsledek";
+  const time=next?(m.time?countdownLabel(m.date-now):"Čas bude upřesněn"):m.score;
+  el.innerHTML='<h2>'+label+'</h2><div class="match-info-teams">'+escapeHTML(m.home+" – "+m.away)+'</div><div class="match-info-meta">'+escapeHTML(categoryName(m)+" · "+dateLabel(m)+(next?" · "+timeLabel(m):"")+place)+'</div><div class="match-info-time">'+escapeHTML(next&&m.time?"Za "+time:time)+'</div><p class="match-info-note">'+(next?"Čas utkání podle ČSH, nejde o potvrzení času přenosu.":"Podle posledních dostupných výsledků.")+'</p>';
+  el.hidden=false;
+}
+function sourceTimestamp(raw){
+  const date=new Date(raw||"");
+  return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("cs-CZ",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Prague"}).format(date):"čas zdroje neuveden";
+}
+function applyMatchData(data){
+  if(data&&data.status==="error")throw new Error("Zdroj rozpisu nahlásil chybu.");
+  const raw=Array.isArray(data)?data:get(data,["matches","zapasy","zápasy","data"]);
+  if(!Array.isArray(raw)) throw new Error("Neplatná struktura rozpisu.");
+  const signature=JSON.stringify(raw);
+  matchesSourceUpdated=Array.isArray(data)?"":String(data.updatedAt||"");
+  if(!matchesLoaded||signature!==lastMatchesSignature){
+    const normalized=raw.map(normalize);
+    allMatches=normalized.filter(m=>/cement\s*hranice/i.test(m.home+" "+m.away));
+    matchesLoaded=true;lastMatchesSignature=signature;
+    render();renderResults();renderSeasonStats();renderMatchInformation();
+  }
+}
+function readCachedMatches(){
+  try{return JSON.parse(localStorage.getItem(MATCH_CACHE_KEY)||"null");}catch{return null;}
+}
+
 async function loadMatches(){
   const updated=document.getElementById("updated");
-
   try{
-    const response=await fetch(
-      DATA_URL+"?v="+Date.now(),
-      {cache:"no-store"}
-    );
-
-    if(!response.ok){
-      throw new Error("Soubor matches.json se nepodařilo načíst.");
-    }
-
+    const response=await fetch(DATA_URL+"?v="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("Rozpis není dostupný.");
     const data=await response.json();
-
-    const raw=Array.isArray(data)
-      ?data
-      :get(data,["matches","zapasy","zápasy","data"]);
-
-    if(!Array.isArray(raw)){
-      throw new Error("Neplatná struktura matches.json.");
-    }
-
-    allMatches=raw.map(normalize);
-
-    const cement=allMatches.filter(m=>
-      /cement\s*hranice/i.test(m.home+" "+m.away)
-    );
-
-    if(cement.length){
-      allMatches=cement;
-    }
-
-    render();
-    renderResults();
-
-    updated.textContent="Aktualizováno: "+
-      new Intl.DateTimeFormat("cs-CZ",{
-        day:"numeric",
-        month:"numeric",
-        hour:"2-digit",
-        minute:"2-digit"
-      }).format(new Date());
-
+    applyMatchData(data);
+    try{localStorage.setItem(MATCH_CACHE_KEY,JSON.stringify(data));}catch{}
+    updated.textContent="Aktualizace rozpisu: "+sourceTimestamp(matchesSourceUpdated);
   }catch(error){
-
-    document.getElementById("nextMatch").innerHTML=
-      '<div class="error">'+
-      escapeHTML(error.message)+
-      '<br>Zkontroluj, zda je matches.json ve stejné složce jako index.html.</div>';
-
-    updated.textContent="Rozpis se nepodařilo načíst";
+    if(!matchesLoaded){
+      const cached=readCachedMatches();
+      if(cached){try{applyMatchData(cached);}catch{}}
+    }
+    if(matchesLoaded){
+      updated.textContent="Poslední dostupná data: "+sourceTimestamp(matchesSourceUpdated)+" · bez aktualizace";
+    }else{
+      document.getElementById("nextMatch").innerHTML='<div class="error">Rozpis se nepodařilo načíst. Zkontrolujte připojení k internetu a obnovte stránku.</div>';
+      updated.textContent="Rozpis se nepodařilo načíst";
+    }
   }
 }
 
@@ -2638,6 +2716,7 @@ loadArchive();
 setInterval(updatePenaltyClocks,1000);
 
 setInterval(loadMatches,5*60*1000);
+setInterval(renderMatchInformation,60*1000);
 setInterval(loadLive,30*1000);
 // Dcast iframe se načte pouze jednou; opakované vkládání každých 30 s přerušovalo přehrávání.
 </script>
