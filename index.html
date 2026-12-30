@@ -1712,7 +1712,7 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   <div class="sub">TJ Cement Hranice</div>
 </footer>
 </main>
-<script src="venues.js?v=20261230"></script>
+<script src="venues.js?v=20261230-2"></script>
 <script>
 const DATA_URL="matches.json";
 const LIVE_URL="live.json";
@@ -2122,9 +2122,12 @@ function findMatchVenues(m){
   if(!key) return {venues:[],confirmed:false};
   const named=venues.filter(v=>[v.name,...v.aliases].some(a=>venueKey(a)===key));
   if(named.length) return {venues:named,confirmed:named.length===1 && venueKey(named[0].city)!==key};
-  // Jediné aktuální utkání, u něhož detail ČSH výslovně potvrdil halu.
-  if(key==="uherske hradiste" && String(m.detail).includes("42b34046-d883-4121-8659-21004db7f925")){
-    return {venues:venues.filter(v=>v.id==="uh"),confirmed:true};
+  // Přesná přiřazení z detailů ČSH: jen pokud se nezměnilo město ani datum.
+  const matchId=String(m.detail||"").match(/\/([0-9a-f-]{36})(?:$|[?#])/i);
+  const known=matchId && (window.CEMENT_MATCH_VENUES||{})[matchId[1]];
+  if(known && venueKey(known.city)===key && String(m.rawDate||"").slice(0,10)===known.date){
+    const exact=venues.filter(v=>v.id===known.venueId && venueKey(v.city)===key);
+    if(exact.length) return {venues:exact,confirmed:true};
   }
   return {venues:venues.filter(v=>venueKey(v.city)===key),confirmed:false};
 }
@@ -2155,6 +2158,7 @@ function matchNavigationHTML(m){
     :'Sportoviště přiřazené podle města v rozpisu. Před cestou ověřte případnou změnu místa v detailu ČSH.');
   return '<details class="venue-nav"><summary><span aria-hidden="true">➤</span> Navigovat na zápas</summary>'+
     (message?'<p class="venue-nav-note">'+escapeHTML(message)+'</p>':'')+list+
+    (found.confirmed?'<p class="venue-nav-note">Místo dle rozpisu ČSH. Před odjezdem zkontrolujte případnou změnu.</p>':'')+
     '<p class="venue-nav-note">Navigace míří na adresní bod nebo areál sportoviště.</p></details>';
 }
 
