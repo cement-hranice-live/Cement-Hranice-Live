@@ -11,7 +11,8 @@ window.CEMENT_VENUES = [
     "aliases": [
       "SH Žáčkova",
       "hala Hranice",
-      "Hala TJ Cement Hranice"
+      "Hala TJ Cement Hranice",
+      "SH Žáčkova, Hranice"
     ],
     "addressSource": "https://www.handballhranice.cz/sportovni-hala/",
     "gpsSource": "https://www.mesec.cz/rejstrik-firem/adresni-misto-hranice-1988-75301-25724894",
@@ -125,7 +126,7 @@ window.CEMENT_VENUES = [
   {
     "id": "olomouc-zora",
     "city": "Olomouc",
-    "name": "Areál házené DHK Zora",
+    "name": "Sportovní hala DHK Zora",
     "address": "U Stadionu 1166/6, 779 00 Olomouc",
     "lat": 49.59902482424923,
     "lon": 17.24809660486561,
@@ -181,3 +182,169 @@ window.CEMENT_VENUES = [
     "verifiedOn": "2026-12-30"
   }
 ];
+
+// Přesná přiřazení aktuálních zápasů dle veřejného detailu ČSH, ověřeno 30. 12. 2026.
+// Pokud se změní den nebo město, automaticky se použije nové místo z rozpisu.
+window.CEMENT_MATCH_VENUES = {
+  "69a5cbaa-dd95-4fc4-a123-db6f826226b7": {
+    "venueId": "litovel-vitezna",
+    "city": "Litovel",
+    "date": "2027-01-31",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/69a5cbaa-dd95-4fc4-a123-db6f826226b7"
+  },
+  "c8d5e9cb-09cf-4481-87d6-52806fd7e8d3": {
+    "venueId": "litovel-vitezna",
+    "city": "Litovel",
+    "date": "2027-01-31",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/c8d5e9cb-09cf-4481-87d6-52806fd7e8d3"
+  },
+  "35f116ce-6fa2-4baa-905e-06dfb8301397": {
+    "venueId": "zeravice",
+    "city": "Žeravice",
+    "date": "2027-02-13",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/35f116ce-6fa2-4baa-905e-06dfb8301397"
+  },
+  "888f3abe-0e36-454f-bda6-51d87701a96e": {
+    "venueId": "zeravice",
+    "city": "Žeravice",
+    "date": "2027-02-13",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/888f3abe-0e36-454f-bda6-51d87701a96e"
+  },
+  "89805a32-bf9c-49a0-bb0f-d3584cb9659e": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-02-27",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/89805a32-bf9c-49a0-bb0f-d3584cb9659e"
+  },
+  "dfeea9a3-59b5-489a-b877-6dda5b263b19": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-02-27",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/dfeea9a3-59b5-489a-b877-6dda5b263b19"
+  },
+  "ba6753ba-2d13-4008-aa22-8c3a045c8035": {
+    "venueId": "unicov-hala",
+    "city": "Uničov",
+    "date": "2027-03-07",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/ba6753ba-2d13-4008-aa22-8c3a045c8035"
+  },
+  "47123922-d368-451b-956a-98fbc775e9d6": {
+    "venueId": "unicov-hala",
+    "city": "Uničov",
+    "date": "2027-03-07",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/47123922-d368-451b-956a-98fbc775e9d6"
+  },
+  "f7aae934-a3b5-4196-9379-a43f7c4ed348": {
+    "venueId": "litovel-vitezna",
+    "city": "Litovel",
+    "date": "2027-03-20",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/f7aae934-a3b5-4196-9379-a43f7c4ed348"
+  },
+  "d02fa13b-56a1-4202-a6f0-eb48b10021cf": {
+    "venueId": "litovel-vitezna",
+    "city": "Litovel",
+    "date": "2027-03-20",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/d02fa13b-56a1-4202-a6f0-eb48b10021cf"
+  },
+  "4bcb940e-5140-47df-8e49-932de1489221": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-03-20",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4bcb940e-5140-47df-8e49-932de1489221"
+  },
+  "aa49efcb-4f18-47e6-abe5-4220b2354e37": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-04-03",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/aa49efcb-4f18-47e6-abe5-4220b2354e37"
+  },
+  "7ef2752b-0bde-4721-b64f-ba1ad06a7a40": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-04-03",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/7ef2752b-0bde-4721-b64f-ba1ad06a7a40"
+  },
+  "8791bb47-5445-4fd0-86c7-25a63f7f50bc": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-04-10",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/8791bb47-5445-4fd0-86c7-25a63f7f50bc"
+  },
+  "8c24c887-2b88-4a60-9fee-561a9585bbe3": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-04-10",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/8c24c887-2b88-4a60-9fee-561a9585bbe3"
+  },
+  "3f83b1d4-25cc-4147-9db4-bfb341d9f7d7": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-04-24",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/3f83b1d4-25cc-4147-9db4-bfb341d9f7d7"
+  },
+  "f3cb4925-2dad-47dd-b102-bcd400999739": {
+    "venueId": "hranice",
+    "city": "Hranice",
+    "date": "2027-04-24",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/f3cb4925-2dad-47dd-b102-bcd400999739"
+  },
+  "42b34046-d883-4121-8659-21004db7f925": {
+    "venueId": "uh",
+    "city": "Uherské Hradiště",
+    "date": "2027-05-01",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/42b34046-d883-4121-8659-21004db7f925"
+  },
+  "4dd29e3b-8b8d-486a-af5f-cf5d6a23a6ad": {
+    "venueId": "olomouc-zora",
+    "city": "Olomouc",
+    "date": "2027-05-08",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4dd29e3b-8b8d-486a-af5f-cf5d6a23a6ad"
+  },
+  "4faa243b-bd19-4456-aeba-84a83f9c790f": {
+    "venueId": "olomouc-zora",
+    "city": "Olomouc",
+    "date": "2027-05-08",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/4faa243b-bd19-4456-aeba-84a83f9c790f"
+  },
+  "811ad160-5201-4631-9550-8f0facf2b71a": {
+    "venueId": "bystrice-arena",
+    "city": "Velká Bystřice",
+    "date": "2027-05-22",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/811ad160-5201-4631-9550-8f0facf2b71a"
+  },
+  "15eb394b-d875-41c1-a552-cafb65b4f78e": {
+    "venueId": "bystrice-arena",
+    "city": "Velká Bystřice",
+    "date": "2027-05-22",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-starsi/detail/zapas/15eb394b-d875-41c1-a552-cafb65b4f78e"
+  },
+  "139daa25-925d-4b54-a594-44509754e6d6": {
+    "venueId": "horka",
+    "city": "Horka nad Moravou",
+    "date": "2027-05-29",
+    "verifiedOn": "2026-12-30",
+    "source": "https://www.handball.cz/souteze/muzi/olk-mladsi-zaci/detail/zapas/139daa25-925d-4b54-a594-44509754e6d6"
+  }
+};
