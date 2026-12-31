@@ -1433,36 +1433,32 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 </style>
 
 <style>
-/* Přehled sezony a informace vedle živého přenosu. */
-.match-information{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(115deg,#102f55,#091d38);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
-.match-information[hidden]{display:none}
-.match-information h2{margin:0;font-size:15px;line-height:1.35;color:#9bd9ff}
-.match-information .match-info-teams{font-size:15px;font-weight:850;overflow-wrap:anywhere}
-.match-information .match-info-meta{font-size:12px;color:var(--muted);line-height:1.5}
-.match-information .match-info-time{grid-column:2;grid-row:1/4;align-self:center;text-align:right;font-size:18px;font-weight:900;color:var(--lime);font-variant-numeric:tabular-nums}
-.match-information .match-info-note{grid-column:1/-1;color:var(--muted);font-size:11px;margin:2px 0 0}
+/* All ten navigation tabs remain visible, including on narrow phones. */
 .stream-help{margin:9px 3px 4px;color:var(--muted);font-size:12px;line-height:1.5}
-.season-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.season-stats-card{border:1px solid var(--line);border-left:3px solid #a5e34f;border-radius:12px;background:linear-gradient(145deg,#102f55,#091d38);padding:12px}
-.season-stats-card.starsi{border-left-color:#ff9b45}
-.season-stats-card h3{margin:0 0 8px;font-size:14px}
-.season-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.season-stats-grid div{background:#071d38;border-radius:7px;min-width:0;padding:7px 4px;text-align:center}
-.season-stats-grid strong{display:block;color:#f5f9ff;font-size:18px;line-height:1.15;font-variant-numeric:tabular-nums}
-.season-stats-grid span{font-size:10px;color:var(--muted)}
-.season-stats-card p{font-size:11px;margin:8px 0 0;color:var(--muted)}
 #archiv .archive-footer{margin:12px 0 0;color:var(--muted);font-size:12px}
-@media(max-width:640px){
- .main-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:5px 6px}
- .main-nav a{flex:0 0 auto;min-height:44px;padding:8px 10px}
- .main-nav a:focus-visible{outline-offset:-2px}
- .match-information{grid-template-columns:minmax(0,1fr);padding:12px}
- .match-information .match-info-time{grid-column:1;grid-row:auto;text-align:left;font-size:16px}
- .season-stats-card{padding:9px}
- .season-stats-grid strong{font-size:16px}
- .season-stats-grid span{font-size:9px}
+#liveSection{scroll-margin-top:82px}
+@media(min-width:641px) and (max-width:1100px){
+ section,.live-broadcast-stage,#liveSection{scroll-margin-top:110px}
 }
-@media(max-width:355px){.season-stats{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .main-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;justify-content:stretch;gap:4px;padding:5px;overflow:visible}
+ .main-nav a{min-width:0;min-height:57px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:5px 2px;white-space:normal;text-align:center;line-height:1.15;font-size:11px;border-color:rgba(143,190,239,.13);background:rgba(13,39,72,.28)}
+ .main-nav a span{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .main-nav a svg{width:17px;height:17px;flex:0 0 17px}
+ .main-nav a:after{bottom:2px;left:8px;right:8px}
+ .main-nav a:focus-visible{outline-offset:-2px}
+ section,.live-broadcast-stage,#liveSection{scroll-margin-top:135px}
+}
+@media(max-width:365px){
+ .main-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .main-nav a:nth-last-child(-n+2){grid-column:span 2}
+ section,.live-broadcast-stage,#liveSection{scroll-margin-top:192px}
+}
+/* Do not cover the broadcast with a tall sticky menu on short screens. */
+@media(max-height:500px) and (max-width:900px){
+ .main-nav{position:relative;top:auto}
+ section,.live-broadcast-stage,#liveSection{scroll-margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -1539,7 +1535,6 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
     </div>
   </div>
 </section>
-<aside id="matchInformation" class="match-information" aria-label="Informace o nejbližším utkání" hidden></aside>
 <p class="stream-help">Pokud přehrávač hlásí „Broadcast ended“, přenos nebo záznam právě není dostupný. Čas poslední akce a zbývající čas vyloučení v živém skóre berte jako orientační; skutečný čas závisí na průběhu utkání.</p>
 
 <section id="nejblizsi">
@@ -1578,7 +1573,6 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
       <button class="filter" data-results-filter="starsi">Starší žáci</button>
     </div>
   </div>
-  <div id="seasonStats" class="season-stats" aria-label="Souhrn sezony"></div>
   <div id="results" class="results-list">
     <div class="panel empty">Načítám výsledky…</div>
   </div>
@@ -2518,50 +2512,6 @@ let lastMatchesSignature="";
 let matchesSourceUpdated="";
 let matchesLoaded=false;
 
-function calculateSeasonStats(matches,category){
-  const stats={played:0,wins:0,draws:0,losses:0,for:0,against:0};
-  for(const m of matches){
-    if(m.category!==category) continue;
-    const score=String(m.score||"").match(/^\s*(\d+)\s*[:–-]\s*(\d+)\s*$/);
-    if(!score) continue;
-    const home=/cement\s*hranice/i.test(m.home),away=/cement\s*hranice/i.test(m.away);
-    if(home===away) continue;
-    const gf=Number(score[home?1:2]),ga=Number(score[home?2:1]);
-    stats.played++;stats.for+=gf;stats.against+=ga;
-    if(gf>ga)stats.wins++;else if(gf<ga)stats.losses++;else stats.draws++;
-  }
-  return stats;
-}
-function renderSeasonStats(){
-  const target=document.getElementById("seasonStats");
-  if(!target) return;
-  target.innerHTML=["mladsi","starsi"].map(category=>{
-    const a=calculateSeasonStats(allMatches,category);
-    const items=[["Zápasy",a.played],["Výhry",a.wins],["Remízy",a.draws],["Prohry",a.losses],["Vstřelené",a.for],["Obdržené",a.against]];
-    return '<div class="season-stats-card '+category+'"><h3>'+categoryName({category})+' – sezona</h3>'+
-      '<div class="season-stats-grid">'+items.map(([label,value])=>'<div><strong>'+value+'</strong><span>'+label+'</span></div>').join("")+'</div><p>Z dostupných výsledků ČSH.</p></div>';
-  }).join("");
-}
-function countdownLabel(ms){
-  const mins=Math.max(0,Math.ceil(ms/60000)),days=Math.floor(mins/1440),hours=Math.floor((mins%1440)/60),minutes=mins%60;
-  return days?days+" d "+hours+" h":hours?hours+" h "+minutes+" min":minutes+" min";
-}
-function renderMatchInformation(){
-  const el=document.getElementById("matchInformation");
-  if(!el||!matchesLoaded)return;
-  const now=new Date();
-  const next=allMatches.filter(m=>!m.score&&Number.isFinite(m.date.getTime())&&
-    (m.time?m.date>=now:calendarDateKey(m.date)>=calendarDateKey(now)))
-    .sort((a,b)=>a.date-b.date)[0];
-  const last=allMatches.filter(m=>m.score&&Number.isFinite(m.date.getTime())).sort((a,b)=>b.date-a.date)[0];
-  const m=next||last;
-  if(!m){el.hidden=true;return;}
-  const place=m.venue? " · "+m.venue:"";
-  const label=next?"Nejbližší utkání dle rozpisu":"Poslední výsledek";
-  const time=next?(m.time?countdownLabel(m.date-now):"Čas bude upřesněn"):m.score;
-  el.innerHTML='<h2>'+label+'</h2><div class="match-info-teams">'+escapeHTML(m.home+" – "+m.away)+'</div><div class="match-info-meta">'+escapeHTML(categoryName(m)+" · "+dateLabel(m)+(next?" · "+timeLabel(m):"")+place)+'</div><div class="match-info-time">'+escapeHTML(next&&m.time?"Za "+time:time)+'</div><p class="match-info-note">'+(next?"Čas utkání podle ČSH, nejde o potvrzení času přenosu.":"Podle posledních dostupných výsledků.")+'</p>';
-  el.hidden=false;
-}
 function sourceTimestamp(raw){
   const date=new Date(raw||"");
   return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("cs-CZ",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Prague"}).format(date):"čas zdroje neuveden";
@@ -2576,7 +2526,7 @@ function applyMatchData(data){
     const normalized=raw.map(normalize);
     allMatches=normalized.filter(m=>/cement\s*hranice/i.test(m.home+" "+m.away));
     matchesLoaded=true;lastMatchesSignature=signature;
-    render();renderResults();renderSeasonStats();renderMatchInformation();
+    render();renderResults();
   }
 }
 function readCachedMatches(){
@@ -2716,7 +2666,6 @@ loadArchive();
 setInterval(updatePenaltyClocks,1000);
 
 setInterval(loadMatches,5*60*1000);
-setInterval(renderMatchInformation,60*1000);
 setInterval(loadLive,30*1000);
 // Dcast iframe se načte pouze jednou; opakované vkládání každých 30 s přerušovalo přehrávání.
 </script>
