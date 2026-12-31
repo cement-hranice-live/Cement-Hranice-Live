@@ -907,14 +907,18 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 .main-nav a:focus-visible{outline:2px solid var(--nav-icon);outline-offset:2px}
 @media(max-width:640px){.main-nav{gap:3px}.main-nav a{gap:6px;padding:8px 9px;font-size:11px}.main-nav a svg{width:16px;height:16px;flex-basis:16px}}
 
-/* ÚVODNÍ NÁSTUP LOGA – pouze při novém otevření aplikace */
-#cement-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#103d6c 0%,#071d38 48%,#030d1c 100%);perspective:1100px;opacity:1;animation:cementSplashFade .45s ease-in 2.55s forwards}
-#cement-splash:before{content:"";position:absolute;width:min(78vw,440px);aspect-ratio:1;border:1px solid rgba(135,207,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(135,207,255,.035),0 0 0 62px rgba(135,207,255,.025),0 0 0 100px rgba(135,207,255,.018)}
-#cement-splash img{position:relative;width:clamp(155px,40vw,260px);height:auto;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 18px 55px rgba(0,0,0,.5),0 0 38px rgba(57,166,255,.38);transform-origin:center;backface-visibility:hidden;animation:cementLogoArrive 1.80s cubic-bezier(.2,.62,.25,1) both}
-#cement-splash .splash-caption{position:absolute;top:calc(50% + clamp(125px,25vw,155px));left:0;right:0;text-align:center;color:#eaf6ff;font-size:clamp(18px,4.6vw,27px);font-weight:950;letter-spacing:clamp(2px,1vw,4px);text-shadow:0 3px 16px rgba(0,0,0,.5);opacity:0;animation:cementCaptionIn .65s ease-out .80s forwards}
-@keyframes cementLogoArrive{0%{opacity:0;filter:blur(9px);transform:translateZ(-1100px) scale(.035) rotateY(-32deg) rotateX(14deg)}58%{opacity:1;filter:blur(0);transform:translateZ(55px) scale(1.1) rotateY(7deg) rotateX(-3deg)}82%{transform:translateZ(-9px) scale(.985) rotateY(-2deg) rotateX(1deg)}100%{opacity:1;filter:blur(0);transform:translateZ(0) scale(1) rotateY(0) rotateX(0)}}
-@keyframes cementCaptionIn{to{opacity:1}}
-@keyframes cementSplashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* ÚVODNÍ ANIMACE MÍČE – pouze při novém otevření aplikace */
+#cement-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#153c7b 0%,#0b2145 46%,#071220 100%);opacity:1;transition:opacity .28s ease;animation:cementSplashSafetyHide 0s linear 5s forwards;cursor:pointer;touch-action:manipulation}
+#cement-splash video{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,56.25vh);height:min(177.7778vw,100vh);object-fit:contain;display:block;opacity:0;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+@supports(height:100dvh){#cement-splash video{width:min(100vw,56.25dvh);height:min(177.7778vw,100dvh)}}
+#cement-splash.is-playing video{opacity:1}
+#cement-splash .splash-fallback{display:none;position:relative;width:clamp(155px,40vw,260px);height:auto;object-fit:contain;filter:drop-shadow(0 0 24px rgba(57,166,255,.35));pointer-events:none}
+#cement-splash.is-fallback .splash-fallback{display:block}
+#cement-splash.is-fallback video{display:none}
+#cement-splash.is-leaving{opacity:0;pointer-events:none}
+#cement-splash:focus-visible{outline:2px solid #9ed5ff;outline-offset:-3px}
+@keyframes cementSplashSafetyHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#cement-splash{display:none}}
 
 /* ULTRA KOMPAKTNÍ REŽIM: PRIORITA JE VIDEO */
 .live-broadcast-stage:fullscreen,
@@ -1462,9 +1466,9 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
 </style>
 </head>
 <body>
-<div id="cement-splash" aria-label="TJ Cement Hranice">
-  <img src="znak-tj-cement-hranice-1.png?v=3" alt="Originální znak TJ Cement Hranice" onerror="this.style.display='none'">
-  <div class="splash-caption">TJ CEMENT HRANICE</div>
+<div id="cement-splash" role="button" tabindex="0" aria-label="Přeskočit úvodní animaci TJ Cement Hranice">
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+  <img class="splash-fallback" src="znak-tj-cement-hranice-1.png?v=3" alt="" aria-hidden="true">
 </div>
 <script>
 (function(){
@@ -1472,17 +1476,59 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
   if(!splash) return;
   let alreadyShown=false;
   try{
-    alreadyShown=sessionStorage.getItem("cementSplashSeenV2")==="1";
-    if(!alreadyShown) sessionStorage.setItem("cementSplashSeenV2","1");
+    alreadyShown=sessionStorage.getItem("cementSplashSeenV3")==="1";
+    if(!alreadyShown) sessionStorage.setItem("cementSplashSeenV3","1");
   }catch(error){}
   if(alreadyShown || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     splash.remove();
     return;
   }
-  splash.addEventListener("animationend",function(event){
-    if(event.animationName==="cementSplashFade") splash.remove();
+  const intro=splash.querySelector("video");
+  let finished=false, fallbackActive=false, startTimer, maxTimer, fallbackTimer;
+  function finish(){
+    if(finished) return;
+    finished=true;
+    clearTimeout(startTimer);
+    clearTimeout(maxTimer);
+    clearTimeout(fallbackTimer);
+    splash.classList.add("is-leaving");
+    try{intro.pause();}catch(error){}
+    setTimeout(()=>splash.remove(),320);
+  }
+  function showFallback(){
+    if(finished || fallbackActive) return;
+    fallbackActive=true;
+    clearTimeout(startTimer);
+    splash.classList.remove("is-playing");
+    splash.classList.add("is-fallback");
+    try{intro.pause();intro.removeAttribute("src");intro.load();}catch(error){}
+    fallbackTimer=setTimeout(finish,850);
+  }
+  splash.addEventListener("click",finish,{once:true});
+  splash.addEventListener("keydown",event=>{
+    if(event.key==="Enter" || event.key===" " || event.key==="Escape"){
+      event.preventDefault();
+      finish();
+    }
   });
-  setTimeout(()=>splash.remove(),3350);
+  intro.addEventListener("playing",()=>{
+    if(finished || fallbackActive) return;
+    clearTimeout(startTimer);
+    splash.classList.add("is-playing");
+  });
+  intro.addEventListener("ended",finish,{once:true});
+  intro.addEventListener("error",showFallback,{once:true});
+  // Never wait on the intro before the rest of the website loads.
+  startTimer=setTimeout(showFallback,1000);
+  maxTimer=setTimeout(finish,4500);
+  intro.muted=true;
+  intro.defaultMuted=true;
+  intro.playsInline=true;
+  intro.src="assets/cement-intro-select.mp4?v=1";
+  try{
+    const playing=intro.play();
+    if(playing && typeof playing.catch==="function") playing.catch(showFallback);
+  }catch(error){showFallback();}
 })();
 </script>
 <main class="wrap" id="home">
