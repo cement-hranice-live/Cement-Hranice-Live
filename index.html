@@ -2712,7 +2712,8 @@ loadArchive();
 setInterval(updatePenaltyClocks,1000);
 
 setInterval(loadMatches,5*60*1000);
-setInterval(loadLive,30*1000);
+// Kontrola nových dat skóre každých 10 sekund (nezávisle na videu).
+setInterval(loadLive,10*1000);
 // Dcast iframe se načte pouze jednou; opakované vkládání každých 30 s přerušovalo přehrávání.
 </script>
 </body>
