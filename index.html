@@ -1464,6 +1464,24 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
  section,.live-broadcast-stage,#liveSection{scroll-margin-top:8px}
 }
 </style>
+<style>
+/* Goal reaction: a visual overlay only in the site's combined fullscreen view. */
+#video:is(:fullscreen,:-webkit-full-screen) .video{position:relative}
+.cement-goal-overlay{display:none;pointer-events:none;position:absolute;z-index:5;right:clamp(12px,3vw,30px);top:clamp(12px,3vh,28px);flex-direction:column;align-items:center;gap:3px;padding:8px 13px 10px;border:1px solid #ffffff26;border-radius:17px;background:#071522a6;color:#e2ffac;opacity:0}
+.cement-goal-overlay .goal-face{font-size:clamp(38px,6.6vmin,66px);line-height:1.04;display:block}
+.cement-goal-overlay .goal-caption{font-size:clamp(12px,1.8vmin,16px);font-weight:900;letter-spacing:.08em;line-height:1.1}
+.cement-goal-overlay[data-reaction="against"]{color:#ffe0dc}
+#video:is(:fullscreen,:-webkit-full-screen) .cement-goal-overlay.is-visible{display:flex;animation:cement-goal-reaction 2.2s ease both}
+@keyframes cement-goal-reaction{
+ 0%{opacity:0;transform:translateY(-7px) scale(.93)}
+ 15%{opacity:.94;transform:translateY(0) scale(1)}
+ 78%{opacity:.94;transform:none}
+ 100%{opacity:0;transform:translateY(-5px) scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){
+ #video:is(:fullscreen,:-webkit-full-screen) .cement-goal-overlay.is-visible{animation:none;opacity:.94}
+}
+</style>
 </head>
 <body>
 <div id="cement-splash" role="button" tabindex="0" aria-label="Přeskočit úvodní animaci TJ Cement Hranice">
@@ -1578,6 +1596,10 @@ footer{border-color:rgba(89,190,255,.38);background:radial-gradient(ellipse at 1
         <strong>ŽIVÉ VYSÍLÁNÍ MOMENTÁLNĚ NEPROBÍHÁ</strong>
         <span>Další přenos se zobrazí před začátkem utkání.</span>
       </div>
+    </div>
+    <div id="cementGoalOverlay" class="cement-goal-overlay" aria-hidden="true">
+      <span class="goal-face"></span>
+      <span class="goal-caption"></span>
     </div>
   </div>
 </section>
@@ -2492,6 +2514,80 @@ function updatePenaltyClocks(){
   });
 }
 
+// A separate goal reaction; no changes to video, polling, or score rendering.
+function goalTeamName(value){
+  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+}
+function goalScore(value){
+  const pair=String(value||"").match(/^\s*(\d+)\s*[:–-]\s*(\d+)\s*$/);
+  return pair?[Number(pair[1]),Number(pair[2])]:null;
+}
+function goalSnapshot(data){
+  const m=data?.match;
+  if(data?.status!=="score_available"||!m) return null;
+  const home=goalTeamName(m.home),away=goalTeamName(m.away);
+  const cementHome=/(^| )cement hranice( |$)/.test(home);
+  const cementAway=/(^| )cement hranice( |$)/.test(away);
+  const score=goalScore(m.score);
+  const id=String(m.matchId||m.id||m.detailUrl||m.detail||"").trim();
+  if(!id||!home||!away||cementHome===cementAway||!score) return null;
+  return {key:JSON.stringify([id,home,away]),cementSide:cementHome?"home":"away",score};
+}
+function getGoalReaction(previous,next,events){
+  if(!previous||!next||previous.key!==next.key) return null;
+  const [dh,da]=next.score.map((n,i)=>n-previous.score[i]);
+  if(dh<0||da<0||(!dh&&!da)) return null;
+  let side=dh&&!da?"home":da&&!dh?"away":null;
+  // If both teams scored between polls, only react to the last clearly identified goal.
+  if(!side&&Array.isArray(events)){
+    for(let i=events.length-1;i>=0;i--){
+      const e=events[i],s=goalScore(e?.score);
+      if(!s||s[0]!==next.score[0]||s[1]!==next.score[1]) continue;
+      if(!/\b(gol|branka)\b/.test(goalTeamName(e.label||e.type))) continue;
+      if(e.side==="home"||e.side==="away"){
+        side=e.side;
+        break;
+      }
+    }
+  }
+  return side?(side===next.cementSide?"for":"against"):null;
+}
+let lastGoalSnapshot=null,lastGoalCheckedAt=0,goalOverlayTimer;
+function hideGoalReaction(){
+  clearTimeout(goalOverlayTimer);
+  document.getElementById("cementGoalOverlay")?.classList.remove("is-visible");
+}
+function showGoalReaction(reaction){
+  const stage=document.getElementById("video");
+  const overlay=document.getElementById("cementGoalOverlay");
+  if(!stage||!overlay||
+    (document.fullscreenElement!==stage&&document.webkitFullscreenElement!==stage)||
+    document.hidden) return;
+  hideGoalReaction();
+  overlay.dataset.reaction=reaction;
+  overlay.querySelector(".goal-face").textContent=reaction==="for"?"😄":"😢";
+  overlay.querySelector(".goal-caption").textContent=reaction==="for"?"GÓL!":"GÓL SOUPEŘE";
+  void overlay.offsetWidth;
+  overlay.classList.add("is-visible");
+  goalOverlayTimer=setTimeout(hideGoalReaction,2250);
+}
+function observeGoalScore(data){
+  const checkedAt=Date.parse(data?.checkedAt||"");
+  if(Number.isFinite(checkedAt)){
+    if(checkedAt<lastGoalCheckedAt) return;
+    lastGoalCheckedAt=checkedAt;
+  }
+  const next=goalSnapshot(data);
+  const reaction=getGoalReaction(lastGoalSnapshot,next,data?.match?.events);
+  lastGoalSnapshot=next;
+  if(!next) hideGoalReaction();
+  else if(reaction) showGoalReaction(reaction);
+}
+document.addEventListener("fullscreenchange",hideGoalReaction);
+document.addEventListener("webkitfullscreenchange",hideGoalReaction);
+document.addEventListener("visibilitychange",()=>{if(document.hidden) hideGoalReaction();});
+
 async function loadLive(){
   const updated=document.getElementById("liveUpdated");
   const content=document.getElementById("liveContent");
@@ -2546,7 +2642,11 @@ async function loadLive(){
     updated.title="Poslední změna živých dat: "+changedAt.toLocaleString("cs-CZ");
     const fullscreenStage=document.getElementById("video");
     updateLiveTeamLabels(!!fullscreenStage && (document.fullscreenElement===fullscreenStage || document.webkitFullscreenElement===fullscreenStage));
+    // Keep an optional visual reaction isolated from the score and stream.
+    try{observeGoalScore(data);}catch(goalError){}
   }catch(error){
+    lastGoalSnapshot=null;
+    hideGoalReaction();
     content.innerHTML='<div class="empty">Veřejný zápis ČSH se nepodařilo načíst.</div>';
     updated.textContent="Stav se nepodařilo ověřit";
   }
